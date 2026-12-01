@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HosPRO — Angel Way, Romford</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#16264c;--teal:#128a8f;--teal2:#1fa3a8;--ink:#1f2b43;--mut:#6b7a90;--line:#e6ebf2;--bg:#eef2f6;--green:#1aa260;--amber:#e0a33a;--red:#d8574d;--blue:#2f80d8;--purple:#7c3aed}
+html,body{font-family:'Lato',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--teal);text-decoration:none;cursor:pointer}
+.hmark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2a9da4,#128a8f);display:inline-grid;place-items:center;color:#fff;font:900 20px Lato}
+/* ---------- LOGIN ---------- */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#0e1f35,#16264c 60%,#1b3a5c)}
+.lgx{display:flex;max-width:860px;width:100%;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.lgx-brand{flex:1;background:linear-gradient(160deg,#122c3a,#0f2230);color:#fff;padding:40px 34px;display:flex;flex-direction:column}
+.lgx-brand .hp{display:flex;align-items:center;gap:10px;font:900 20px Lato}
+.lgx-brand .hp small{display:block;font:700 8px Lato;letter-spacing:2.5px;color:#8fd3d6;margin-top:3px}
+.lgx-brand h2{font:900 23px Lato;margin:auto 0 6px;line-height:1.25}
+.lgx-brand ul{list-style:none;margin-top:14px}
+.lgx-brand li{font:700 13px Lato;color:#bfe3e6;padding:6px 0;padding-left:24px;position:relative}
+.lgx-brand li::before{content:"✓";position:absolute;left:0;color:#3fb9c0;font-weight:900}
+.lgx-form{flex:1;padding:40px 34px;display:flex;flex-direction:column;justify-content:center}
+.lgx-form h3{font:900 22px Lato;color:var(--navy)}
+.lgx-form .s{font:600 13px Lato;color:var(--mut);margin-bottom:20px}
+.lgx-form label{display:block;font:800 10px Lato;letter-spacing:.5px;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
+.lgx-ro{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;background:#f6f9fb;font:700 14px Lato;color:var(--navy)}
+.lgx-form input{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:10px;font:700 16px Lato;letter-spacing:2px;text-align:center;color:var(--navy)}
+.lgx-form input:focus{outline:none;border-color:var(--teal)}
+.lgx-btn{width:100%;margin-top:16px;padding:14px;border:none;border-radius:11px;background:var(--navy);color:#fff;font:900 15px Lato;cursor:pointer}
+.lgx-btn:hover{background:#1d3669}
+.lgx-hint{font:600 12px Lato;color:#9aa6b8;text-align:center;margin-top:14px}
+.lgx-err{color:var(--red);font:700 13px Lato;text-align:center;margin-top:10px;min-height:16px}
+/* ---------- APP ---------- */
+#app{display:none;min-height:100vh}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:248px;flex:0 0 248px;background:#fff;border-right:1px solid var(--line);color:#2a3850;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb-logo{padding:18px 16px 10px}
+.sb-logo .r{display:flex;align-items:center;gap:9px}
+.sb-logo .t{font:900 17px Lato;color:var(--navy)}
+.sb-logo .t small{display:block;font:700 8px Lato;letter-spacing:2px;color:var(--mut);margin-top:1px}
+.sb-logo .l2{font:700 10px Lato;letter-spacing:1.5px;color:var(--mut);text-transform:uppercase;margin-top:10px;padding-left:2px}
+.sb-prop{padding:4px 14px 10px}
+.sb-prop-cap{font:800 9.5px Lato;letter-spacing:1.5px;text-transform:uppercase;color:#9aa6b8;margin:0 0 6px 4px}
+.sb-prop-sel{appearance:none;-webkit-appearance:none;width:100%;border:1.5px solid #e2e8f2;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2316264c' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 12px center;border-radius:10px;font:800 13.5px Lato;color:var(--navy);padding:10px 34px 10px 12px;cursor:pointer}
+.sb-prop-sel:focus{outline:none;border-color:var(--teal)}
+.sb-grp{font:800 9.5px Lato;letter-spacing:1.5px;text-transform:uppercase;color:#9aa6b8;padding:14px 18px 6px}
+.sb-i{display:flex;align-items:center;gap:11px;width:100%;border:none;background:none;padding:9px 16px;font:700 13.5px Lato;color:#2a3850;cursor:pointer;text-align:left;position:relative}
+.sb-i svg{width:18px;height:18px;padding:7px;background:#eef2f7;border-radius:9px;box-sizing:content-box;stroke:#5b6b85;fill:none;stroke-width:2;flex:0 0 18px}
+.sb-i:hover{background:#f4f7fb}
+.sb-i.active{color:var(--navy);font-weight:900}
+.sb-i .bdg{margin-left:auto;background:#eef2f7;color:#6b7a90;font:900 10px Lato;padding:2px 8px;border-radius:999px}
+.sb-i .bdg.red{background:#fdecea;color:#c0392b}
+.sb-i .bdg.amber{background:#fdf3e3;color:#b9791a}
+#nav-overview svg{background:#e7f0fb;stroke:#2f80d8}
+#nav-compliance svg{background:#e6f7f0;stroke:#1aa260}
+#nav-ppm svg{background:#eef6e9;stroke:#5a9a2e}
+#nav-assets svg{background:#f0ecfb;stroke:#7c3aed}
+#nav-contractors svg{background:#fdf0e1;stroke:#c47d16}
+#nav-alerts svg{background:#fdeceb;stroke:#d8574d}
+#nav-fire svg{background:#fdeceb;stroke:#d8574d}
+#nav-docs svg{background:#e7f0fb;stroke:#2f80d8}
+#nav-repairs svg{background:#fdf3e3;stroke:#c47d16}
+#nav-blocks svg{background:#e6f4f2;stroke:#128a8f}
+#nav-reports svg{background:#eef2f7;stroke:#5b6b85}
+.sb-i.active svg{background:linear-gradient(135deg,#1fa3a8,#128a8f)!important;stroke:#fff!important}
+.main{flex:1;min-width:0}
+.topbar{display:flex;align-items:center;gap:16px;padding:16px 26px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.tb-date{font:900 17px Lato;color:var(--navy)}
+.tb-date small{display:block;font:600 12px Lato;color:var(--mut)}
+.tb-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.tb-badge{background:#e6f7f0;color:#0e7a4f;font:800 11px Lato;padding:6px 12px;border-radius:999px}
+.who{text-align:right;font:600 11px Lato;color:var(--mut)}
+.who b{color:var(--ink)}
+.wrap{padding:22px 26px 60px}
+.eyebrow{font:800 10px Lato;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+h1.pg{font:900 26px Lato;color:var(--navy);margin:3px 0 4px}
+.help{display:flex;gap:10px;align-items:flex-start;background:#eef6fb;border:1px solid #d4e6f3;border-radius:12px;padding:11px 14px;margin:8px 0 18px;font:600 13px/1.5 Lato;color:#3a536b;max-width:960px}
+.help .i{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:#2f80d8;color:#fff;font:900 12px Georgia,serif;font-style:italic;display:grid;place-items:center;margin-top:1px}
+.help b{color:#1f3b57}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;border-top:3px solid var(--teal);cursor:pointer}
+.kpi:hover{box-shadow:0 8px 20px rgba(22,38,76,.08)}
+.kpi .v{font:900 27px Lato;color:var(--navy)}
+.kpi .l{font:700 12px Lato;color:var(--mut);margin-top:2px}
+.kpi .s{font:600 11px Lato;color:#8a94a0;margin-top:2px}
+.kpi.good{border-top-color:var(--green)}.kpi.amber{border-top-color:var(--amber)}.kpi.red{border-top-color:var(--red)}.kpi.blue{border-top-color:var(--blue)}.kpi.purple{border-top-color:var(--purple)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h3{font:900 14px Lato;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h3 .mu{margin-left:auto;font:700 11px Lato;color:var(--mut)}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar .bl{flex:0 0 165px;font:700 12.5px Lato;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bt{flex:1;height:14px;background:#eef2f7;border-radius:7px;overflow:hidden}
+.bar .bf{height:100%;border-radius:7px;background:var(--teal)}
+.bar .bn{flex:0 0 60px;text-align:right;font:900 12.5px Lato}
+.bar .bn small{font:700 11px Lato;color:var(--mut);margin-left:3px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font:800 10px Lato;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);padding:9px 10px;border-bottom:1px solid var(--line)}
+td{font:700 12.5px Lato;padding:10px 10px;border-bottom:1px solid #f0f3f7}
+tr:last-child td{border-bottom:none}
+.sub{font:600 12px Lato;color:#8a94a0}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font:800 10.5px Lato;white-space:nowrap}
+.c-passed{background:#e6f6ee;color:#1aa260}
+.c-booked{background:#e7f0fb;color:#2f80d8}
+.c-due{background:#eef2f7;color:#6b7a90}
+.c-progress{background:#f0ecfb;color:#7c3aed}
+.c-overdue{background:#fdecea;color:#c0392b}
+.c-failed{background:#fdecea;color:#c0392b}
+.c-hrb{background:#fdeceb;color:#c0392b}
+.c-std{background:#eef2f7;color:#6b7a90}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.inp{border:1.5px solid #e2e8f2;border-radius:10px;padding:9px 12px;font:700 13px Lato;color:var(--navy);background:#fff}
+select.inp{appearance:none;-webkit-appearance:none;padding-right:30px;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2316264c' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 10px center}
+.inp:focus{outline:none;border-color:var(--teal)}
+.minis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 15px;min-width:110px}
+.mini .v{font:900 21px Lato;color:var(--navy)}.mini .l{font:700 11px Lato;color:var(--mut);margin-top:2px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.fnode{background:#f6f9fb;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font:800 11.5px Lato;color:var(--navy);text-align:center;min-width:92px}
+.fnode small{display:block;font:600 9.5px Lato;color:var(--mut);margin-top:2px}
+.fnode.ok{border-color:#9ad9c4;background:#edfaf4}
+.fnode.bad{border-color:#eaa;background:#fdeceb;color:#c0392b}
+.farr{color:#b4c0cf;font-weight:900}
+.qr{width:120px;height:120px;background:
+  linear-gradient(45deg,#16264c 25%,transparent 25%,transparent 75%,#16264c 75%),
+  linear-gradient(45deg,#16264c 25%,transparent 25%,transparent 75%,#16264c 75%);
+  background-size:16px 16px;background-position:0 0,8px 8px;border:6px solid #fff;outline:1px solid var(--line);border-radius:8px}
+.alert{display:flex;gap:12px;padding:12px;border-bottom:1px solid #f0f3f7;align-items:flex-start}
+.alert .dot{flex:0 0 10px;width:10px;height:10px;border-radius:50%;margin-top:4px}
+.alert .t{font:800 13px Lato;color:var(--navy)}
+.alert .d{font:600 11.5px Lato;color:var(--mut);margin-top:2px}
+.alert .when{margin-left:auto;font:700 11px Lato;color:#9aa6b8;white-space:nowrap}
+.note{font:600 12px Lato;color:#8a94a0;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;line-height:1.5}
+.ov-sec{font:900 12px Lato;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+.rep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rep{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.rep .rt{font:900 14px Lato;color:var(--navy)}
+.rep .rd{font:600 12px Lato;color:var(--mut);margin-top:5px;line-height:1.45}
+.rep .rb{display:inline-block;margin-top:10px;background:#eef6f5;color:var(--teal);border:1px solid #cfe7e5;border-radius:8px;padding:6px 12px;font:800 11.5px Lato}
+.foot{padding:18px 26px;color:#9aa6b8;font:600 11px Lato;border-top:1px solid var(--line);text-align:center}
+#nav-qr svg{background:#f0ecfb;stroke:#7c3aed}
+/* watermark */
+.wm{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='170'><text x='8' y='120' font-family='Arial,sans-serif' font-size='24' font-weight='900' fill='%2316264c' transform='rotate(-22 8 120)'>SAMPLE DATA</text></svg>")}
+/* self-service forms */
+#formscreen{display:none;min-height:100vh;background:#eef2f6}
+.fs-top{background:#16264c;color:#fff;padding:15px 22px;display:flex;align-items:center;gap:10px}
+.fs-top .t{font:900 16px Lato}.fs-top .t small{display:block;font:700 8px Lato;letter-spacing:2px;color:#8fd3d6;margin-top:1px}
+.fs-wrap{max-width:560px;margin:26px auto;padding:0 18px;position:relative;z-index:1}
+.fs-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.fs-card h2{font:900 21px Lato;color:var(--navy)}
+.fs-card .sub{font:600 13px Lato;color:var(--mut);margin:4px 0 18px}
+.fs-f{margin-bottom:13px}
+.fs-f label{display:block;font:800 11px Lato;color:#6b7a90;margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
+.fs-f input,.fs-f select,.fs-f textarea{width:100%;padding:11px 12px;border:1.5px solid #e2e8f2;border-radius:10px;font:600 14px Lato;color:var(--navy);background:#fff}
+.fs-f input:focus,.fs-f select:focus,.fs-f textarea:focus{outline:none;border-color:var(--teal)}
+.fs-chk{display:flex;align-items:flex-start;gap:9px;font:700 13px Lato;color:#334;margin-bottom:12px;background:#f6f9fb;border:1px solid var(--line);border-radius:10px;padding:11px}
+.fs-chk input{width:auto;margin-top:2px}
+.fs-btn{width:100%;margin-top:6px;padding:14px;border:none;border-radius:11px;background:var(--navy);color:#fff;font:900 15px Lato;cursor:pointer}
+.fs-btn:hover{background:#1d3669}
+.fs-ok{text-align:center;padding:14px}
+.fs-ok .big{font:900 46px Lato;color:#1aa260}
+.fs-ok .t{font:900 18px Lato;color:var(--navy);margin-top:6px}
+.fs-ok .d{font:600 13px Lato;color:var(--mut);margin-top:6px;line-height:1.5}
+.fs-link{display:inline-block;margin-top:16px;color:var(--teal);font:800 13px Lato;cursor:pointer}
+/* QR section */
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:20px}
+.qr-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;border-top:3px solid var(--teal)}
+.qr-card h3{font:900 15px Lato;color:var(--navy);margin:4px 0}
+.qr-card .d{font:600 11.5px Lato;color:var(--mut);min-height:46px;line-height:1.4}
+.qr-card img{width:148px;height:148px;margin:8px auto;display:block;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff}
+.qr-open{display:inline-block;background:var(--navy);color:#fff;border-radius:9px;padding:9px 16px;font:800 12px Lato;cursor:pointer}
+.qr-open:hover{background:#1d3669}
+.tag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+.tag{border:1.5px solid var(--navy);border-radius:12px;overflow:hidden;background:#fff}
+.tag .hd{background:var(--navy);color:#fff;font:900 10.5px Lato;padding:7px 10px;display:flex;justify-content:space-between;align-items:center}
+.tag .bd{padding:10px;text-align:center}
+.tag img{width:112px;height:112px}
+.tag .id{font:800 12px Lato;color:var(--navy);margin-top:5px}
+.tag .loc{font:600 10px Lato;color:var(--mut)}
+@media print{.sidebar,.topbar,.foot,.help,.wm{display:none!important}.wrap{padding:0}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="lgx">
+    <div class="lgx-brand">
+      <div class="hp"><span class="hmark">H</span><span>HosPRO<small>BUILDING COMPLIANCE</small></span></div>
+      <h2>One register for every safety-critical system — and proof every test happened.</h2>
+      <ul>
+        <li>Asset register &amp; QR tagging</li>
+        <li>Statutory PPM calendar &amp; alerts</li>
+        <li>Contractor QR sign-in &amp; evidence</li>
+        <li>Golden thread &amp; BSR-ready reports</li>
+      </ul>
+    </div>
+    <div class="lgx-form">
+      <h3>Angel Way</h3>
+      <div class="s">Romford · 7 blocks · 351 flats</div>
+      <label>Development</label>
+      <div class="lgx-ro">🏢 Angel Way, Romford</div>
+      <label>Managing agent</label>
+      <div class="lgx-ro">Winslow Group</div>
+      <label style="margin-top:14px">Access code</label>
+      <input id="lg-in" type="text" placeholder="••••••" autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="lgx-btn" onclick="doLogin()">Sign in to platform →</button>
+      <div class="lgx-err" id="lg-err"></div>
+      <div class="lgx-hint">Demo access code: <b>ANGEL</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- SELF-SERVICE FORMS (QR targets) -->
+<div id="formscreen">
+  <div class="wm"></div>
+  <div class="fs-top"><span class="hmark">H</span><div class="t">HosPRO<small>ANGEL WAY · ROMFORD</small></div><span class="fs-link" style="margin-left:auto;color:#8fd3d6" onclick="location.href='./'">✕ Close</span></div>
+  <div class="fs-wrap" id="fs-body"></div>
+</div>
+
+<!-- APP -->
+<div id="app">
+ <div class="wm"></div>
+ <div class="shell">
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="r"><span class="hmark">H</span><div class="t">HosPRO<small>BUILDING COMPLIANCE</small></div></div>
+      <div class="l2">Angel Way · Romford</div>
+    </div>
+    <div class="sb-prop"><div class="sb-prop-cap">Block</div>
+      <select class="sb-prop-sel" id="blk-sel" onchange="setBlk(this.value)"></select>
+    </div>
+    <div class="sb-grp">Main</div>
+    <button class="sb-i active" id="nav-overview" onclick="go('overview')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Compliance overview</button>
+    <div class="sb-grp">Compliance</div>
+    <button class="sb-i" id="nav-compliance" onclick="go('compliance')"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 4v5c0 4.4-3 8-7 9-4-1-7-4.6-7-9V7z"/></svg>Compliance matrix</button>
+    <button class="sb-i" id="nav-ppm" onclick="go('ppm')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>PPM calendar<span class="bdg amber" id="bdg-ppm">0</span></button>
+    <button class="sb-i" id="nav-assets" onclick="go('assets')"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>Asset register<span class="bdg" id="bdg-assets">0</span></button>
+    <button class="sb-i" id="nav-contractors" onclick="go('contractors')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M13 16h7M16 13v7"/></svg>Contractor QR<span class="bdg" id="bdg-con">0</span></button>
+    <button class="sb-i" id="nav-qr" onclick="go('qr')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M20 14v7M17 20h4M14 20h0"/></svg>QR codes &amp; forms</button>
+    <button class="sb-i" id="nav-alerts" onclick="go('alerts')"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Alerts &amp; escalation<span class="bdg red" id="bdg-alerts">0</span></button>
+    <div class="sb-grp">Building safety</div>
+    <button class="sb-i" id="nav-fire" onclick="go('fire')"><svg viewBox="0 0 24 24"><path d="M12 2c2 4 5 5 5 9a5 5 0 0 1-10 0c0-1 .5-2 1-3 1 1 2 1 2 0 0-2-1-3 2-6z"/></svg>Fire safety &amp; golden thread<span class="bdg red" id="bdg-fra">0</span></button>
+    <button class="sb-i" id="nav-docs" onclick="go('docs')"><svg viewBox="0 0 24 24"><path d="M4 4h10l6 6v10a0 0 0 0 1 0 0H4z"/><path d="M14 4v6h6"/></svg>Documents &amp; safety case</button>
+    <button class="sb-i" id="nav-repairs" onclick="go('repairs')"><svg viewBox="0 0 24 24"><path d="M14 7a4 4 0 0 1-5 5l-6 6 2 2 6-6a4 4 0 0 0 5-5z"/></svg>Repairs<span class="bdg amber" id="bdg-rep">0</span></button>
+    <div class="sb-grp">Records</div>
+    <button class="sb-i" id="nav-blocks" onclick="go('blocks')"><svg viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6M7 10h.01M12 10h.01M17 10h.01"/></svg>Blocks</button>
+    <button class="sb-i" id="nav-reports" onclick="go('reports')"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>Reports</button>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div class="tb-date" id="tb-date">—<small id="tb-sub">Welcome back · Angel Way</small></div>
+      <div class="tb-r">
+        <span class="tb-badge">● Golden thread live</span>
+        <div class="who">Signed in as <b>Building Manager</b><br>Winslow Group · <a onclick="logout()">Sign out</a></div>
+      </div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="foot">HosPRO Building Compliance · Angel Way, Romford · 7 blocks · 351 flats · Figures shown are sample data for demonstration</div>
+  </div>
+ </div>
+</div>
+
+<script src="aw-qr.js"></script>
+<script>
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function seeded(n){var x=(n*9301+49297)%233280;return function(){x=(x*9301+49297)%233280;return x/233280;};}
+function grp(a,f){var m={};a.forEach(function(x){var k=f(x);if(k==null||k==='')return;m[k]=(m[k]||0)+1;});return m;}
+
+/* ---------------- DATA ---------------- */
+var BLOCKS=[
+ {id:'bryony',name:'Bryony Heights',flats:56,storeys:'B + G + 15',hrb:true,bsr:'HRB18937P9C7',council:'Havering'},
+ {id:'begonia',name:'Begonia Mansions',flats:85,storeys:'B + G + 7',hrb:true,bsr:'HRB18936T6G4',council:'Newham (to confirm)'},
+ {id:'calla',name:'Calla Mansions',flats:71,storeys:'B + G + 8',hrb:true,bsr:'HRB18938G4J8',council:'Lambeth'},
+ {id:'hyacinth',name:'Hyacinth Mansions',flats:31,storeys:'B + G + 6',hrb:true,bsr:'HRB19220W1Z6',council:'To confirm'},
+ {id:'cosmos',name:'Cosmos Mansions',flats:35,storeys:'B + G + 6',hrb:true,bsr:'HRB19219D6L6',council:'Havering'},
+ {id:'cassis',name:'Cassis Mansions',flats:54,storeys:'B + G + 5 (~15m)',hrb:false,bsr:'—',council:'Lambeth'},
+ {id:'filaree',name:'Filaree Mansions',flats:19,storeys:'G + 4 (~15m)',hrb:false,bsr:'—',council:'Lambeth'}
+];
+function blockName(id){var b=BLOCKS.filter(function(x){return x.id===id;})[0];return b?b.name:id;}
+var HRB_IDS=BLOCKS.filter(function(b){return b.hrb;}).map(function(b){return b.id;});
+
+// Asset register — system, category, where, count, model
+var ASSETS=[
+ ['Fire alarm panel & detection (L5)','Fire & life safety','Every block, car deck',7,'Advanced MxPro 5'],
+ ['Flat smoke & heat alarms (LD2, Grade D)','Fire & life safety','Every flat',351,'HiSpec'],
+ ['AOV / smoke control panels','Fire & life safety','Risers',10,'Haes MZAOV-1003'],
+ ['Smoke control dampers (SD-EI120S)','Fire & life safety','Corridor shafts, each floor',135,'—'],
+ ['Roof smoke vents & extract fans','Fire & life safety','Stair & shaft heads',11,'—'],
+ ['Emergency lighting','Fire & life safety','Escape routes, car deck',null,'—'],
+ ['Dry risers','Fire & life safety','Every block',9,'—'],
+ ['Residential sprinklers & valve sets','Fire & life safety','Every flat & riser',7,'—'],
+ ['Commercial sprinkler tanks & pumps','Fire & life safety','Basement tank room',1,'—'],
+ ['Communal & flat fire doors (FD60S)','Fire & life safety','Every floor & flat',null,'—'],
+ ['Car park smoke & CO ventilation','Fire & life safety','Basement',1,'KHL'],
+ ['Life-safety generator','Fire & life safety','Basement',1,'PHA400Sc / DSE7410'],
+ ['Emergency voice communication (EVC)','Fire & life safety','Refuges, evac lifts',null,'—'],
+ ['Lifts — passenger, firefighting, evacuation','Building plant','Every block',11,'KONE MonoSpace 500/300'],
+ ['Cold water tanks & booster pumps','Building plant','Basement; Filaree ground',3,'GRP sectional'],
+ ['Foul & sump pumps','Building plant','Basement',7,'—'],
+ ['Landlord electrics — MCCB panels & meters','Building plant','Basement & blocks',17,'—'],
+ ['EV chargers','Building plant','Car park',11,'Stark (leased)'],
+ ['Door access & video entry','Security','Entrances, every flat',null,'Hikvision'],
+ ['CCTV','Security','Site-wide',null,'UNV'],
+ ['Roof membrane, gutters & roof safety','Building fabric','Every roof',7,'Protan'],
+ ['Structural fire protection (intumescent, EWS1)','Building fabric','Steel, risers, facade',null,'Golden thread'],
+ ['HIU / Aquafficient heat batteries','In-flat','Every flat',351,'E91'],
+ ['MVHR units','In-flat','Every flat',351,'WHHR Midi']
+];
+
+// PPM templates — system, task, frequency, done by, standard, hrbOnly, freqDays
+var PPM=[
+ ['Fire alarm','Call point / detector test, rotating zones','Weekly','Site staff','BS 5839-1',false,7],
+ ['Fire alarm','Service by engineer','6-monthly','P Tech','BS 5839-1',false,182],
+ ['Flat smoke & heat alarms','Engineer test','Annual','P Tech','Compliance list',false,365],
+ ['Emergency lighting','Function test','Monthly','Site staff','BS 5266-1',false,30],
+ ['Emergency lighting','Full-duration test','Annual','P Tech','BS 5266-1',false,365],
+ ['AOVs, dampers, smoke shafts','Operate via manual control & log','Weekly','Site staff','BS 7346-8',false,7],
+ ['AOVs, dampers, smoke shafts','Full service incl. batteries','6-monthly','P Tech','FRA s9.1',false,182],
+ ['Dry risers','Visual inspection','6-monthly','Artius / FS Fire','BS 9990',false,182],
+ ['Dry risers','Pressure test','Annual','Artius / FS Fire','BS 9990',false,365],
+ ['Residential sprinklers','Service','Annual','Artius / FS Fire','BS 9251',false,365],
+ ['Commercial sprinklers','Pump service & flow checks','6-monthly','FS Fire','LPC TB203',false,182],
+ ['Commercial sprinklers','Tank & strainer inspection','3-yearly','Contractor','LPC TB203',false,1095],
+ ['Life-safety generator','Run & engine service','Annual','Generator contractor','Maintainable items',false,365],
+ ['Car park ventilation','Service extract & thrust fans, CO sensors','Annual','Kevin Hancox Ltd','Compliance list',false,365],
+ ['Communal fire doors','Inspect','Quarterly','Site staff / FRA','Fire Safety (England) Regs 2022',false,91],
+ ['Flat entrance doors','Inspect (best endeavours)','Annual','Site staff / FRA','Fire Safety (England) Regs 2022',false,365],
+ ['Fire risk assessment','Review','Annual','Soldorlet / FireRA','BS 9792:2025',false,365],
+ ['Lifts','Thorough examination','6-monthly',"Insurer's engineer",'LOLER 1998',false,182],
+ ['Lifts','Maintenance visit','Per contract','Deltron Lifts','Compliance list',false,90],
+ ['Electrics (EICR)','Common parts & flats','5-yearly','Marius Tanasie / P Tech','BS 7671',false,1825],
+ ['Water & pumps','Booster, foul & sump service','Annual','KD Pumps','Maintainable items',false,365],
+ ['Water hygiene','Legionella risk assessment','2-yearly','KMS Mech Ltd','HSE ACOP L8',false,730],
+ ['Water hygiene','Temperature checks','Monthly','Site staff','HSE HSG274',false,30],
+ ['Roof','Clear outlets, check membrane','Spring & autumn','Contractor','BS 6229; Protan',false,182],
+ ['Lightning protection','Inspection & test','Annual','Contractor','BS EN 62305',false,365],
+ ['MVHR','Filter & unit service','Annual','KMS Mech Ltd','WHHR Midi manual',false,365],
+ ['HRB firefighting','Lifts, dry risers, smoke control check','Monthly','Site staff','Fire Safety (England) Regs 2022',true,30],
+ ['HRB secure info box','Check & update floor plans / wayfinding','Annual','Building Safety Manager','Fire Safety (England) Regs 2022',true,365],
+ ['Firefighting & evac lifts','Fire switch, recall & EVC handset test','Monthly','Site staff','Fire strategy s7.6',true,30]
+];
+var STATUS_ORDER=['passed','booked','due','progress','overdue','failed'];
+// generate instances per applicable block
+var INST=[];
+(function(){var id=1;var r=seeded(73);
+ PPM.forEach(function(t,ti){
+  var blks=t[5]?HRB_IDS:BLOCKS.map(function(b){return b.id;});
+  blks.forEach(function(bid){
+   var roll=r(); var st = roll<0.60?'passed': roll<0.74?'booked': roll<0.83?'due': roll<0.90?'progress': roll<0.955?'overdue':'failed';
+   var due=new Date(); var off= st==='overdue'?-(3+Math.floor(r()*40)): st==='passed'? (t[6]- Math.floor(r()*t[6]*0.4)) : (Math.floor(r()*40)-5);
+   due.setDate(due.getDate()+off);
+   INST.push({id:id++,sys:t[0],task:t[1],freq:t[2],by:t[3],std:t[4],hrb:t[5],block:bid,status:st,due:due});
+  });
+ });
+})();
+
+// FRA recurring open actions (Priority 2/3)
+var FRA=[
+ ['No secure information box','P2',['begonia','bryony','calla']],
+ ['No fire alarm zone map at the panel','P2',['begonia','calla','cosmos','hyacinth']],
+ ['No fire action notices at call points / entrance','P2',['begonia','bryony','calla','cosmos']],
+ ['Missing cold smoke seals; fire doors not closing / not fire-stopped','P2',['bryony','begonia','calla','hyacinth','cosmos']],
+ ['Compartmentation breaches from service penetrations','P2',['hyacinth','bryony','calla']],
+ ['Dry riser outlets not strapped & padlocked','P3',['begonia','bryony']],
+ ['No roof or stair edge protection','P3',['begonia','bryony']],
+ ['No "Do not use lift in fire" notices; sprinkler valves not labelled','P3',['cosmos','hyacinth']],
+ ['Legionella risk assessment needed','P2',['bryony','begonia','calla','hyacinth','cosmos']],
+ ['Replace fire action notices with Stay Put notices before occupation','P2',['filaree']],
+ ['Sign the sprinkler valve cupboard','P3',['filaree']]
+];
+// contractors on file
+var CONTRACTORS=[
+ ['P Tech','Fire alarm, EL, EICR, MVHR','BAFE SP203','In date'],
+ ['Artius / FS Fire','Dry risers, sprinklers','LPCB','In date'],
+ ['Deltron Lifts','Lift maintenance','SAFed','In date'],
+ ['KD Pumps / Pumps UK','Booster, foul & sump','WJA','In date'],
+ ['Kevin Hancox Ltd','Car park ventilation','—','In date'],
+ ['KMS Mech Ltd','Water hygiene, MVHR','LCA registered','In date'],
+ ['Soldorlet / FireRA','Fire risk assessment','IFE / 4site','In date'],
+ ['Generator contractor','Life-safety generator','—','Renewal due']
+];
+// live contractor sign-in log
+var CLOG=[
+ ['Deltron Lifts','James O.','Lift maintenance — Bryony core 1a','on-site','09:14'],
+ ['P Tech','S. Marius','6-monthly fire alarm service — Calla','signed-out','08:02 → 10:41'],
+ ['KD Pumps','R. Idris','Booster pump service — basement','signed-out','Mon 14:20'],
+ ['Artius / FS Fire','T. Fenn','Dry riser pressure test — Begonia','signed-out','Mon 11:05'],
+ ['KMS Mech Ltd','A. Khan','Legionella temperature checks — Cosmos','signed-out','Fri 13:30']
+];
+// reactive repairs
+var REPAIRS=[
+ ['Bryony 14-07','HIU — no hot water','Heating & hot water','Urgent','In progress','Regency Homes (warranty)'],
+ ['Calla 3-02','Communal corridor light out','Electrics & lighting','Routine','Booked','P Tech'],
+ ['Begonia car park','EV charger bay 4 fault','EV chargers','Routine','Reported','Stark'],
+ ['Hyacinth 5-01','Damp patch to bathroom ceiling','Damp & mould','Urgent','Inspect','Winslow'],
+ ['Cosmos riser','Fire door not self-closing','Fire safety defect','Emergency','In progress','FS Fire'],
+ ['Filaree G-03','Intercom panel not calling','Intercom','Routine','Booked','Hikvision']
+];
+
+/* ---------------- STATE / NAV ---------------- */
+var BLK='all', CUR='overview';
+function blkInst(){ return BLK==='all'?INST:INST.filter(function(i){return i.block===BLK;}); }
+function fraFor(){ var out=[]; FRA.forEach(function(f){ var bs=BLK==='all'?f[2]:f[2].filter(function(b){return b===BLK;}); if(bs.length) out.push({name:f[0],pri:f[1],blocks:bs}); }); return out; }
+function go(v){ CUR=v; [].forEach.call(document.querySelectorAll('.sb-i'),function(b){b.classList.toggle('active',b.id==='nav-'+v);}); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function setBlk(v){ BLK=v; var s=$('blk-sel'); if(s) s.value=v; render(); }
+
+function doLogin(){ var v=($('lg-in').value||'').trim().toUpperCase(); if(v==='ANGEL'||v==='2323'){ $('login').style.display='none'; $('app').style.display='block'; initApp(); } else { $('lg-err').textContent='Incorrect access code.'; } }
+function logout(){ $('app').style.display='none'; $('login').style.display='flex'; $('lg-in').value=''; $('lg-err').textContent=''; }
+function initApp(){ var d=new Date(); $('tb-date').childNodes[0].nodeValue=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var sel=$('blk-sel'); sel.innerHTML='<option value="all">All blocks (portfolio)</option>'+BLOCKS.map(function(b){return '<option value="'+b.id+'">'+esc(b.name)+(b.hrb?' · HRB':'')+'</option>';}).join('');
+  go('overview');
+}
+
+/* ---------------- HELPERS ---------------- */
+function statusLabel(s){return {passed:'Compliant',booked:'Booked',due:'Due',progress:'In progress',overdue:'Overdue',failed:'Failed'}[s]||s;}
+function statChip(s){return '<span class="chip c-'+s+'">'+statusLabel(s)+'</span>';}
+function bars(obj,order,color){var keys=order||Object.keys(obj).sort(function(a,b){return obj[b]-obj[a];});var max=Math.max.apply(null,[1].concat(keys.map(function(k){return obj[k];})));var total=keys.reduce(function(s,k){return s+obj[k];},0)||1;
+ return keys.map(function(k){return '<div class="bar"><div class="bl" title="'+esc(k)+'">'+esc(k)+'</div><div class="bt"><div class="bf" style="width:'+Math.round(obj[k]/max*100)+'%'+(color?';background:'+color:'')+'"></div></div><div class="bn">'+obj[k]+'<small>'+Math.round(obj[k]/total*100)+'%</small></div></div>';}).join('');}
+function donut(parts,center,label){var total=parts.reduce(function(s,p){return s+p[1];},0)||1;var R=52,C=2*Math.PI*R,off=0;
+ var segs=parts.map(function(p){var dash=p[1]/total*C;var s='<circle cx="75" cy="75" r="'+R+'" fill="none" stroke="'+p[2]+'" stroke-width="20" stroke-dasharray="'+dash.toFixed(2)+' '+(C-dash).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 75 75)"/>';off+=dash;return s;}).join('');
+ var leg=parts.map(function(p){return '<div class="bar" style="margin-bottom:6px"><span style="width:10px;height:10px;border-radius:3px;background:'+p[2]+';display:inline-block;margin-right:8px"></span><span style="font:700 12.5px Lato;flex:1">'+esc(p[0])+'</span><b style="font:900 13px Lato">'+p[1]+'</b></div>';}).join('');
+ return '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div style="position:relative;width:150px;height:150px"><svg viewBox="0 0 150 150" width="150" height="150">'+segs+'</svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font:900 24px Lato;color:#16264c">'+center+'</div><div style="font:700 9px Lato;color:#8a94a0;text-transform:uppercase">'+label+'</div></div></div><div style="flex:1;min-width:170px">'+leg+'</div></div>';}
+function statusCounts(list){var c={passed:0,booked:0,due:0,progress:0,overdue:0,failed:0};list.forEach(function(i){c[i.status]++;});return c;}
+function compliancePct(c){var tot=c.passed+c.booked+c.due+c.progress+c.overdue+c.failed||1;return Math.round((c.passed+c.booked+c.progress)/tot*100);}
+
+function setBadges(){ var inst=blkInst(); var c=statusCounts(inst);
+ var assetCount=ASSETS.reduce(function(s,a){return s+(a[3]||0);},0);
+ $('bdg-ppm').textContent=c.due+c.overdue; $('bdg-ppm').className='bdg amber';
+ $('bdg-assets').textContent=ASSETS.length;
+ $('bdg-con').textContent=CLOG.filter(function(x){return x[3]==='on-site';}).length;
+ $('bdg-alerts').textContent=c.overdue+c.failed; $('bdg-alerts').className='bdg red';
+ $('bdg-fra').textContent=fraFor().length; $('bdg-fra').className='bdg red';
+ $('bdg-rep').textContent=REPAIRS.length;
+ $('tb-sub').textContent = BLK==='all'? 'Welcome back · Angel Way portfolio' : 'Welcome back · '+blockName(BLK);
+}
+
+/* ---------------- RENDER ---------------- */
+function render(){ setBadges(); var b=$('body'); if(!b) return;
+ b.innerHTML = ({overview:vOverview,compliance:vCompliance,ppm:vPPM,assets:vAssets,contractors:vContractors,qr:vQR,alerts:vAlerts,fire:vFire,docs:vDocs,repairs:vRepairs,blocks:vBlocks,reports:vReports}[CUR]||vOverview)();
+}
+function help(txt){return '<div class="help"><span class="i">i</span><span>'+txt+'</span></div>';}
+
+function vOverview(){ var inst=blkInst(); var c=statusCounts(inst); var pct=compliancePct(c);
+ var scope = BLK==='all'?'across all 7 blocks':'for '+blockName(BLK);
+ var assetCount=ASSETS.reduce(function(s,a){return s+(a[3]||0);},0);
+ var kpi=[
+  ['blue','overview',(BLK==='all'?'7':'1'),'Block'+(BLK==='all'?'s':''),(BLK==='all'?'5 HRB · 2 below 18m':blockName(BLK))],
+  ['good','compliance',pct+'%','Compliant',c.passed+' tasks in date'],
+  ['amber','ppm',c.due+c.booked,'Due / booked','planned work'],
+  ['red','alerts',c.overdue,'Overdue','needs action now'],
+  ['red','alerts',c.failed,'Failed checks','defect raised'],
+  ['purple','fire',fraFor().length,'Open FRA actions','golden thread'],
+  ['','assets',ASSETS.length,'Asset types',assetCount.toLocaleString('en-GB')+' tagged assets']
+ ].map(function(k){return '<div class="kpi '+k[0]+'" onclick="go(\''+k[1]+'\')"><div class="v">'+k[2]+'</div><div class="l">'+k[3]+'</div><div class="s">'+k[4]+'</div></div>';}).join('');
+ // compliance by block
+ var byBlock={}; (BLK==='all'?BLOCKS:BLOCKS.filter(function(x){return x.id===BLK;})).forEach(function(bl){ var ci=statusCounts(INST.filter(function(i){return i.block===bl.id;})); byBlock[bl.name]=compliancePct(ci); });
+ var statusParts=[['Compliant',c.passed,'#1aa260'],['Booked',c.booked,'#2f80d8'],['Due',c.due,'#9aa6b8'],['In progress',c.progress,'#7c3aed'],['Overdue',c.overdue,'#d8574d'],['Failed',c.failed,'#c0392b']].filter(function(x){return x[1]>0;});
+ // upcoming / overdue
+ var attn=inst.filter(function(i){return i.status==='overdue'||i.status==='due'||i.status==='failed';}).sort(function(a,b){return a.due-b.due;}).slice(0,8);
+ var rows=attn.map(function(i){return '<tr><td><b>'+esc(i.sys)+'</b><div class="sub">'+esc(i.task)+'</div></td><td>'+esc(blockName(i.block))+'</td><td>'+i.due.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</td><td>'+statChip(i.status)+'</td></tr>';}).join('');
+ return '<div class="eyebrow">Compliance overview · '+(BLK==='all'?'Angel Way, Romford':blockName(BLK))+'</div><h1 class="pg">'+(BLK==='all'?'Angel Way — one register, every block':blockName(BLK))+'</h1>'+
+  help('<b>Compliance overview</b> — live safety-critical compliance '+scope+'. Every tile drills in. Figures are generated from the asset register and statutory PPM schedule.')+
+  '<div class="kpis">'+kpi+'</div>'+
+  '<div class="grid2"><div class="card"><h3>🛡️ Compliance status</h3>'+donut(statusParts,pct+'%','compliant')+'</div>'+
+  '<div class="card"><h3>🏢 Compliance by block</h3>'+bars(byBlock,Object.keys(byBlock),'#128a8f')+'</div></div>'+
+  '<div class="card"><h3>⚠️ Needs attention <span class="mu">overdue, due &amp; failed</span></h3><table><thead><tr><th>System</th><th>Block</th><th>Due</th><th>Status</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4" class="sub">Nothing outstanding — all tasks in date.</td></tr>')+'</tbody></table><div class="note">A failed or overdue life-safety task auto-creates a repair job and escalates to the Building Safety Manager — and, for HRB systems, prompts an LFB report after 24 hours.</div></div>';
+}
+
+function vCompliance(){ var inst=blkInst();
+ var systems=[]; inst.forEach(function(i){if(systems.indexOf(i.sys)<0)systems.push(i.sys);});
+ var rows=systems.map(function(sy){ var li=inst.filter(function(i){return i.sys===sy;}); var c=statusCounts(li); var pct=compliancePct(c);
+  var mini=STATUS_ORDER.filter(function(s){return c[s];}).map(function(s){return '<span class="chip c-'+s+'" style="margin-right:4px">'+c[s]+' '+statusLabel(s)+'</span>';}).join('');
+  var col=pct>=90?'#1aa260':pct>=70?'#e0a33a':'#d8574d';
+  return '<tr><td><b>'+esc(sy)+'</b></td><td style="width:120px"><div class="bt" style="height:12px"><div class="bf" style="width:'+pct+'%;background:'+col+'"></div></div></td><td style="width:50px"><b>'+pct+'%</b></td><td>'+mini+'</td></tr>';}).join('');
+ return '<div class="eyebrow">Live compliance</div><h1 class="pg">Compliance matrix</h1>'+
+  help('<b>Compliance matrix</b> — percentage compliant per safety-critical system, '+(BLK==='all'?'across the portfolio':'for '+blockName(BLK))+', with a live Due / Booked / Passed / Failed / Overdue breakdown. This is the one-click evidence view for the BSR, LFB, insurers or a council audit.')+
+  '<div class="card"><table><thead><tr><th>System</th><th>Compliant</th><th>%</th><th>Breakdown</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+function vPPM(){ var inst=blkInst().slice().sort(function(a,b){return a.due-b.due;});
+ var rows=inst.map(function(i){return '<tr><td><b>'+esc(i.sys)+'</b><div class="sub">'+esc(i.task)+'</div></td><td>'+esc(blockName(i.block))+'</td><td>'+esc(i.freq)+'</td><td>'+esc(i.by)+'</td><td><span class="sub">'+esc(i.std)+'</span></td><td>'+i.due.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'})+'</td><td>'+statChip(i.status)+'</td></tr>';}).join('');
+ return '<div class="eyebrow">Planned maintenance</div><h1 class="pg">PPM calendar</h1>'+
+  help('<b>PPM calendar</b> — the platform generates every statutory task automatically from the asset register, assigns it to staff or a contractor, and only rolls the next due date forward when evidence is uploaded. Frequencies come from the FRAs, certificates and contractor quotes.')+
+  '<div class="minis"><div class="mini"><div class="v">'+inst.length+'</div><div class="l">Scheduled tasks</div></div>'+
+   '<div class="mini"><div class="v">'+inst.filter(function(i){return i.status==='overdue';}).length+'</div><div class="l">Overdue</div></div>'+
+   '<div class="mini"><div class="v">'+inst.filter(function(i){return i.status==='booked';}).length+'</div><div class="l">Booked</div></div>'+
+   '<div class="mini"><div class="v">'+inst.filter(function(i){return i.status==='passed';}).length+'</div><div class="l">In date</div></div></div>'+
+  '<div class="card"><table><thead><tr><th>System / task</th><th>Block</th><th>Frequency</th><th>Done by</th><th>Standard</th><th>Next due</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+function vAssets(){ var cats=[]; ASSETS.forEach(function(a){if(cats.indexOf(a[1])<0)cats.push(a[1]);});
+ var body=cats.map(function(cat){ var li=ASSETS.filter(function(a){return a[1]===cat;});
+  return '<div class="ov-sec">'+esc(cat)+'</div><div class="card" style="padding:4px 2px"><table><thead><tr><th>Asset / system</th><th>Where</th><th>Make / model</th><th>Count</th><th>QR tag</th></tr></thead><tbody>'+
+   li.map(function(a,idx){var qr='AW-'+cat.slice(0,2).toUpperCase()+'-'+String(1000+idx*7+idx).slice(1);return '<tr><td><b>'+esc(a[0])+'</b></td><td>'+esc(a[2])+'</td><td class="sub">'+esc(a[4]||'—')+'</td><td>'+(a[3]!=null?a[3]:'<span class="sub">by survey</span>')+'</td><td><span class="chip c-std">⬚ '+qr+'</span></td></tr>';}).join('')+'</tbody></table></div>';
+ }).join('');
+ var total=ASSETS.reduce(function(s,a){return s+(a[3]||0);},0);
+ return '<div class="eyebrow">Asset register</div><h1 class="pg">Asset register</h1>'+
+  help('<b>Asset register</b> — every physical asset (a panel, a riser, a pump set, a lift) has its own record and its own QR tag. Each record holds make, model, serial, installer, install date, warranty, maintaining contractor, linked O&amp;M and certificates, inspection frequency, last done, next due and status.')+
+  '<div class="minis"><div class="mini"><div class="v">'+ASSETS.length+'</div><div class="l">Asset types</div></div><div class="mini"><div class="v">'+total.toLocaleString('en-GB')+'</div><div class="l">Tagged assets</div></div><div class="mini"><div class="v">135</div><div class="l">Smoke dampers</div></div><div class="mini"><div class="v">11</div><div class="l">KONE lifts</div></div></div>'+body;
+}
+
+function vContractors(){ var onsite=CLOG.filter(function(x){return x[3]==='on-site';});
+ var flow='<div class="flow"><div class="fnode">Reception sign-in<small>ID, RAMS, permit, keys</small></div><span class="farr">→</span><div class="fnode">Scan asset QR<small>AOV panel, plant room</small></div><span class="farr">→</span><div class="fnode">Checks &amp; photos<small>checklist for that asset</small></div><span class="farr">→</span><div class="fnode ok">Pass → cert filed<small>next due date set</small></div></div><div class="flow" style="margin-top:8px"><div class="fnode bad">Fail → defect raised<small>repair job + alert</small></div><span class="farr">→</span><div class="fnode">Reception sign-out<small>permits closed, keys back</small></div><span class="farr">→</span><div class="fnode ok">Record complete<small>audit trail saved</small></div></div>';
+ var clog=CLOG.map(function(x){return '<tr><td><b>'+esc(x[0])+'</b><div class="sub">'+esc(x[1])+'</div></td><td>'+esc(x[2])+'</td><td>'+(x[3]==='on-site'?'<span class="chip c-progress">On site</span>':'<span class="chip c-passed">Signed out</span>')+'</td><td class="sub">'+esc(x[4])+'</td></tr>';}).join('');
+ var cons=CONTRACTORS.map(function(c){return '<tr><td><b>'+esc(c[0])+'</b></td><td>'+esc(c[1])+'</td><td>'+esc(c[2])+'</td><td>'+(c[3]==='In date'?'<span class="chip c-passed">In date</span>':'<span class="chip c-overdue">Renewal due</span>')+'</td></tr>';}).join('');
+ return '<div class="eyebrow">Contractor QR workflow</div><h1 class="pg">Contractor QR</h1>'+
+  help('<b>Contractor QR</b> — a contractor cannot close a job without signing in at reception, scanning the QR code at each asset, uploading photos and results, and signing out. That chain is the proof the visit happened. The app works offline in the basement and plant rooms and syncs when back online.')+
+  '<div class="card"><h3>🔗 Every contractor visit leaves a signed, photographed record</h3>'+flow+'</div>'+
+  '<div class="grid2"><div class="card"><h3>🟢 On site &amp; recent visits <span class="mu">'+onsite.length+' on site now</span></h3><table><thead><tr><th>Contractor</th><th>Job</th><th>Status</th><th>When</th></tr></thead><tbody>'+clog+'</tbody></table></div>'+
+  '<div class="card"><h3>🧾 Approved contractors</h3><table><thead><tr><th>Contractor</th><th>Scope</th><th>Accreditation</th><th>Status</th></tr></thead><tbody>'+cons+'</tbody></table></div></div>';
+}
+
+function vAlerts(){ var inst=blkInst();
+ var feed=[]; inst.filter(function(i){return i.status==='overdue';}).slice(0,6).forEach(function(i){feed.push(['#d8574d','Overdue: '+i.sys+' — '+blockName(i.block),'Daily escalation to Responsible Person (Accalia) &amp; Winslow director until closed.','red']);});
+ inst.filter(function(i){return i.status==='failed';}).slice(0,4).forEach(function(i){feed.push(['#c0392b','Failed check: '+i.sys+' — '+blockName(i.block),'Auto-created a repair job; life-safety fail flagged to Building Safety Manager, LFB prompt after 24h.','red']);});
+ inst.filter(function(i){return i.status==='due';}).slice(0,5).forEach(function(i){feed.push(['#e0a33a','Booking due: '+i.sys+' — '+blockName(i.block),'Booking alert to the building manager; contractor gets a booking link.','amber']);});
+ feed.push(['#e0a33a','Certificate expiring: Life-safety generator service','Building manager · 30 days before expiry.','amber']);
+ var fh=feed.map(function(f){return '<div class="alert"><span class="dot" style="background:'+f[0]+'"></span><div><div class="t">'+esc(f[1])+'</div><div class="d">'+f[2]+'</div></div></div>';}).join('');
+ var rules=[
+  ['Contractor task due','60 days (annual+) / 30 days (shorter)','Building manager + contractor','Email &amp; app; booking link'],
+  ['Not booked 14 days before due','Building manager','Email, app, WhatsApp'],
+  ['Not completed 3 days before due','Building manager + BSM','Urgent alert'],
+  ['Overdue','Responsible Person + Winslow director','Daily until closed; red on dashboard'],
+  ['Life-safety system out of service','Building Safety Manager; LFB prompt after 24h','Instant; Stay Put risk flagged'],
+  ['Contractor records a fail / defect','BM; BSM for life-safety','Instant; auto-creates repair job'],
+  ['Certificate / accreditation expiring','Building manager','30 days before expiry']
+ ].map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td class="sub">'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>';}).join('');
+ return '<div class="eyebrow">Alerts, booking &amp; escalation</div><h1 class="pg">Alerts &amp; escalation</h1>'+
+  help('<b>Alerts &amp; escalation</b> — no inspection depends on someone remembering it. The platform books well before each due date and escalates anything missed, failed or left open. Alert lead times and recipients are editable per task type.')+
+  '<div class="grid2"><div class="card"><h3>🔔 Live alert feed</h3>'+(fh||'<div class="sub" style="padding:10px">No active alerts.</div>')+'</div>'+
+  '<div class="card"><h3>⚙️ Escalation rules</h3><table><thead><tr><th>Trigger</th><th>Who is told</th><th></th><th>How</th></tr></thead><tbody>'+rules+'</tbody></table></div></div>';
+}
+
+function vFire(){ var fra=fraFor(); var hrbList=BLK==='all'?BLOCKS.filter(function(b){return b.hrb;}):BLOCKS.filter(function(b){return b.id===BLK&&b.hrb;});
+ var rows=fra.map(function(f){return '<tr><td><b>'+esc(f.name)+'</b></td><td><span class="chip '+(f.pri==='P2'?'c-overdue':'c-due')+'">'+f.pri+'</span></td><td>'+f.blocks.map(blockName).join(', ')+'</td><td><span class="chip c-booked">Task created</span></td></tr>';}).join('');
+ var hrb=hrbList.map(function(b){return '<tr><td><b>'+esc(b.name)+'</b></td><td>'+esc(b.storeys)+'</td><td>'+b.flats+'</td><td><span class="chip c-hrb">'+esc(b.bsr)+'</span></td><td>'+esc(b.council)+'</td></tr>';}).join('');
+ return '<div class="eyebrow">Building safety · golden thread</div><h1 class="pg">Fire safety &amp; golden thread</h1>'+
+  help('<b>Fire safety &amp; golden thread</b> — the live record behind each HRB\'s safety case. Every open FRA action becomes a task with a priority and deadline, closed with a photo so the record proves it. All blocks run a Stay Put strategy; HRB FRAs set the basement &amp; plant rooms to evacuate on the fire alarm.')+
+  '<div class="minis"><div class="mini"><div class="v">'+hrbList.length+'</div><div class="l">Higher-risk buildings</div></div><div class="mini"><div class="v">'+fra.length+'</div><div class="l">Open FRA actions</div></div><div class="mini"><div class="v">~50</div><div class="l">P2/P3 across site</div></div><div class="mini"><div class="v">48.6k</div><div class="l">BORIS seal records</div></div></div>'+
+  (hrb?'<div class="card"><h3>🏢 HRB registration</h3><table><thead><tr><th>Block</th><th>Storeys</th><th>Flats</th><th>BSR registration</th><th>Council (lease)</th></tr></thead><tbody>'+hrb+'</tbody></table></div>':'')+
+  '<div class="card"><h3>🔥 Open FRA actions <span class="mu">from the five HRB FRAs · 4site Consulting</span></h3><table><thead><tr><th>Finding</th><th>Priority</th><th>Blocks</th><th>Golden thread</th></tr></thead><tbody>'+rows+'</tbody></table><div class="note">Any work that affects compartmentation, fire doors or a life-safety system records what changed, who approved it and the updated golden thread. A QR scan in a riser lists the fire-stopping seals there (BORIS); a contractor who cuts a penetration must reference the seal ID and upload a photo of the re-sealed work.</div></div>';
+}
+
+function vDocs(){ var blks=BLK==='all'?BLOCKS:BLOCKS.filter(function(b){return b.id===BLK;});
+ var docs=['Regulation 38 package','Fire strategy & drawings','FRA + action plan (tracked tasks)','Fire alarm zone plan & cause-and-effect','Commissioning certificates','EWS1 / FRAEW','O&M manuals','BSR registration & safety case report'];
+ var cards=blks.map(function(b){ return '<div class="rep"><div class="rt">'+esc(b.name)+(b.hrb?' <span class="chip c-hrb" style="margin-left:4px">HRB</span>':'')+'</div><div class="rd">'+docs.slice(0,b.hrb?8:6).map(function(d){return '📄 '+d;}).join('<br>')+'</div><a class="rb">Open document library ›</a></div>'; }).join('');
+ return '<div class="eyebrow">Documents &amp; safety case</div><h1 class="pg">Documents &amp; safety case</h1>'+
+  help('<b>Documents &amp; safety case</b> — the live record behind each block\'s safety case and golden thread, not a copy of Dropbox. Documents stay linked to the asset or block they describe and keep their version history. The H&amp;S file already holds ~2,700 commissioning certificates filed by block and flat.')+
+  '<div class="rep-grid">'+cards+'</div>';
+}
+
+function vRepairs(){ var rows=REPAIRS.map(function(r){var pc=r[3]==='Emergency'?'c-overdue':r[3]==='Urgent'?'c-progress':'c-due';var sc=r[4]==='In progress'?'c-progress':r[4]==='Booked'?'c-booked':'c-due';return '<tr><td><b>'+esc(r[0])+'</b><div class="sub">'+esc(r[1])+'</div></td><td>'+esc(r[2])+'</td><td><span class="chip '+pc+'">'+esc(r[3])+'</span></td><td><span class="chip '+sc+'">'+esc(r[4])+'</span></td><td class="sub">'+esc(r[5])+'</td></tr>';}).join('');
+ return '<div class="eyebrow">Reactive maintenance</div><h1 class="pg">Repairs</h1>'+
+  help('<b>Repairs</b> — repairs run through the same job record as planned work, so every repair has a reporter, an asset, a deadline, a contractor visit with QR scans and photos, and a sign-off. Residents report via the app or a QR code in each communal area; warranty items go back to the installer, not a paid contractor.')+
+  '<div class="card"><h3>🧰 Open repairs</h3><table><thead><tr><th>Location / issue</th><th>Category</th><th>Priority</th><th>Status</th><th>Assigned</th></tr></thead><tbody>'+rows+'</tbody></table><div class="note">Categories: heating &amp; hot water, leaks, electrics &amp; lighting, appliances, MVHR, doors &amp; fobs, intercom, lifts, damp &amp; mould, pests, communal cleaning, fire safety defect. Damp &amp; mould has its own inspect → report → fix → re-check workflow with fixed timescales and photos at each stage.</div></div>';
+}
+
+function vBlocks(){ var rows=BLOCKS.map(function(b){return '<tr><td><b>'+esc(b.name)+'</b></td><td>'+b.flats+'</td><td>'+esc(b.storeys)+'</td><td>'+(b.hrb?'<span class="chip c-hrb">HRB</span>':'<span class="chip c-std">Below 18m</span>')+'</td><td class="sub">'+esc(b.bsr)+'</td><td>'+esc(b.council)+'</td><td><a onclick="setBlk(\''+b.id+'\');go(\'overview\')">Open ›</a></td></tr>';}).join('');
+ return '<div class="eyebrow">Site &amp; buildings</div><h1 class="pg">Blocks</h1>'+
+  help('<b>Blocks</b> — Angel Way, Romford has 7 residential blocks over a shared basement: 5 registered higher-risk buildings (HRBs) and 2 below 18m. The platform applies a different rule set to each group. 351 flats confirmed by the as-built accommodation schedule.')+
+  '<div class="minis"><div class="mini"><div class="v">7</div><div class="l">Blocks</div></div><div class="mini"><div class="v">351</div><div class="l">Flats</div></div><div class="mini"><div class="v">5</div><div class="l">HRBs (18m+)</div></div><div class="mini"><div class="v">1</div><div class="l">Shared basement</div></div></div>'+
+  '<div class="card" style="padding:4px 2px"><table><thead><tr><th>Block</th><th>Flats</th><th>Storeys</th><th>Class</th><th>BSR registration</th><th>Council (lease)</th><th></th></tr></thead><tbody>'+rows+'</tbody></table><div class="note">All blocks run a Stay Put evacuation strategy. No gas: flats are heated by heat interface units (HIUs) or Aquafficient heat batteries, with MVHR ventilation. The shared basement holds the car park, life-safety generator, sprinkler tanks &amp; pumps, water tanks &amp; booster pumps, 11 EV chargers and the UKPS switch room.</div></div>';
+}
+
+function vReports(){ var items=[
+  ['Live compliance pack','One-click inspection pack per block for the BSR, LFB, insurers or a council audit — Due / Booked / Passed / Failed / Overdue with % compliant.'],
+  ['Monthly council report','Per council: repairs by priority and on-time rate, voids, six-monthly flat inspections and FRA actions.'],
+  ['Contractor log','Who was on site, where, how long, and what evidence they uploaded — with timestamps and photos.'],
+  ['Cost report','By block and budget line, matching the service-charge headings (internal repairs, external repairs, M&amp;E).'],
+  ['Golden thread / safety case','The live safety-case record and change-control history per HRB, BSR-ready.'],
+  ['MOR — mandatory occurrence report','Structural &amp; fire-safety occurrences on HRBs, with the reporting clock and what was sent to the BSR.']
+ ].map(function(it){return '<div class="rep"><div class="rt">'+it[0]+'</div><div class="rd">'+it[1]+'</div><a class="rb">📄 Generate ›</a></div>';}).join('');
+ return '<div class="eyebrow">Reporting</div><h1 class="pg">Reports</h1>'+
+  help('<b>Reports</b> — every action leaves a dated record that can be produced for the Building Safety Regulator, London Fire Brigade, insurers and the councils (Lambeth, Havering, Newham). Reports generate automatically from live data.')+
+  '<div class="rep-grid">'+items+'</div>';
+}
+
+/* ---------------- QR CODES & FORMS ---------------- */
+var QRS=(window.AW_QR||{});
+function vQR(){
+ var posters=[
+  ['📋','Contractor sign-in','Scan at reception to sign in — ID, RAMS, insurance, permit and keys. Required before any asset can be scanned.',QRS.contractor,'contractor'],
+  ['🛠️','Resident fault report','Posted in every communal area — opens a fault form for that exact location so residents report repairs in seconds.',QRS.fault,'fault'],
+  ['✅','Staff checks','Weekly &amp; monthly checks — fire alarm call points, AOV operation, emergency lighting, generator run, fire doors.',QRS.check,'check']
+ ].map(function(p){return '<div class="qr-card"><div style="font-size:22px">'+p[0]+'</div><h3>'+p[1]+'</h3><div class="d">'+p[2]+'</div>'+(p[3]?'<img src="'+p[3]+'" alt="QR">':'<div class="d">QR</div>')+'<div class="qr-open" onclick="location.href=\'./?form='+p[4]+'\'">▶ Open &amp; test form</div></div>';}).join('');
+ var tags=[['Reception desk','AW-RC-001',QRS.reception],['Plant room','AW-PL-014',QRS.plant],['Riser cupboard','AW-RS-032',QRS.riser],['Roof access','AW-RF-007',QRS.roof],['Tank room','AW-TK-002',QRS.tank],['Generator room','AW-GN-001',QRS.generator],['Switch room (UKPS)','AW-SW-001',QRS.switch]]
+  .map(function(t){return '<div class="tag"><div class="hd"><span>ANGEL WAY</span><span>HosPRO</span></div><div class="bd">'+(t[2]?'<img src="'+t[2]+'" alt="QR">':'')+'<div class="id">'+t[1]+'</div><div class="loc">'+esc(t[0])+'</div></div></div>';}).join('');
+ return '<div class="eyebrow">QR codes &amp; forms</div><h1 class="pg">QR codes &amp; forms</h1>'+
+  help('<b>QR codes &amp; forms</b> — print these as posters, or scan them straight off the screen to test each form. One tag goes on every asset in the register, plus every plant room, riser cupboard, roof access, tank room, generator room, switch room and the reception desk. Each tag shows the asset ID and a short code for when the camera fails.')+
+  '<div class="ov-sec">📱 Self-service forms</div><div class="qr-grid">'+posters+'</div>'+
+  '<div class="ov-sec" style="margin-top:8px">🏷️ Asset &amp; location tags <span class="sub" style="font-weight:700;margin-left:8px">1,291 tagged assets · sample of location types below</span></div>'+
+  '<div class="card" style="padding:16px"><div class="tag-grid">'+tags+'</div><div class="note">Every tag scans to the asset\'s record — its O&amp;M, last visit, open defects and the checklist for the task. For plant rooms, roofs and AOV panels the scan records an entry and an exit, giving time spent in each restricted area. <a onclick="window.print()">🖨️ Print the tag sheet ›</a></div></div>';
+}
+
+/* ---------------- SELF-SERVICE FORM SCREENS ---------------- */
+var OPT_BLOCK='<option value="">Select block…</option>'+BLOCKS.map(function(b){return '<option>'+esc(b.name)+'</option>';}).join('');
+function showForm(type,params){ $('login').style.display='none'; $('app').style.display='none'; $('formscreen').style.display='block';
+ var loc=params&&params.get?params.get('loc'):''; var body=$('fs-body');
+ if(type==='contractor') body.innerHTML=fmContractor(loc);
+ else if(type==='fault') body.innerHTML=fmFault(loc);
+ else if(type==='check') body.innerHTML=fmCheck();
+ else if(type==='asset') body.innerHTML=fmAsset(loc);
+ else body.innerHTML=fmContractor(loc);
+}
+function locLabel(l){ if(!l) return ''; return l.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}); }
+function fmContractor(loc){ return '<div class="fs-card"><h2>Contractor sign-in</h2><div class="sub">Angel Way, Romford'+(loc?' · '+esc(locLabel(loc)):'')+' · sign in before you start</div>'+
+  '<div class="fs-f"><label>Contractor / company</label><input id="f1" placeholder="e.g. Deltron Lifts"></div>'+
+  '<div class="fs-f"><label>Your name</label><input id="f2" placeholder="Full name"></div>'+
+  '<div class="fs-f"><label>Block / area</label><select id="f3">'+OPT_BLOCK+'<option>Basement / plant</option></select></div>'+
+  '<div class="fs-f"><label>Work &amp; permit type</label><select id="f4"><option>General works</option><option>Hot works permit</option><option>Roof access permit</option><option>Plant room permit</option><option>Confined space</option></select></div>'+
+  '<div class="fs-f"><label>Keys / fobs taken</label><input id="f5" placeholder="e.g. Riser key x1, fob 204"></div>'+
+  '<label class="fs-chk"><input type="checkbox" id="f6"> I confirm my insurance &amp; accreditation are in date, RAMS are on file, and I have read the FRA and asbestos information.</label>'+
+  '<button class="fs-btn" onclick="fmSubmit(\'Signed in\',\'Scan the QR code at each asset as you work. You cannot sign out until every booked asset has a result and all permits are closed.\')">Sign in →</button></div>'; }
+function fmFault(loc){ return '<div class="fs-card"><h2>Report a repair</h2><div class="sub">Angel Way'+(loc?' · '+esc(locLabel(loc)):'')+' · tell us what\'s wrong and we\'ll sort it</div>'+
+  '<div class="fs-f"><label>Block</label><select id="f1">'+OPT_BLOCK+'<option>Communal / car park</option></select></div>'+
+  '<div class="fs-f"><label>Flat / location</label><input id="f2" placeholder="e.g. Flat 14-07, or corridor level 3"></div>'+
+  '<div class="fs-f"><label>Category</label><select id="f3"><option>Heating &amp; hot water (HIU)</option><option>Leak</option><option>Electrics &amp; lighting</option><option>Appliances</option><option>MVHR / ventilation</option><option>Doors &amp; fobs</option><option>Intercom</option><option>Lift</option><option>Damp &amp; mould</option><option>Pests</option><option>Communal cleaning</option><option>Fire safety defect</option></select></div>'+
+  '<div class="fs-f"><label>What\'s wrong?</label><textarea id="f4" rows="3" placeholder="Describe the problem…"></textarea></div>'+
+  '<div class="fs-f"><label>Photo (optional)</label><input type="file" accept="image/*"></div>'+
+  '<button class="fs-btn" onclick="fmSubmit(\'Repair reported\',\'Thanks — your report has a reference and a target time set by your council SLA. Urgent and fire-safety issues are escalated straight away.\')">Report it →</button></div>'; }
+function fmCheck(){ return '<div class="fs-card"><h2>Staff check</h2><div class="sub">Scan-and-photo check · the record is time &amp; location stamped</div>'+
+  '<div class="fs-f"><label>Check type</label><select id="f1"><option>Fire alarm call point / detector test</option><option>AOV / smoke shaft manual operation</option><option>Emergency lighting function test</option><option>Generator weekly run</option><option>Fire door inspection</option><option>Dry riser visual</option><option>Water temperature check</option></select></div>'+
+  '<div class="fs-f"><label>Block</label><select id="f2">'+OPT_BLOCK+'<option>Basement / plant</option></select></div>'+
+  '<div class="fs-f"><label>Result</label><select id="f3"><option>Pass</option><option>Fail — raise defect</option></select></div>'+
+  '<div class="fs-f"><label>Notes</label><textarea id="f4" rows="2" placeholder="Anything to record…"></textarea></div>'+
+  '<div class="fs-f"><label>Photo evidence</label><input type="file" accept="image/*"></div>'+
+  '<button class="fs-btn" onclick="fmSubmit(\'Check logged\',\'Logged against the asset with a timestamp. A fail auto-creates a repair job and alerts the Building Safety Manager.\')">Log check →</button></div>'; }
+function fmAsset(loc){ return '<div class="fs-card"><h2>Asset scan'+(loc?' · '+esc(locLabel(loc)):'')+'</h2><div class="sub">You must be signed in at reception first. This opens the asset record &amp; checklist.</div>'+
+  '<div class="fs-f"><label>Asset / location</label><input id="f1" value="'+esc(locLabel(loc)||'Asset')+'" readonly></div>'+
+  '<div class="fs-f"><label>Task</label><select id="f2"><option>Service &amp; inspection</option><option>Weekly operation check</option><option>Repair</option></select></div>'+
+  '<div class="fs-f"><label>Result</label><select id="f3"><option>Pass — upload certificate</option><option>Fail — raise defect</option></select></div>'+
+  '<div class="fs-f"><label>Before / after photos</label><input type="file" accept="image/*" multiple></div>'+
+  '<div class="fs-f"><label>Certificate (PDF)</label><input type="file" accept="application/pdf"></div>'+
+  '<button class="fs-btn" onclick="fmSubmit(\'Result recorded\',\'Entry scan logged for this restricted area. The next due date rolls forward only once evidence is uploaded.\')">Record result →</button></div>'; }
+function fmSubmit(title,msg){ $('fs-body').innerHTML='<div class="fs-card"><div class="fs-ok"><div class="big">✓</div><div class="t">'+esc(title)+'</div><div class="d">'+msg+'</div><div class="fs-link" onclick="location.href=\'./\'">← Back to platform</div></div></div>'; }
+
+/* on load: open a self-service form if ?form= is present */
+(function(){ try{ var p=new URLSearchParams(location.search); var f=p.get('form'); if(f){ showForm(f,p); } }catch(e){} })();
+</script>
+</body>
+</html>
