@@ -142,6 +142,46 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:30px;background
 .rep .rd{font:600 12px Lato;color:var(--mut);margin-top:5px;line-height:1.45}
 .rep .rb{display:inline-block;margin-top:10px;background:#eef6f5;color:var(--teal);border:1px solid #cfe7e5;border-radius:8px;padding:6px 12px;font:800 11.5px Lato}
 .foot{padding:18px 26px;color:#9aa6b8;font:600 11px Lato;border-top:1px solid var(--line);text-align:center}
+#nav-qr svg{background:#f0ecfb;stroke:#7c3aed}
+/* watermark */
+.wm{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='170'><text x='8' y='120' font-family='Arial,sans-serif' font-size='24' font-weight='900' fill='%2316264c' transform='rotate(-22 8 120)'>SAMPLE DATA</text></svg>")}
+/* self-service forms */
+#formscreen{display:none;min-height:100vh;background:#eef2f6}
+.fs-top{background:#16264c;color:#fff;padding:15px 22px;display:flex;align-items:center;gap:10px}
+.fs-top .t{font:900 16px Lato}.fs-top .t small{display:block;font:700 8px Lato;letter-spacing:2px;color:#8fd3d6;margin-top:1px}
+.fs-wrap{max-width:560px;margin:26px auto;padding:0 18px;position:relative;z-index:1}
+.fs-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.fs-card h2{font:900 21px Lato;color:var(--navy)}
+.fs-card .sub{font:600 13px Lato;color:var(--mut);margin:4px 0 18px}
+.fs-f{margin-bottom:13px}
+.fs-f label{display:block;font:800 11px Lato;color:#6b7a90;margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
+.fs-f input,.fs-f select,.fs-f textarea{width:100%;padding:11px 12px;border:1.5px solid #e2e8f2;border-radius:10px;font:600 14px Lato;color:var(--navy);background:#fff}
+.fs-f input:focus,.fs-f select:focus,.fs-f textarea:focus{outline:none;border-color:var(--teal)}
+.fs-chk{display:flex;align-items:flex-start;gap:9px;font:700 13px Lato;color:#334;margin-bottom:12px;background:#f6f9fb;border:1px solid var(--line);border-radius:10px;padding:11px}
+.fs-chk input{width:auto;margin-top:2px}
+.fs-btn{width:100%;margin-top:6px;padding:14px;border:none;border-radius:11px;background:var(--navy);color:#fff;font:900 15px Lato;cursor:pointer}
+.fs-btn:hover{background:#1d3669}
+.fs-ok{text-align:center;padding:14px}
+.fs-ok .big{font:900 46px Lato;color:#1aa260}
+.fs-ok .t{font:900 18px Lato;color:var(--navy);margin-top:6px}
+.fs-ok .d{font:600 13px Lato;color:var(--mut);margin-top:6px;line-height:1.5}
+.fs-link{display:inline-block;margin-top:16px;color:var(--teal);font:800 13px Lato;cursor:pointer}
+/* QR section */
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:20px}
+.qr-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;border-top:3px solid var(--teal)}
+.qr-card h3{font:900 15px Lato;color:var(--navy);margin:4px 0}
+.qr-card .d{font:600 11.5px Lato;color:var(--mut);min-height:46px;line-height:1.4}
+.qr-card img{width:148px;height:148px;margin:8px auto;display:block;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff}
+.qr-open{display:inline-block;background:var(--navy);color:#fff;border-radius:9px;padding:9px 16px;font:800 12px Lato;cursor:pointer}
+.qr-open:hover{background:#1d3669}
+.tag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+.tag{border:1.5px solid var(--navy);border-radius:12px;overflow:hidden;background:#fff}
+.tag .hd{background:var(--navy);color:#fff;font:900 10.5px Lato;padding:7px 10px;display:flex;justify-content:space-between;align-items:center}
+.tag .bd{padding:10px;text-align:center}
+.tag img{width:112px;height:112px}
+.tag .id{font:800 12px Lato;color:var(--navy);margin-top:5px}
+.tag .loc{font:600 10px Lato;color:var(--mut)}
+@media print{.sidebar,.topbar,.foot,.help,.wm{display:none!important}.wrap{padding:0}}
 </style>
 </head>
 <body>
@@ -175,8 +215,16 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:30px;background
   </div>
 </div>
 
+<!-- SELF-SERVICE FORMS (QR targets) -->
+<div id="formscreen">
+  <div class="wm"></div>
+  <div class="fs-top"><span class="hmark">H</span><div class="t">HosPRO<small>ANGEL WAY · ROMFORD</small></div><span class="fs-link" style="margin-left:auto;color:#8fd3d6" onclick="location.href='angelway.html'">✕ Close</span></div>
+  <div class="fs-wrap" id="fs-body"></div>
+</div>
+
 <!-- APP -->
 <div id="app">
+ <div class="wm"></div>
  <div class="shell">
   <aside class="sidebar">
     <div class="sb-logo">
@@ -193,6 +241,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:30px;background
     <button class="sb-i" id="nav-ppm" onclick="go('ppm')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>PPM calendar<span class="bdg amber" id="bdg-ppm">0</span></button>
     <button class="sb-i" id="nav-assets" onclick="go('assets')"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>Asset register<span class="bdg" id="bdg-assets">0</span></button>
     <button class="sb-i" id="nav-contractors" onclick="go('contractors')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M13 16h7M16 13v7"/></svg>Contractor QR<span class="bdg" id="bdg-con">0</span></button>
+    <button class="sb-i" id="nav-qr" onclick="go('qr')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M20 14v7M17 20h4M14 20h0"/></svg>QR codes &amp; forms</button>
     <button class="sb-i" id="nav-alerts" onclick="go('alerts')"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Alerts &amp; escalation<span class="bdg red" id="bdg-alerts">0</span></button>
     <div class="sb-grp">Building safety</div>
     <button class="sb-i" id="nav-fire" onclick="go('fire')"><svg viewBox="0 0 24 24"><path d="M12 2c2 4 5 5 5 9a5 5 0 0 1-10 0c0-1 .5-2 1-3 1 1 2 1 2 0 0-2-1-3 2-6z"/></svg>Fire safety &amp; golden thread<span class="bdg red" id="bdg-fra">0</span></button>
@@ -216,6 +265,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:30px;background
  </div>
 </div>
 
+<script src="aw-qr.js"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -392,7 +442,7 @@ function setBadges(){ var inst=blkInst(); var c=statusCounts(inst);
 
 /* ---------------- RENDER ---------------- */
 function render(){ setBadges(); var b=$('body'); if(!b) return;
- b.innerHTML = ({overview:vOverview,compliance:vCompliance,ppm:vPPM,assets:vAssets,contractors:vContractors,alerts:vAlerts,fire:vFire,docs:vDocs,repairs:vRepairs,blocks:vBlocks,reports:vReports}[CUR]||vOverview)();
+ b.innerHTML = ({overview:vOverview,compliance:vCompliance,ppm:vPPM,assets:vAssets,contractors:vContractors,qr:vQR,alerts:vAlerts,fire:vFire,docs:vDocs,repairs:vRepairs,blocks:vBlocks,reports:vReports}[CUR]||vOverview)();
 }
 function help(txt){return '<div class="help"><span class="i">i</span><span>'+txt+'</span></div>';}
 
@@ -530,6 +580,68 @@ function vReports(){ var items=[
   help('<b>Reports</b> — every action leaves a dated record that can be produced for the Building Safety Regulator, London Fire Brigade, insurers and the councils (Lambeth, Havering, Newham). Reports generate automatically from live data.')+
   '<div class="rep-grid">'+items+'</div>';
 }
+
+/* ---------------- QR CODES & FORMS ---------------- */
+var QRS=(window.AW_QR||{});
+function vQR(){
+ var posters=[
+  ['📋','Contractor sign-in','Scan at reception to sign in — ID, RAMS, insurance, permit and keys. Required before any asset can be scanned.',QRS.contractor,'contractor'],
+  ['🛠️','Resident fault report','Posted in every communal area — opens a fault form for that exact location so residents report repairs in seconds.',QRS.fault,'fault'],
+  ['✅','Staff checks','Weekly &amp; monthly checks — fire alarm call points, AOV operation, emergency lighting, generator run, fire doors.',QRS.check,'check']
+ ].map(function(p){return '<div class="qr-card"><div style="font-size:22px">'+p[0]+'</div><h3>'+p[1]+'</h3><div class="d">'+p[2]+'</div>'+(p[3]?'<img src="'+p[3]+'" alt="QR">':'<div class="d">QR</div>')+'<div class="qr-open" onclick="location.href=\'angelway.html?form='+p[4]+'\'">▶ Open &amp; test form</div></div>';}).join('');
+ var tags=[['Reception desk','AW-RC-001',QRS.reception],['Plant room','AW-PL-014',QRS.plant],['Riser cupboard','AW-RS-032',QRS.riser],['Roof access','AW-RF-007',QRS.roof],['Tank room','AW-TK-002',QRS.tank],['Generator room','AW-GN-001',QRS.generator],['Switch room (UKPS)','AW-SW-001',QRS.switch]]
+  .map(function(t){return '<div class="tag"><div class="hd"><span>ANGEL WAY</span><span>HosPRO</span></div><div class="bd">'+(t[2]?'<img src="'+t[2]+'" alt="QR">':'')+'<div class="id">'+t[1]+'</div><div class="loc">'+esc(t[0])+'</div></div></div>';}).join('');
+ return '<div class="eyebrow">QR codes &amp; forms</div><h1 class="pg">QR codes &amp; forms</h1>'+
+  help('<b>QR codes &amp; forms</b> — print these as posters, or scan them straight off the screen to test each form. One tag goes on every asset in the register, plus every plant room, riser cupboard, roof access, tank room, generator room, switch room and the reception desk. Each tag shows the asset ID and a short code for when the camera fails.')+
+  '<div class="ov-sec">📱 Self-service forms</div><div class="qr-grid">'+posters+'</div>'+
+  '<div class="ov-sec" style="margin-top:8px">🏷️ Asset &amp; location tags <span class="sub" style="font-weight:700;margin-left:8px">1,291 tagged assets · sample of location types below</span></div>'+
+  '<div class="card" style="padding:16px"><div class="tag-grid">'+tags+'</div><div class="note">Every tag scans to the asset\'s record — its O&amp;M, last visit, open defects and the checklist for the task. For plant rooms, roofs and AOV panels the scan records an entry and an exit, giving time spent in each restricted area. <a onclick="window.print()">🖨️ Print the tag sheet ›</a></div></div>';
+}
+
+/* ---------------- SELF-SERVICE FORM SCREENS ---------------- */
+var OPT_BLOCK='<option value="">Select block…</option>'+BLOCKS.map(function(b){return '<option>'+esc(b.name)+'</option>';}).join('');
+function showForm(type,params){ $('login').style.display='none'; $('app').style.display='none'; $('formscreen').style.display='block';
+ var loc=params&&params.get?params.get('loc'):''; var body=$('fs-body');
+ if(type==='contractor') body.innerHTML=fmContractor(loc);
+ else if(type==='fault') body.innerHTML=fmFault(loc);
+ else if(type==='check') body.innerHTML=fmCheck();
+ else if(type==='asset') body.innerHTML=fmAsset(loc);
+ else body.innerHTML=fmContractor(loc);
+}
+function locLabel(l){ if(!l) return ''; return l.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}); }
+function fmContractor(loc){ return '<div class="fs-card"><h2>Contractor sign-in</h2><div class="sub">Angel Way, Romford'+(loc?' · '+esc(locLabel(loc)):'')+' · sign in before you start</div>'+
+  '<div class="fs-f"><label>Contractor / company</label><input id="f1" placeholder="e.g. Deltron Lifts"></div>'+
+  '<div class="fs-f"><label>Your name</label><input id="f2" placeholder="Full name"></div>'+
+  '<div class="fs-f"><label>Block / area</label><select id="f3">'+OPT_BLOCK+'<option>Basement / plant</option></select></div>'+
+  '<div class="fs-f"><label>Work &amp; permit type</label><select id="f4"><option>General works</option><option>Hot works permit</option><option>Roof access permit</option><option>Plant room permit</option><option>Confined space</option></select></div>'+
+  '<div class="fs-f"><label>Keys / fobs taken</label><input id="f5" placeholder="e.g. Riser key x1, fob 204"></div>'+
+  '<label class="fs-chk"><input type="checkbox" id="f6"> I confirm my insurance &amp; accreditation are in date, RAMS are on file, and I have read the FRA and asbestos information.</label>'+
+  '<button class="fs-btn" onclick="fmSubmit(\'Signed in\',\'Scan the QR code at each asset as you work. You cannot sign out until every booked asset has a result and all permits are closed.\')">Sign in →</button></div>'; }
+function fmFault(loc){ return '<div class="fs-card"><h2>Report a repair</h2><div class="sub">Angel Way'+(loc?' · '+esc(locLabel(loc)):'')+' · tell us what\'s wrong and we\'ll sort it</div>'+
+  '<div class="fs-f"><label>Block</label><select id="f1">'+OPT_BLOCK+'<option>Communal / car park</option></select></div>'+
+  '<div class="fs-f"><label>Flat / location</label><input id="f2" placeholder="e.g. Flat 14-07, or corridor level 3"></div>'+
+  '<div class="fs-f"><label>Category</label><select id="f3"><option>Heating &amp; hot water (HIU)</option><option>Leak</option><option>Electrics &amp; lighting</option><option>Appliances</option><option>MVHR / ventilation</option><option>Doors &amp; fobs</option><option>Intercom</option><option>Lift</option><option>Damp &amp; mould</option><option>Pests</option><option>Communal cleaning</option><option>Fire safety defect</option></select></div>'+
+  '<div class="fs-f"><label>What\'s wrong?</label><textarea id="f4" rows="3" placeholder="Describe the problem…"></textarea></div>'+
+  '<div class="fs-f"><label>Photo (optional)</label><input type="file" accept="image/*"></div>'+
+  '<button class="fs-btn" onclick="fmSubmit(\'Repair reported\',\'Thanks — your report has a reference and a target time set by your council SLA. Urgent and fire-safety issues are escalated straight away.\')">Report it →</button></div>'; }
+function fmCheck(){ return '<div class="fs-card"><h2>Staff check</h2><div class="sub">Scan-and-photo check · the record is time &amp; location stamped</div>'+
+  '<div class="fs-f"><label>Check type</label><select id="f1"><option>Fire alarm call point / detector test</option><option>AOV / smoke shaft manual operation</option><option>Emergency lighting function test</option><option>Generator weekly run</option><option>Fire door inspection</option><option>Dry riser visual</option><option>Water temperature check</option></select></div>'+
+  '<div class="fs-f"><label>Block</label><select id="f2">'+OPT_BLOCK+'<option>Basement / plant</option></select></div>'+
+  '<div class="fs-f"><label>Result</label><select id="f3"><option>Pass</option><option>Fail — raise defect</option></select></div>'+
+  '<div class="fs-f"><label>Notes</label><textarea id="f4" rows="2" placeholder="Anything to record…"></textarea></div>'+
+  '<div class="fs-f"><label>Photo evidence</label><input type="file" accept="image/*"></div>'+
+  '<button class="fs-btn" onclick="fmSubmit(\'Check logged\',\'Logged against the asset with a timestamp. A fail auto-creates a repair job and alerts the Building Safety Manager.\')">Log check →</button></div>'; }
+function fmAsset(loc){ return '<div class="fs-card"><h2>Asset scan'+(loc?' · '+esc(locLabel(loc)):'')+'</h2><div class="sub">You must be signed in at reception first. This opens the asset record &amp; checklist.</div>'+
+  '<div class="fs-f"><label>Asset / location</label><input id="f1" value="'+esc(locLabel(loc)||'Asset')+'" readonly></div>'+
+  '<div class="fs-f"><label>Task</label><select id="f2"><option>Service &amp; inspection</option><option>Weekly operation check</option><option>Repair</option></select></div>'+
+  '<div class="fs-f"><label>Result</label><select id="f3"><option>Pass — upload certificate</option><option>Fail — raise defect</option></select></div>'+
+  '<div class="fs-f"><label>Before / after photos</label><input type="file" accept="image/*" multiple></div>'+
+  '<div class="fs-f"><label>Certificate (PDF)</label><input type="file" accept="application/pdf"></div>'+
+  '<button class="fs-btn" onclick="fmSubmit(\'Result recorded\',\'Entry scan logged for this restricted area. The next due date rolls forward only once evidence is uploaded.\')">Record result →</button></div>'; }
+function fmSubmit(title,msg){ $('fs-body').innerHTML='<div class="fs-card"><div class="fs-ok"><div class="big">✓</div><div class="t">'+esc(title)+'</div><div class="d">'+msg+'</div><div class="fs-link" onclick="location.href=\'angelway.html\'">← Back to platform</div></div></div>'; }
+
+/* on load: open a self-service form if ?form= is present */
+(function(){ try{ var p=new URLSearchParams(location.search); var f=p.get('form'); if(f){ showForm(f,p); } }catch(e){} })();
 </script>
 </body>
 </html>
