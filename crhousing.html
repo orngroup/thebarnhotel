@@ -239,7 +239,7 @@ body.console .wrap{max-width:1500px}
 #pane-team.on{grid-template-columns:1fr}
 #pane-mgmt.on{grid-template-columns:1fr}
 #pane-clock.on{grid-template-columns:1fr}
-#pane-stock.on,#pane-plant.on,#pane-contractors.on,#pane-hs.on,#pane-faq.on,#pane-aria.on,#pane-journey.on,#pane-residents.on,#pane-occupancy.on,#pane-demographics.on,#pane-council.on,#pane-signin.on,#pane-qr.on{grid-template-columns:1fr}
+#pane-stock.on,#pane-plant.on,#pane-contractors.on,#pane-hs.on,#pane-faq.on,#pane-aria.on,#pane-journey.on,#pane-guide.on,#pane-residents.on,#pane-occupancy.on,#pane-demographics.on,#pane-council.on,#pane-signin.on,#pane-qr.on{grid-template-columns:1fr}
 .req.mj{cursor:pointer}
 .req.mj .chev{margin-left:auto;font-size:10px;color:var(--muted);padding-left:8px}
 .req.mj.open{background:#fff;box-shadow:0 6px 18px rgba(26,43,58,.08)}
@@ -448,6 +448,7 @@ body.console .wrap{max-width:none;margin:0 0 0 238px;padding:98px 30px 46px}
 #nav-dashboard svg{background:#e3f2f2;stroke:#128a8f}
 #nav-aria svg{background:#efe6fb;stroke:#7c3aed}
 #nav-journey svg{background:#e6f7f0;stroke:#128a8f}
+#nav-guide svg{background:#e7f0fb;stroke:#2f80d8}
 .hd-help{display:flex;align-items:flex-start;gap:10px;background:#eef6fb;border:1px solid #d4e6f3;border-radius:12px;padding:11px 14px;margin:0 0 16px;font:600 13px/1.5 Lato;color:#3a536b;max-width:960px}
 .hd-help .hh-i{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:#2f80d8;color:#fff;font:900 12px Georgia,serif;font-style:italic;display:grid;place-items:center;margin-top:1px}
 .hd-help b{color:#1f3b57}
@@ -604,6 +605,62 @@ body.console .daterow{background:#fff;border:1px solid #e9edf3;border-radius:13p
 .jy-save:hover{background:#0e6e73}
 .jy-note{font:600 12px Lato;color:#8a94a0;margin-top:10px}
 .jy-ok{background:#e6f7f0;border:1px solid #9ad9c4;color:#0e6e73;border-radius:10px;padding:12px 14px;font:700 13px Lato;margin-top:12px}
+/* Resident resources */
+.gd-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.gd-tab{border:1px solid #dde3ec;background:#fff;border-radius:10px;padding:9px 16px;font:800 13px Lato;color:#2a3850;cursor:pointer;display:flex;align-items:center;gap:7px}
+.gd-tab:hover{border-color:#9fb6d6}
+.gd-tab.on{background:#16264c;color:#fff;border-color:#16264c}
+.gd-card{background:#fff;border:1px solid #e6ebf2;border-radius:16px;padding:22px 24px;box-shadow:0 1px 3px rgba(16,32,60,.05)}
+.gd-note{font:600 12.5px Lato;color:#8a94a0;margin-top:6px}
+/* floorplans */
+.fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:4px}
+.fp{background:#fff;border:1px solid #e6ebf2;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(16,32,60,.05)}
+.fp .img{height:150px;background:repeating-linear-gradient(45deg,#f3f7fb,#f3f7fb 11px,#eaf0f6 11px,#eaf0f6 22px);display:grid;place-items:center;border-bottom:1px solid #e6ebf2;position:relative}
+.fp .img svg{width:52px;height:52px;stroke:#aebccd;fill:none;stroke-width:1.4}
+.fp .bd{padding:13px 15px}
+.fp .t{font:900 14px Lato;color:#15233f}.fp .s{font:600 11.5px Lato;color:#8a94a0;margin-top:3px}
+.fp .btn{display:inline-block;margin-top:11px;background:#eef3fb;color:#2f80d8;border:1px solid #cfe0f5;border-radius:9px;padding:7px 14px;font:800 12px Lato;cursor:pointer;text-decoration:none}
+.fp .btn:hover{background:#2f80d8;color:#fff;border-color:#2f80d8}
+.fp .pend{position:absolute;top:10px;right:10px;background:#fff6e6;color:#a8771c;border:1px solid #f0dca8;border-radius:999px;padding:3px 9px;font:800 10px Lato}
+.fp.add{border:1.5px dashed #c6d2e0;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:190px;text-align:center;color:#8a94a0;font:800 12.5px Lato;cursor:pointer;gap:8px}
+.fp.add svg{width:30px;height:30px;stroke:#9fb0c4;fill:none;stroke-width:1.6}
+.fp.add:hover{border-color:#2f80d8;color:#2f80d8}
+/* video tour */
+.vid{position:relative;border-radius:18px;overflow:hidden;border:1px solid #223; background:radial-gradient(1200px 400px at 20% -10%,rgba(47,128,216,.35),transparent),linear-gradient(135deg,#0e1f35,#16264c);min-height:320px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;text-decoration:none}
+.vid:hover .play{transform:scale(1.06)}
+.vid .play{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 12px 34px rgba(0,0,0,.4);transition:transform .15s}
+.vid .play svg{width:30px;height:30px;margin-left:5px;fill:#16264c}
+.vid .ov{position:relative;z-index:2;color:#fff;padding:26px}
+.vid .ov .eye{font:800 11px Lato;letter-spacing:1.5px;text-transform:uppercase;color:#8fb8e8}
+.vid .ov h3{font:900 23px Lato;margin-top:7px}
+.vid .ov p{font:600 13.5px Lato;color:#c3d4ea;margin-top:7px;max-width:460px;margin-left:auto;margin-right:auto}
+.vid .ov .tag{display:inline-block;margin-top:16px;background:#2f80d8;color:#fff;border-radius:999px;padding:10px 20px;font:900 13px Lato}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.vgrid{grid-template-columns:1fr}}
+.vtile{background:#fff;border:1px solid #e6ebf2;border-radius:14px;padding:16px 18px}
+.vtile .h{font:900 14px Lato;color:#15233f}.vtile .d{font:600 12.5px Lato;color:#6b7686;margin-top:5px;line-height:1.5}
+/* handbook */
+.hb-lang{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.hb-lang .ll{font:800 11px Lato;color:#8a94a0;text-transform:uppercase;letter-spacing:.6px;margin-right:4px}
+.hb-lb{border:1px solid #dde3ec;background:#fff;border-radius:999px;padding:7px 15px;font:800 12.5px Lato;color:#2a3850;cursor:pointer}
+.hb-lb.on{background:#16264c;color:#fff;border-color:#16264c}
+.hb-lb:hover{border-color:#9fb6d6}
+.hb-ess{background:linear-gradient(135deg,#eef3fb,#eaf6f3);border:1px solid #cfe0f0;border-radius:15px;padding:20px 24px;font:600 14.5px/1.75 Lato;color:#1f2b43;margin-bottom:8px}
+.hb-ess.rtl{direction:rtl;text-align:right}
+.hb-ess .hd{font:900 12px Lato;color:#0e5fa8;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.hb-ess.rtl .hd{flex-direction:row-reverse}
+.hb-toc{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 6px}
+.hb-toc a{font:700 12px Lato;color:#2f80d8;background:#f2f7fd;border:1px solid #dcebfa;border-radius:8px;padding:5px 11px;text-decoration:none}
+.hb-toc a:hover{background:#2f80d8;color:#fff}
+.hb-sec{border-top:1px solid #eef2f7;padding-top:16px;margin-top:18px}
+.hb-sec h4{font:900 16px Lato;color:#15233f;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.hb-sec h4 .ic{font-size:17px}
+.hb-sec p{font:600 13.5px/1.6 Lato;color:#39465c;margin:4px 0}
+.hb-sec ul{margin:6px 0 6px 20px;padding:0}
+.hb-sec li{font:600 13.5px/1.55 Lato;color:#39465c;margin:3px 0}
+.hb-sec .k{font:900 13.5px Lato;color:#16264c}
+.hb-sec .call{background:#fff6e6;border:1px solid #f0dca8;border-radius:10px;padding:10px 14px;font:700 13px Lato;color:#8a5a12;margin:8px 0}
+.hb-sec .emg{background:#fdeaea;border:1px solid #f3b7b7;border-radius:10px;padding:10px 14px;font:700 13px Lato;color:#a12121;margin:8px 0}
 .ov-group{font:900 12.5px Lato;color:#45526a;text-transform:uppercase;letter-spacing:.7px;margin:24px 0 12px;display:flex;align-items:center;gap:8px}
 .ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 @media(max-width:1200px){.ov-grid{grid-template-columns:repeat(2,1fr)}}
@@ -841,6 +898,7 @@ body.role-ops .mgmt-only{display:none!important}
       <div class="sb-cap mgmt-only">Social Housing</div>
       <button class="sb-i mgmt-only" id="nav-aria" onclick="openAria();sbClose()"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 .2.0 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Ask ARIA</button>
       <button class="sb-i mgmt-only" id="nav-journey" onclick="openJourney();sbClose()"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>Journey &amp; Outcomes</button>
+      <button class="sb-i" id="nav-guide" onclick="openResguide();sbClose()"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M13 3v5h5M8 13h8M8 17h5"/></svg>Resident resources</button>
       <button class="sb-i mgmt-only" id="nav-residents" onclick="openResidents();sbClose()"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Residents<span class="cnt" id="bc-res-n">0</span></button>
       <button class="sb-i mgmt-only" id="nav-occupancy" onclick="openOccupancy();sbClose()"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M19 9l-5 5-4-4-3 3"/></svg>Occupancy</button>
       <button class="sb-i mgmt-only" id="nav-demographics" onclick="openDemographics();sbClose()"><svg viewBox="0 0 24 24"><path d="M21 21H3V3"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>Demographics</button>
@@ -1111,6 +1169,7 @@ body.role-ops .mgmt-only{display:none!important}
 
     <div class="pane" id="pane-aria"><div id="aria-body" style="width:100%"></div></div>
     <div class="pane" id="pane-journey"><div id="journey-body" style="width:100%"></div></div>
+    <div class="pane" id="pane-guide"><div id="guide-body" style="width:100%"></div></div>
     <div class="pane" id="pane-residents"><div id="res-body" style="width:100%"></div></div>
     <div class="pane" id="pane-occupancy"><div id="occ-body" style="width:100%"></div></div>
     <div class="pane" id="pane-demographics"><div id="dg-body" style="width:100%"></div></div>
@@ -1834,8 +1893,8 @@ function checkCode(){ const v=($('cg-in').value||'').trim(); if(v==='1357'){ MNT
 function openFire(){ $('ovl-fire').classList.add('on'); }
 function closeFire(){ $('ovl-fire').classList.remove('on'); }
 // Tap a big card → that section takes over the whole page. goHome() returns to the cards.
-const SEC_TITLES={requests:'🧹 Guest Requests', deliveries:'📦 Deliveries', maintenance:'🔧 Maintenance', hub:'🗂️ BarnHUB — Compliance', team:'👷 Resources — Temporary staff', mgmt:'📊 Management — Jobs overview', clock:'🕑 Staff on site — Time & attendance', stock:'📦 Stock', plant:'⚙️ Plant & Equipment', contractors:'🏢 Contractor Database', hs:'🛡️ Health & Safety', faq:'❓ FAQ & Training', aria:'✨ Ask ARIA', journey:'🧭 Resident Journey & Outcomes', residents:'👥 Residents', occupancy:'📈 Occupancy', demographics:'📊 Demographics', council:'🏛️ Council Reports', signin:'🚪 Site sign-in — Visitors & Contractors', qr:'🔳 QR Codes'};
-function sbNav(active){ ['dashboard','deliveries','maintenance','team','hub','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','residents','occupancy','demographics','council','signin','qr'].forEach(k=>{ const el=$('nav-'+k); if(el) el.classList.toggle('active', k===active); }); }
+const SEC_TITLES={requests:'🧹 Guest Requests', deliveries:'📦 Deliveries', maintenance:'🔧 Maintenance', hub:'🗂️ BarnHUB — Compliance', team:'👷 Resources — Temporary staff', mgmt:'📊 Management — Jobs overview', clock:'🕑 Staff on site — Time & attendance', stock:'📦 Stock', plant:'⚙️ Plant & Equipment', contractors:'🏢 Contractor Database', hs:'🛡️ Health & Safety', faq:'❓ FAQ & Training', aria:'✨ Ask ARIA', journey:'🧭 Resident Journey & Outcomes', guide:'📘 Resident resources', residents:'👥 Residents', occupancy:'📈 Occupancy', demographics:'📊 Demographics', council:'🏛️ Council Reports', signin:'🚪 Site sign-in — Visitors & Contractors', qr:'🔳 QR Codes'};
+function sbNav(active){ ['dashboard','deliveries','maintenance','team','hub','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','guide','residents','occupancy','demographics','council','signin','qr'].forEach(k=>{ const el=$('nav-'+k); if(el) el.classList.toggle('active', k===active); }); }
 const SEC_HELP={
   requests:'<b>Guest Requests</b> — log and track resident requests (repairs, housekeeping, welfare). Raise one on the left; the full list and status sit on the right.',
   deliveries:'<b>Deliveries</b> — record parcels and deliveries arriving on site and mark them collected, so nothing goes missing.',
@@ -1850,6 +1909,7 @@ const SEC_HELP={
   faq:'<b>FAQ & Training</b> — quick how-to guidance and training notes for the team.',
   aria:'<b>Ask ARIA</b> — your data assistant for this property. Pick a question on the left and ARIA answers instantly from the live resident, occupancy and compliance data — no spreadsheets needed.',
   journey:'<b>Resident Journey & Outcomes</b> — captures where each family came from, how long they stayed, the support they received, their feedback and where they moved on to — the evidence of savings and outcomes for the council. Catherine & Charlotte feed it with the form at the bottom.',
+  guide:'<b>Resident resources</b> — one place for everything a resident or new staff member needs: property floorplans, the full Resident Handbook in multiple languages, and the fly-through video tours. Switch property from the Overview selector and the floorplans and tours follow.',
   residents:'<b>Residents</b> — the household and resident roster for this property: who is in which unit, key worker, placement reference and support needs.',
   occupancy:'<b>Occupancy</b> — current and historic occupancy, voids and room turnaround against the SLA.',
   demographics:'<b>Demographics</b> — the make-up of residents: ethnicity, age, nationality, gender and household composition — the breakdowns councils ask for.',
@@ -1860,7 +1920,7 @@ const SEC_HELP={
 function sbToggle(){ const s=$('sidebar'); if(s) s.classList.toggle('open'); }
 function sbClose(){ const s=$('sidebar'); if(s) s.classList.remove('open'); }
 function showSection(x){
-  ['requests','deliveries','maintenance','hub','team','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','residents','occupancy','demographics','council','signin','qr'].forEach(s=>{ const p=$('pane-'+s); if(p) p.classList.toggle('on', s===x); });
+  ['requests','deliveries','maintenance','hub','team','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','guide','residents','occupancy','demographics','council','signin','qr'].forEach(s=>{ const p=$('pane-'+s); if(p) p.classList.toggle('on', s===x); });
   const home=$('hd-home'); if(home) home.classList.add('hide');
   const t=$('hd-sec-title'); if(t) t.textContent=SEC_TITLES[x]||'';
   const hp=$('hd-help'), ht=$('hd-help-txt'); if(hp&&ht){ if(SEC_HELP[x]){ ht.innerHTML=SEC_HELP[x]; hp.classList.remove('hide'); } else { hp.classList.add('hide'); } }
@@ -1870,7 +1930,7 @@ function showSection(x){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function goHome(){
-  ['requests','deliveries','maintenance','hub','team','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','residents','occupancy','demographics','council','signin','qr'].forEach(s=>{ const p=$('pane-'+s); if(p) p.classList.remove('on'); });
+  ['requests','deliveries','maintenance','hub','team','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','guide','residents','occupancy','demographics','council','signin','qr'].forEach(s=>{ const p=$('pane-'+s); if(p) p.classList.remove('on'); });
   const home=$('hd-home'); if(home) home.classList.remove('hide');
   const bk=$('hd-back'); if(bk) bk.classList.add('hide');
   const hp=$('hd-help'); if(hp) hp.classList.add('hide');
@@ -3286,6 +3346,7 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     try{ if(onPane('council')) renderCouncil(); }catch(e){}
     try{ if(onPane('aria')) renderAria(); }catch(e){}
     try{ if(onPane('journey')) renderJourney(); }catch(e){}
+    try{ if(onPane('guide')) renderResguide(); }catch(e){}
   }
 })();
 </script>
@@ -3398,5 +3459,99 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
   };
 })();
 </script>
+<script>
+/* ===== Resident resources: floorplans, multi-language handbook, property tours ===== */
+(function(){
+  function g(id){return document.getElementById(id);}
+  var GUIDE_TAB='handbook', HB_LANG='en';
+  window.guideTab=function(t){GUIDE_TAB=t;renderResguide();window.scrollTo(0,0);};
+  window.hbLang=function(l){HB_LANG=l;renderResguide();};
+
+  var FLY='https://next.frame.io/share/35d09c92-a058-4dd0-8c20-5234f62aae4d/view/3ed274dc-dc35-46cd-a411-d2853abbdacf';
+
+  function gdToast(msg){ var t=g('gd-toast'); if(!t){ t=document.createElement('div'); t.id='gd-toast'; t.style.cssText='position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#16264c;color:#fff;font:700 13px Lato;padding:12px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:9999;opacity:0;transition:opacity .2s;max-width:min(520px,90vw);text-align:center'; document.body.appendChild(t);} t.textContent=msg; t.style.opacity='1'; clearTimeout(t._h); t._h=setTimeout(function(){t.style.opacity='0';},3600); }
+  window.gdToast=gdToast;
+
+  /* ---------- Handbook: essentials in several languages ---------- */
+  var ESS={
+    en:{name:'English',rtl:false,hd:'The most important things',txt:'Welcome to your temporary home at The Barn, managed by C&amp;R Housing. Reception is open 24 hours — call 020 3972 2696 for repairs, keys, safety or any concern. In an emergency, or if there is a fire, call 999 and leave the building immediately — go to the assembly point in the car park and do not go back inside until you are told it is safe. Please: cook only in the communal kitchen (never in your room), do not smoke or vape anywhere in the building, keep noise down between 8pm and 8am, and make sure visitors sign in and leave by 9pm. Report any repair, leak or safety problem to reception straight away. If you need this handbook explained, a copy in another language, or help to leave the building in an emergency, please tell reception.'},
+    ar:{name:'العربية',rtl:true,hd:'أهم الأمور',txt:'مرحباً بك في سكنك المؤقت في ذا بارن، الذي تديره شركة C&amp;R Housing. الاستقبال مفتوح على مدار 24 ساعة — اتصل على 2696 3972 020 للإصلاحات أو المفاتيح أو السلامة أو أي استفسار. في حالة الطوارئ أو عند نشوب حريق، اتصل بـ 999 وغادر المبنى فوراً — توجّه إلى نقطة التجمّع في موقف السيارات ولا تعد إلى الداخل حتى يُقال لك إن المكان آمن. الرجاء: الطهي في المطبخ المشترك فقط (وليس في غرفتك)، وعدم التدخين أو استخدام السجائر الإلكترونية في أي مكان داخل المبنى، والحفاظ على الهدوء بين الساعة 8 مساءً و8 صباحاً، والتأكد من أن الزوار يسجّلون دخولهم ويغادرون قبل الساعة 9 مساءً. أبلغ الاستقبال فوراً عن أي إصلاح أو تسرّب أو مشكلة تتعلق بالسلامة. إذا كنت بحاجة إلى شرح هذا الدليل أو إلى نسخة بلغة أخرى، أو إلى مساعدة لمغادرة المبنى في حالة الطوارئ، فيرجى إخبار الاستقبال.'},
+    so:{name:'Soomaali',rtl:false,hd:'Waxyaabaha ugu muhiimsan',txt:'Ku soo dhowow hoygaaga ku-meel-gaarka ah ee The Barn, oo ay maamusho C&amp;R Housing. Qaabilaadda (reception) waa furan tahay 24 saacadood — wac 020 3972 2696 si aad u soo sheegto dayactir, furayaal, badbaado ama wax kasta oo ku welwelsan. Xaalad degdeg ah ama haddii dab dhaco, wac 999 oo isla markiiba ka bax dhismaha — aad meesha lagu kulmo ee baarkinka gaadhiga, oo ha ku soo laaban gudaha ilaa lagu wargeliyo inay ammaan tahay. Fadlan: wax ku kari oo keliya jikada wadaagga ah (ha ku karin qolkaaga), ha sigaar cabin ama vape meelna gudaha dhismaha, buuq yaree inta u dhexeysa 8 fiidnimo iyo 8 subaxnimo, oo hubi in martidu is-diiwaangeliso oo ay baxaan ka hor 9 fiidnimo. U sheeg reception si degdeg ah dayactir, daadasho, ama dhibaato badbaado kasta. Haddii aad u baahan tahay in buug-gacmeedkan laguu sharaxo ama lagugu siiyo luqad kale, ama caawimaad aad uga baxdo dhismaha xaalad degdeg ah, fadlan u sheeg reception.'},
+    fa:{name:'فارسی',rtl:true,hd:'مهم‌ترین نکات',txt:'به خانهٔ موقت خود در The Barn خوش آمدید که توسط C&amp;R Housing اداره می‌شود. پذیرش ۲۴ ساعته باز است — برای تعمیرات، کلید، ایمنی یا هر نگرانی با شمارهٔ 2696 3972 020 تماس بگیرید. در شرایط اضطراری یا هنگام آتش‌سوزی با 999 تماس بگیرید و بلافاصله ساختمان را ترک کنید — به محل تجمع در پارکینگ بروید و تا زمانی که گفته نشده امن است به داخل بازنگردید. لطفاً: فقط در آشپزخانهٔ مشترک آشپزی کنید (نه در اتاق خود)، در هیچ کجای ساختمان سیگار یا ویپ نکشید، بین ساعت ۸ شب تا ۸ صبح سر و صدا نکنید، و مطمئن شوید مهمانان ثبت‌نام می‌کنند و پیش از ساعت ۹ شب خارج می‌شوند. هر تعمیر، نشتی یا مشکل ایمنی را فوراً به پذیرش اطلاع دهید. اگر به توضیح این کتابچه یا نسخه‌ای به زبان دیگر نیاز دارید، یا برای خروج از ساختمان در شرایط اضطراری به کمک نیاز دارید، لطفاً به پذیرش بگویید.'},
+    fr:{name:'Français',rtl:false,hd:'Les points essentiels',txt:'Bienvenue dans votre logement temporaire à The Barn, géré par C&amp;R Housing. La réception est ouverte 24h/24 — appelez le 020 3972 2696 pour les réparations, les clés, la sécurité ou toute préoccupation. En cas d&#39;urgence ou d&#39;incendie, appelez le 999 et quittez immédiatement le bâtiment — rendez-vous au point de rassemblement sur le parking et n&#39;y retournez pas tant qu&#39;on ne vous a pas dit que c&#39;est sûr. Merci de : cuisiner uniquement dans la cuisine commune (jamais dans votre chambre), ne pas fumer ni vapoter dans le bâtiment, limiter le bruit entre 20h et 8h, et veiller à ce que les visiteurs s&#39;enregistrent et partent avant 21h. Signalez immédiatement à la réception toute réparation, fuite ou problème de sécurité. Si vous avez besoin d&#39;explications sur ce guide, d&#39;une version dans une autre langue, ou d&#39;aide pour évacuer en cas d&#39;urgence, veuillez en informer la réception.'},
+    ro:{name:'Română',rtl:false,hd:'Cele mai importante lucruri',txt:'Bun venit în locuința dvs. temporară la The Barn, administrată de C&amp;R Housing. Recepția este deschisă 24 de ore — sunați la 020 3972 2696 pentru reparații, chei, siguranță sau orice nelămurire. În caz de urgență sau incendiu, sunați la 999 și părăsiți imediat clădirea — mergeți la punctul de adunare din parcare și nu reintrați până când nu vi se spune că este sigur. Vă rugăm: gătiți doar în bucătăria comună (niciodată în cameră), nu fumați și nu folosiți țigări electronice nicăieri în clădire, păstrați liniștea între orele 20:00 și 8:00 și asigurați-vă că vizitatorii se înregistrează și pleacă până la ora 21:00. Raportați imediat recepției orice reparație, scurgere sau problemă de siguranță. Dacă aveți nevoie de explicații despre acest ghid, de o versiune în altă limbă sau de ajutor pentru evacuare în caz de urgență, vă rugăm să anunțați recepția.'}
+  };
+  var LANG_ORDER=['en','ar','so','fa','fr','ro'];
+
+  /* ---------- Handbook: full content (English) ---------- */
+  var HB=[
+    {id:'hb-welcome',ic:'🏠',h:'Welcome',body:`<p>The Barn is your <span class="k">temporary home</span> while your housing situation is being resolved. It is on West End Road, Ruislip, HA4 6JB. C&amp;R Housing manages the building day to day; your housing application and placement remain the responsibility of the council that placed you.</p><p>This handbook explains how things work, who can help, and how to stay safe. <span class="k">Other languages and formats</span> (large print, audio, easy-read) are available on request — just ask at reception.</p>`},
+    {id:'hb-help',ic:'☎️',h:'Who can help you',body:`<p><span class="k">Reception</span> is staffed 24 hours a day, every day. Call <span class="k">020 3972 2696</span> or come to the desk for anything at all — repairs, keys, safety concerns, or if you simply need to talk to someone.</p><ul><li><b>The Barn Manager</b> oversees the building and the support team.</li><li><b>Your placing council</b> remains responsible for your housing application and move-on.</li></ul><p>You can expect to be treated with respect and privacy, and to get help if you have a disability or additional needs — please tell reception what support you need.</p>`},
+    {id:'hb-room',ic:'🔑',h:'Your room',body:`<ul><li>You will be given <b>one key</b> per room. Report a lost key to reception at once. Replacement key £10; replacement lock £150.</li><li><span class="k">Cooking is not allowed in rooms</span> — please use the communal kitchen. Each room has an en-suite bathroom.</li><li>Rooms include a fridge/freezer and furniture (bed, wardrobe). <b>Cots are available on request</b> for families with babies.</li><li>Bedding and towels are provided; linen is changed weekly.</li><li>Wi-Fi is available throughout the building.</li><li>Smoke alarms are fitted in the corridors — never cover or remove them.</li></ul>`},
+    {id:'hb-fac',ic:'🏢',h:'Building facilities',body:`<ul><li><b>Reception</b> — open 24/7 by the main entrance.</li><li><b>Car park</b> — communal; please register your vehicle at reception.</li><li><b>Communal kitchen</b> — ground floor of the main building, with ovens, hobs, microwaves, toasters and boiling water. Lockers are available (bring your own padlock). Two fire blankets are provided.</li><li><b>Laundry</b> — tap-and-go machines; use detergent tablets only.</li><li><b>Waste &amp; recycling</b> — bins are by the car park entrance.</li><li><b>Garden / outdoor area</b>, <b>post</b> (delivered to reception) and <b>CCTV</b> for everyone&#39;s safety.</li></ul>`},
+    {id:'hb-maint',ic:'🔧',h:'Repairs & maintenance',body:`<div class="emg">In an emergency — fire, or a risk to life — call 999. For urgent building problems call reception on 020 3972 2696 (24h).</div><p><b>Urgent</b> (reported straight away): loss of power, serious leaks or flooding, no heating or hot water, broken external doors or windows, structural damage.</p><p><b>Non-urgent</b>: minor leaks, broken fixtures, damp or mould — report to reception and they will arrange a repair.</p><div class="call">Deliberate damage to the building or furniture will be charged to the resident responsible.</div>`},
+    {id:'hb-rules',ic:'📋',h:'House rules',body:`<ul><li><b>Occupancy</b> — only the people listed on your placement may stay in the room. No subletting. Tell reception if you will be away overnight.</li><li><b>Visitors</b> — must sign in and out at reception, cannot stay overnight, and must leave by 9pm.</li><li><b>Room inspections</b> — rooms may be inspected (around weekly) to check safety and condition.</li><li><b>Noise</b> — please keep quiet between 8pm and 8am out of respect for other residents.</li><li><b>Smoking &amp; vaping</b> — not permitted anywhere in the building.</li><li><b>Pets</b> — not permitted (registered assistance dogs are welcome).</li><li>Treat staff, other residents and the building with respect, and help keep everyone safe.</li></ul>`},
+    {id:'hb-fire',ic:'🔥',h:'Fire safety',body:`<p><b>Keep your room safe:</b></p><ul><li>No cooking, smoking or candles in rooms.</li><li>Never remove or cover smoke alarms.</li><li>Don&#39;t overload electrical sockets or cables.</li><li>Keep corridors and pathways clear; never prop open fire doors.</li></ul><p><b>Prohibited items:</b> gas cylinders, paraffin/fuel heaters, deep-fat fryers, flammable liquids, and <span class="k">e-bikes and e-scooters</span> (their batteries are a serious fire risk).</p><div class="emg"><b>If there is a fire:</b> raise the alarm, leave immediately — do not stop to collect belongings — close doors behind you, call 999 from outside, go to the <b>assembly point in the car park outside main reception</b>, and do not go back inside until you are told it is safe.</div><p>Fire equipment: smoke alarms in the corridors and two fire blankets in the communal kitchen. If you would need help to evacuate, tell reception so a plan can be made for you.</p>`},
+    {id:'hb-area',ic:'🚉',h:'Local area',body:`<ul><li><b>Transport</b> — Ruislip Underground (Metropolitan &amp; Piccadilly), West Ruislip and Ruislip Gardens (Central line), local buses, and Chiltern Railways.</li><li><b>Hospitals</b> — Hillingdon Hospital and Northwick Park Hospital; call NHS 111 for urgent advice.</li><li><b>GP</b> — Wood Lane Medical Centre. <b>Pharmacy</b> — Boots and others nearby.</li><li><b>Supermarkets</b> — Tesco, Sainsbury&#39;s, Iceland and Waitrose.</li><li><b>Schools</b> — Ruislip Gardens Primary and Ruislip High. <b>Library</b>, <b>Post Office</b> and parks (Ruislip Lido &amp; Woods) nearby.</li><li><b>Job Centre</b> — Uxbridge.</li></ul>`},
+    {id:'hb-children',ic:'🧸',h:'Children & families',body:`<p>Children are welcome. Please supervise them at all times, especially in the kitchen, laundry, car park and stairwells. Cots are available on request.</p><p>Everyone at The Barn has a duty to keep children safe. If you are ever worried about a child&#39;s safety, speak to the C&amp;R Support Officer or reception.</p>`},
+    {id:'hb-support',ic:'🤝',h:'Getting help & safeguarding',body:`<p>If you or someone you know may be at risk, the C&amp;R Support Officer and reception are here to help, and can put you in touch with the right services.</p><ul><li><b>Emergency</b> — 999</li><li><b>Police (non-emergency)</b> — 101</li><li><b>NHS</b> — 111</li><li><b>National Domestic Abuse Helpline</b> — 0808 2000 247</li><li><b>Samaritans</b> — 116 123</li><li><b>Shelter</b> — 0808 800 4444</li></ul>`},
+    {id:'hb-complaints',ic:'💬',h:'Complaints',body:`<p>If something is wrong, please tell us so we can put it right. You can speak to reception or the Barn Manager, or email <span class="k">info@candrhousing.co.uk</span>. Making a complaint will not affect how you are treated.</p>`},
+    {id:'hb-data',ic:'🔒',h:'Your personal information',body:`<p>C&amp;R Housing holds some personal information to run the building and support you, and shares relevant information with the council that placed you (for The Barn, the London Borough of Ealing). CCTV operates for safety. You can ask reception for the full privacy notice.</p>`},
+    {id:'hb-moving',ic:'📦',h:'Moving out',body:`<p>When it is time to move on: return your key, leave the room clean and tidy, and take all of your belongings. The room will be inspected. Any deliberate damage may be charged. Reception can help with questions about your move-on.</p>`},
+    {id:'hb-contacts',ic:'📇',h:'Key contacts',body:`<ul><li><b>Reception (24h)</b> — 020 3972 2696</li><li><b>Email</b> — info@candrhousing.co.uk</li><li><b>Address</b> — The Barn, West End Road, Ruislip, HA4 6JB</li><li><b>Emergencies</b> — 999 · <b>NHS</b> — 111 · <b>Police</b> — 101</li></ul>`}
+  ];
+
+  function renderHB(){
+    var e=ESS[HB_LANG]||ESS.en;
+    var langs='<div class="hb-lang"><span class="ll">Language</span>'+LANG_ORDER.map(function(l){var o=ESS[l];return '<button class="hb-lb'+(HB_LANG===l?' on':'')+'" onclick="hbLang(\''+l+'\')">'+o.name+'</button>';}).join('')+'<button class="hb-lb" onclick="gdToast(\'Translations into other languages are available from reception on request.\')">+ more on request</button></div>';
+    var ess='<div class="hb-ess'+(e.rtl?' rtl':'')+'"><div class="hd">⭐ '+e.hd+'</div>'+e.txt+'</div>';
+    var note='<div class="gd-note" style="margin:0 0 14px">Showing the key points in <b>'+e.name+'</b>. The full handbook below is in English — ask reception for a full printed copy in another language or an accessible format.</div>';
+    var toc='<div class="hb-toc">'+HB.map(function(s){return '<a href="#'+s.id+'">'+s.ic+' '+s.h+'</a>';}).join('')+'</div>';
+    var secs=HB.map(function(s){return '<div class="hb-sec" id="'+s.id+'"><h4><span class="ic">'+s.ic+'</span>'+s.h+'</h4>'+s.body+'</div>';}).join('');
+    var dl='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="fp btn" style="border:1px solid #cfe0f5" onclick="window.print()">🖨️ Print / save as PDF</button><button class="fp btn" style="border:1px solid #cfe0f5" onclick="gdToast(\'A printed copy and other languages are available at reception.\')">📥 Request another language</button></div>';
+    return '<div class="gd-card"><div style="font:900 20px Lato;color:#15233f">📘 The Barn — Resident Handbook</div><div class="gd-note" style="margin:4px 0 16px">Everything a resident needs to settle in and stay safe. Each C&amp;R property has its own edition; this is the current Barn Hotel handbook.</div>'+langs+ess+note+toc+secs+dl+'</div>';
+  }
+
+  /* ---------- Floorplans ---------- */
+  function plan(title,sub,desc,pending){
+    return '<div class="fp"><div class="img"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 10h8M11 3v18M11 14h10M16 14v7"/></svg>'+(pending?'<span class="pend">Awaiting upload</span>':'')+'</div><div class="bd"><div class="t">'+title+'</div><div class="s">'+sub+'</div><div class="gd-note" style="margin-top:6px">'+desc+'</div><a class="btn" onclick="gdToast(\'Floorplan not yet uploaded — use the Add card to attach a PDF or image.\');return false">View floorplan ›</a></div></div>';
+  }
+  function renderPlans(prop,cur,isBarn,isAll){
+    var intro='<div class="gd-note" style="margin:0 0 14px">Floorplans for <b>'+prop+'</b>. Upload a PDF or image into any slot and staff and residents can view it here. '+(isAll?'Choose a single property from the <b>Overview</b> selector to focus on its plans.':'Switch property from the <b>Overview</b> selector to see other sites.')+'</div>';
+    var cards=[];
+    cards.push(plan('Site &amp; block plan',prop,'Overall site layout, entrances, communal areas, fire exits and the assembly point.',true));
+    var bl=[];
+    try{ bl=crBuildings(); }catch(e){ bl=[]; }
+    bl.slice(0,24).forEach(function(b){ cards.push(plan(esc(b)+' — floor plans',prop,'Room layout, en-suites, communal kitchen and corridor plan.',true)); });
+    cards.push(plan('Accessible &amp; adapted rooms',prop,'Layout of step-free and adapted rooms for residents with mobility needs.',true));
+    var add='<div class="fp add" onclick="gdToast(\'Upload a floorplan PDF or image here. (Demo — upload disabled.)\')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add a floorplan<br><span style="font-weight:600;color:#9fb0c4">PDF or image</span></div>';
+    return '<div class="gd-card"><div style="font:900 20px Lato;color:#15233f">📐 Property floorplans</div>'+intro+'<div class="fp-grid">'+cards.join('')+add+'</div></div>';
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  /* ---------- Property tours (video) ---------- */
+  function renderVideo(prop,cur,isBarn,isAll){
+    var hero='<a class="vid" href="'+FLY+'" target="_blank" rel="noopener"><div class="ov"><div class="eye">Brent — Pinnacle Portfolio</div><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><h3>Fly-through property tour</h3><p>A full walk-through of the Brent homes — rooms, layout and communal spaces — to share with residents, councils and partners before they visit.</p><span class="tag">▶ Watch the fly-through</span></div></a>';
+    var tiles='<div class="vgrid"><div class="vtile"><div class="h">🎬 What it shows</div><div class="d">A continuous fly-through of the property so a family can see their new home before move-in, and a council officer can review it without a site visit.</div></div><div class="vtile"><div class="h">🔗 How to share</div><div class="d">Opens in the Frame.io viewer. Send the link to residents or partners, or show it on the reception screen. New tours drop straight into this library.</div></div></div>';
+    var barn='<div class="vtile" style="margin-top:16px"><div class="h">🏠 The Barn — walkthrough</div><div class="d">A fly-through of The Barn is not yet recorded. Once filmed it will appear here alongside the Brent tour — one tour library per property.</div></div>';
+    return '<div class="gd-card"><div style="font:900 20px Lato;color:#15233f">🎬 Property tours</div><div class="gd-note" style="margin:4px 0 16px">Fly-through video tours of the homes — '+(isBarn?'the Brent portfolio tour is ready; The Barn walkthrough can be added next.':'showing the tour built for the Brent portfolio.')+'</div>'+hero+tiles+(isBarn?barn:'')+'</div>';
+  }
+
+  window.renderResguide=function(){
+    var box=g('guide-body'); if(!box) return;
+    var prop=(g('loc-title')?g('loc-title').textContent:'The Barn Hotel');
+    var cur=window.CR_CURPROP||'barn';
+    var isBarn=(cur==='barn'), isAll=(cur==='all');
+    var tabs=[['handbook','📘','Resident handbook'],['plans','📐','Floorplans'],['video','🎬','Property tours']];
+    var h='<div class="gd-tabs">'+tabs.map(function(t){return '<button class="gd-tab'+(GUIDE_TAB===t[0]?' on':'')+'" onclick="guideTab(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>';}).join('')+'</div>';
+    if(GUIDE_TAB==='handbook') h+=renderHB();
+    else if(GUIDE_TAB==='plans') h+=renderPlans(prop,cur,isBarn,isAll);
+    else h+=renderVideo(prop,cur,isBarn,isAll);
+    box.innerHTML=h;
+  };
+  window.openResguide=function(){ renderResguide(); showSection('guide'); };
+})();
+</script>
+
 </body>
 </html>
