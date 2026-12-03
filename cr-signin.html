@@ -106,6 +106,12 @@ function tick(){ try{ var d=new Date();
   $('clk-d').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/London'}); }catch(e){} }
 setInterval(tick,10000); tick();
 
+/* ---- shared helpers for staff apps ---- */
+var RESPICK='<div class="row2"><div><label>Resident</label><input id="resident" list="reslist" placeholder="Search name or room"></div><div><label>Room / unit</label><input id="room2" placeholder="e.g. GB.12"></div></div>'
+  +'<datalist id="reslist"><option value="Amina Yusuf — GB.12"></option><option value="Daniel Okonkwo — MA.07"></option><option value="Fatima Hassan — GA.03"></option><option value="Mohammed Ali — MA.21"></option><option value="Grace Abara — AB.05"></option></datalist>';
+function ckg(arr){return '<div style="display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:6px">'+arr.map(function(x){return '<label style="display:flex;align-items:center;gap:7px;font:600 13px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#2a3850;background:#f4f7fa;border:1px solid #e1e8f0;border-radius:9px;padding:8px 12px;cursor:pointer"><input type="checkbox" id="'+x[0]+'" style="width:16px;height:16px"> '+x[1]+'</label>';}).join('')+'</div>';}
+var TAS='width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d7dee8;border-radius:10px;font:500 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;resize:vertical';
+
 /* ---- mode config ---- */
 var MODES={
   resident:{ pill:'👤 Resident check-in', pillClass:'', title:'Resident check-in', sub:'Welcome to The Barn. Please register your arrival with us.',
@@ -119,12 +125,17 @@ var MODES={
       +'<div class="row2 fieldgap"><div><label>Mobile number</label><input id="phone" type="tel" inputmode="tel" placeholder="07…"></div><div><label>Email (optional)</label><input id="email" type="email" inputmode="email" placeholder="you@email.com"></div></div>'
       +'<div class="row2 fieldgap"><div><label>Placing council</label><select id="council"><option value="">Select…</option><option>Ealing</option><option>Hillingdon</option><option>Harrow</option><option>Brent</option><option>Hounslow</option><option>Other</option></select></div><div><label>Case / ref no.</label><input id="ref" placeholder="If known"></div></div>'
       +'<div class="row2 fieldgap"><div><label>Emergency contact</label><input id="emname" placeholder="Name"></div><div><label>Their number</label><input id="emphone" type="tel" inputmode="tel" placeholder="07…"></div></div>'
-      +'<div class="fieldgap"><label>Any support or access needs (optional)</label><input id="support" placeholder="e.g. ground-floor room"></div>',
+      +'<div class="fieldgap"><label>Any support or access needs (optional)</label><input id="support" placeholder="e.g. ground-floor room"></div>'
+      +'<div class="fieldgap"><label>Where did you come from? (the start of your journey)</label><select id="fromwhere"><option value="">Select…</option><option>Eviction / end of tenancy</option><option>Another temporary accommodation</option><option>Family or friends</option><option>Rough sleeping</option><option>Hospital or care setting</option><option>Relationship breakdown or fleeing harm</option><option>Other</option></select></div>'
+      +'<div class="fieldgap"><label>Does anyone in the household have support needs? (tick any)</label>'+ckg([['sn_health','Health or disability'],['sn_edu','Education or school'],['sn_lang','Language or ESOL'],['sn_emp','Employment or money']])+'</div>'
+      +'<div class="fieldgap"><label>Any family, employment or other local ties? (optional)</label><input id="ties" placeholder="e.g. child at local school, work nearby"></div>'
+      +'<label class="consent" style="margin-top:12px;background:#fff6e9;border-color:#f0d9a8"><input type="checkbox" id="declare"><span class="ct"><b>Declaration.</b> I confirm no member of this household is disqualified from this accommodation, and that the placing council has been told of any unspent criminal convictions or registered-offender status. I understand this is a family welcome hub.</span></label>',
     consent:'I confirm the details above are correct and consent to C&amp;R Housing holding them for the purpose of my accommodation.',
     buttons:'single', inLabel:'✅ Check in', inSub:'Register arrival',
-    collect:function(){ var o={first:v('first'),last:v('last'),dob:v('dob'),gender:v('gender'),nat:v('nat'),lang:v('lang'),eth:v('eth'),room:v('room'),party:v('party'),kids:v('kids'),phone:v('phone'),email:v('email'),council:v('council'),ref:v('ref'),emname:v('emname'),emphone:v('emphone'),support:v('support')};
+    collect:function(){ var o={first:v('first'),last:v('last'),dob:v('dob'),gender:v('gender'),nat:v('nat'),lang:v('lang'),eth:v('eth'),room:v('room'),party:v('party'),kids:v('kids'),phone:v('phone'),email:v('email'),council:v('council'),ref:v('ref'),emname:v('emname'),emphone:v('emphone'),support:v('support'),fromwhere:v('fromwhere'),needs:[ck('sn_health')?'Health':'',ck('sn_edu')?'Education':'',ck('sn_lang')?'Language':'',ck('sn_emp')?'Employment':''].filter(Boolean).join(', '),ties:v('ties'),declared:ck('declare')?'Yes — no disqualification declared':''};
       if(!o.first||!o.last){return 'Please enter your first and last name.';}
       if(!o.room){return 'Please enter your room or unit.';}
+      if(!ck('declare')){return 'Please complete the declaration to continue.';}
       return o; },
     done:function(o){return {tick:'✅',h:'Checked in',who:o.first+' '+o.last,meta:'Room '+o.room};} },
   visitor:{ pill:'🚪 Visitor sign-in', pillClass:'vis', title:'Visitor sign-in', sub:'Please sign in on arrival and sign out when you leave.',
@@ -150,9 +161,42 @@ var MODES={
       if(!o.first||!o.last){return 'Please enter your first and last name.';}
       if(!o.company){return 'Please enter your company.';}
       return o; },
-    done:function(o,t){return {tick:t==='in'?'🟢':'🔵',h:t==='in'?'Signed in':'Signed out',who:o.first+' '+o.last,meta:o.company};} }
+    done:function(o,t){return {tick:t==='in'?'🟢':'🔵',h:t==='in'?'Signed in':'Signed out',who:o.first+' '+o.last,meta:o.company};} },
+  support:{ pill:'🤝 Support officer', pillClass:'', title:'Support officer — log a meeting', sub:'Record a support contact and the plan for this resident.',
+    coll:'cr_support', photoLabel:'Photo (optional)', photoReq:false,
+    fields: RESPICK
+      +'<div class="row2 fieldgap"><div><label>Meeting type</label><select id="mtype"><option>Welcome / first appointment</option><option>Welfare check</option><option>Benefits and affordability</option><option>Housing / move-on</option><option>Health</option><option>Education / school</option><option>Other</option></select></div><div><label>Days since arrival</label><input id="days" type="number" min="0" inputmode="numeric" placeholder="e.g. 2"></div></div>'
+      +'<div class="fieldgap"><label>Needs addressed (tick any)</label>'+ckg([['n_health','Health'],['n_edu','Education'],['n_lang','Language'],['n_emp','Employment'],['n_ben','Benefits']])+'</div>'
+      +'<div class="row2 fieldgap"><div><label>Affordability check (Entitled To)</label><select id="afford"><option value="">Select…</option><option>Completed</option><option>Referred</option><option>Not yet</option><option>Not needed</option></select></div><div><label>Move-on goal</label><input id="moveon" placeholder="e.g. 2-bed social housing"></div></div>'
+      +'<div class="fieldgap"><label>Meeting notes</label><textarea id="notes" rows="3" placeholder="What was discussed and agreed…" style="'+TAS+'"></textarea></div>'
+      +'<div class="row2 fieldgap"><div><label>Next action</label><input id="next" placeholder="e.g. Benefits appointment"></div><div><label>Next action date</label><input id="nextdate" type="date"></div></div>',
+    consent:'', buttons:'single', inLabel:'💾 Log support meeting', inSub:'Save to resident record',
+    collect:function(){ var r=v('resident'); var o={resident:r,first:r,last:'',room:v('room2'),mtype:v('mtype'),days:v('days'),needs:[ck('n_health')?'Health':'',ck('n_edu')?'Education':'',ck('n_lang')?'Language':'',ck('n_emp')?'Employment':'',ck('n_ben')?'Benefits':''].filter(Boolean).join(', '),afford:v('afford'),moveon:v('moveon'),notes:v('notes'),next:v('next'),nextdate:v('nextdate')};
+      if(!o.resident){return 'Please choose the resident.';} return o; },
+    done:function(o){return {tick:'🤝',h:'Support logged',who:o.resident||'Resident',meta:o.mtype||'Support meeting'};} },
+  inventory:{ pill:'📸 Room inventory', pillClass:'con', title:'Room check-in / check-out', sub:'Record the room condition with photos on turnaround.',
+    coll:'cr_inventory', photoLabel:'Room photo (take 4–5)', photoReq:true,
+    fields: RESPICK
+      +'<div class="row2 fieldgap"><div><label>Direction</label><select id="dir"><option>Check-in (moving in)</option><option>Check-out (moving out)</option></select></div><div><label>Room number</label><input id="roomno" placeholder="e.g. GB.12"></div></div>'
+      +'<div class="fieldgap"><label>Condition (tick when confirmed)</label>'+ckg([['c_clean','Clean'],['c_app','Appliances working'],['c_dmg','No damage'],['c_keys','Keys and fobs issued'],['c_alarm','Smoke alarm tested']])+'</div>'
+      +'<div class="fieldgap"><label>Notes (any damage or issues)</label><textarea id="notes" rows="2" placeholder="e.g. small mark on wardrobe door" style="'+TAS+'"></textarea></div>',
+    consent:'The resident has viewed the room and agrees the condition recorded above.', buttons:'single', inLabel:'📸 Save inventory', inSub:'Store in resident record',
+    collect:function(){ var r=v('resident'); var o={resident:r,first:r,last:'',room:v('room2'),dir:v('dir'),roomno:v('roomno'),cond:[ck('c_clean')?'Clean':'',ck('c_app')?'Appliances working':'',ck('c_dmg')?'No damage':'',ck('c_keys')?'Keys issued':'',ck('c_alarm')?'Alarm tested':''].filter(Boolean).join(', '),notes:v('notes')};
+      if(!o.resident){return 'Please choose the resident.';} return o; },
+    done:function(o){return {tick:'📸',h:'Inventory saved',who:o.resident||'Resident',meta:o.dir||'Room inventory'};} },
+  handbook:{ pill:'📘 Handbook sign-off', pillClass:'', title:'Resident handbook sign-off', sub:'Confirm the resident has been taken through the handbook.',
+    coll:'cr_handbook', photoLabel:'Photo (optional)', photoReq:false,
+    fields: RESPICK
+      +'<div class="fieldgap"><label>Support officer</label><input id="officer" placeholder="Your name"></div>'
+      +'<div class="fieldgap"><label>Basics covered (tick each)</label>'+ckg([['b_fire','What to do in a fire'],['b_help','How to get help and report a repair'],['b_leak','What to do about a leak'],['b_rules','House rules and visitors'],['b_contacts','Key contacts']])+'</div>'
+      +'<div class="fieldgap"><label>Notes (optional)</label><textarea id="notes" rows="2" placeholder="Anything to note…" style="'+TAS+'"></textarea></div>',
+    consent:'I confirm I have received and read the resident handbook and understand what I can and cannot do.', buttons:'single', inLabel:'✅ Confirm sign-off', inSub:'Resident acknowledges',
+    collect:function(){ var r=v('resident'); var o={resident:r,first:r,last:'',room:v('room2'),officer:v('officer'),basics:[ck('b_fire')?'Fire':'',ck('b_help')?'Getting help':'',ck('b_leak')?'Leak':'',ck('b_rules')?'Rules':'',ck('b_contacts')?'Contacts':''].filter(Boolean).join(', '),notes:v('notes')};
+      if(!o.resident){return 'Please choose the resident.';} return o; },
+    done:function(o){return {tick:'📘',h:'Handbook signed off',who:o.resident||'Resident',meta:'First-day induction'};} }
 };
 function v(id){ var e=$(id); return e?(e.value||'').trim():''; }
+function ck(id){ var e=$(id); return !!(e&&e.checked); }
 
 /* pick mode from ?mode= (resident default) */
 var MODE, MK;
@@ -201,7 +245,7 @@ function submitForm(type){
 }
 
 function showDone(type,doc,now){
-  var o={first:doc.first,last:doc.last,room:doc.room,visiting:doc.visiting,company:doc.company};
+  var o=doc;
   var d=MK.done(o,type);
   var t=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
   var card=$('done-card'); $('form-card').style.display='none'; card.style.display='block';
