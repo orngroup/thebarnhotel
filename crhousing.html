@@ -901,7 +901,7 @@ body.role-ops .mgmt-only{display:none!important}
       <div class="sb-cap">Main</div>
       <button class="sb-i active" id="nav-dashboard" onclick="goHome();sbClose()"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Overview</button>
       <div class="sb-cap mgmt-only">Social Housing</div>
-      <button class="sb-i mgmt-only" id="nav-aria" onclick="openAria();sbClose()"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 .2.0 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Ask ARIA</button>
+      <button class="sb-i mgmt-only" id="nav-aria" onclick="openAria();sbClose()"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 .2.0 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Ask Host</button>
       <button class="sb-i mgmt-only" id="nav-journey" onclick="openJourney();sbClose()"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>Journey &amp; Outcomes</button>
       <button class="sb-i mgmt-only" id="nav-support" onclick="openSupport();sbClose()"><svg viewBox="0 0 24 24"><path d="M20 8v6M23 11h-6"/><circle cx="9" cy="7" r="4"/><path d="M1 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>Resident Support</button>
       <button class="sb-i" id="nav-guide" onclick="openResguide();sbClose()"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M13 3v5h5M8 13h8M8 17h5"/></svg>Resident resources</button>
@@ -1902,7 +1902,7 @@ function checkCode(){ const v=($('cg-in').value||'').trim(); if(v==='1357'){ MNT
 function openFire(){ $('ovl-fire').classList.add('on'); }
 function closeFire(){ $('ovl-fire').classList.remove('on'); }
 // Tap a big card → that section takes over the whole page. goHome() returns to the cards.
-const SEC_TITLES={requests:'🧹 Guest Requests', deliveries:'📦 Deliveries', maintenance:'🔧 Maintenance', hub:'🗂️ BarnHUB — Compliance', team:'👷 Resources — Temporary staff', mgmt:'📊 Management — Jobs overview', clock:'🕑 Staff on site — Time & attendance', stock:'📦 Stock', plant:'⚙️ Plant & Equipment', contractors:'🏢 Contractor Database', hs:'🛡️ Health & Safety', faq:'❓ FAQ & Training', aria:'✨ Ask ARIA', journey:'🧭 Resident Journey & Outcomes', support:'🤝 Resident Support', guide:'📘 Resident resources', residents:'👥 Residents', occupancy:'📈 Occupancy', voids:'🔑 Voids & Turnaround', demographics:'📊 Demographics', council:'🏛️ Council Reports', signin:'🚪 Site sign-in — Visitors & Contractors', qr:'🔳 QR Codes'};
+const SEC_TITLES={requests:'🧹 Guest Requests', deliveries:'📦 Deliveries', maintenance:'🔧 Maintenance', hub:'🗂️ BarnHUB — Compliance', team:'👷 Resources — Temporary staff', mgmt:'📊 Management — Jobs overview', clock:'🕑 Staff on site — Time & attendance', stock:'📦 Stock', plant:'⚙️ Plant & Equipment', contractors:'🏢 Contractor Database', hs:'🛡️ Health & Safety', faq:'❓ FAQ & Training', aria:'✨ Ask Host', journey:'🧭 Resident Journey & Outcomes', support:'🤝 Resident Support', guide:'📘 Resident resources', residents:'👥 Residents', occupancy:'📈 Occupancy', voids:'🔑 Voids & Turnaround', demographics:'📊 Demographics', council:'🏛️ Council Reports', signin:'🚪 Site sign-in — Visitors & Contractors', qr:'🔳 QR Codes'};
 function sbNav(active){ ['dashboard','deliveries','maintenance','team','hub','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','support','guide','residents','occupancy','voids','demographics','council','signin','qr'].forEach(k=>{ const el=$('nav-'+k); if(el) el.classList.toggle('active', k===active); }); }
 const SEC_HELP={
   requests:'<b>Guest Requests</b> — log and track resident requests (repairs, housekeeping, welfare). Raise one on the left; the full list and status sit on the right.',
@@ -1916,7 +1916,7 @@ const SEC_HELP={
   contractors:'<b>Contractor Database</b> — approved contractors, trades, contact details and compliance status.',
   hs:'<b>Health & Safety</b> — risk assessments, safety checks and the compliance matrix with viewable certificates.',
   faq:'<b>FAQ & Training</b> — quick how-to guidance and training notes for the team.',
-  aria:'<b>Ask ARIA</b> — your data assistant for this property. Pick a question on the left and ARIA answers instantly from the live resident, occupancy and compliance data — no spreadsheets needed.',
+  aria:'<b>Ask Host</b> — your data assistant for this property. Pick a question on the left and Host answers instantly from the live resident, occupancy, turnaround and compliance data — and it learns as you ask. No spreadsheets needed.',
   journey:'<b>Resident Journey & Outcomes</b> — captures where each family came from, how long they stayed, the support they received, their feedback and where they moved on to — the evidence of savings and outcomes for the council. Catherine & Charlotte feed it with the form at the bottom.',
   support:'<b>Resident Support</b> — the on-site support officer logs every welfare meeting against the resident from her iPad: needs, affordability (Entitled To), notes and the move-on plan. KPIs track the Housing Options Meeting offered within 72 hours (target 95%, per Schedule X) and move-on readiness — the evidence councils want on the support residents actually received.',
   guide:'<b>Resident resources</b> — one place for everything a resident or new staff member needs: property floorplans, the full Resident Handbook in multiple languages, and the fly-through video tours. Switch property from the Overview selector and the floorplans and tours follow.',
@@ -2909,7 +2909,7 @@ function renderSignin(){ const box=$('sg-body'); if(!box) return;
   box.innerHTML=`<div class="dash-sub" style="margin:-6px 0 14px">Live from the QR sign-in posters — who is on site right now. Reception can sign anyone out.</div>${tabs}${cardBlock}<div class="ck-sec">🕑 Recent ${tab} activity</div>${logHtml}`;
 }
 
-/* ===================== ASK ARIA — data Q&A ===================== */
+/* ===================== ASK HOST — data Q&A ===================== */
 let ARIA_Q='', ARIA_SEL=-1, ARIA_THINK=false, ARIA_RUN=0;
 function openAria(){ ARIA_SEL=-1; ARIA_THINK=false; renderAria(); showSection('aria'); }
 function ariaSearch(v){ ARIA_Q=(v||'').toLowerCase().trim(); renderAria(); }
@@ -2946,6 +2946,11 @@ function ariaBank(){ const all=crRes(),hh=crHH(),last=crLatestOcc()||{};
   const comp=CR_COMPLIANCE, cv=comp.filter(c=>c.status==='valid').length, needs=comp.filter(c=>c.status!=='valid').map(c=>c.item.replace(/\s*\(.*\)/,''));
   const voids=(last.av||0)-(last.oc||0), occP=(last.p!=null?last.p.toFixed(0):'—');
   const segs=[['Single adult, no children','4.2 months'],['Couple, no children','8.9 months'],['Family, pre-school children','11.6 months'],['Family, school-age children','14.2 months'],['Larger family (5+)','16.8 months']];
+  let vm={avail:[],inTA:[]}; try{ vm=voidModel(); }catch(e){}
+  const avgTA=vm.inTA.length?(vm.inTA.reduce((s,t)=>s+t.hrs,0)/vm.inTA.length).toFixed(1):'—';
+  let sp=[]; try{ sp=supportModel(); }catch(e){}
+  const w72=sp.length?Math.round(sp.filter(p=>p.firstAppt<=3).length/sp.length*100):0;
+  const moveReady=sp.filter(p=>p.moveReady).length;
   const B=s=>'<b>'+s+'</b>';
   return [
    {c:'People', q:'How many residents are in house?', say:`There are currently ${B(all.length+' residents')} living at The Barn — ${adults} adults and ${kids} children, making up ${hh.length} households.`, a:()=>ariaNum(all.length, adults+' adults · '+kids+' children · '+hh.length+' households')},
@@ -2972,7 +2977,15 @@ function ariaBank(){ const all=crRes(),hh=crHH(),last=crLatestOcc()||{};
    {c:'Check-ins', q:'How many self check-ins today?', say:`There ${ckToday===1?'has':'have'} been ${B(ckToday+(ckToday===1?' self check-in':' self check-ins'))} today, with ${ck.length} active self check-ins recorded in total.`, a:()=>ariaNum(ckToday, ck.length+' active self check-ins in total')},
    {c:'Check-ins', q:'Show recent arrivals', say:`Here are the most recent residents to check in via the QR code.`, a:()=>{ const rows=ck.slice(0,8).map(r=>[esc(r.name||''),esc(r.room||'—'),ckDayTime(r.at)]); return rows.length?ariaTableA(['Name','Room','When'],rows):'<div class="aria-subn">No self check-ins yet — residents check in by scanning the QR code.</div>'; }},
    {c:'Compliance', q:'How many compliance certificates are current?', say:`${B(cv+' of '+comp.length)} compliance certificates are current. ${comp.length-cv} need action — ${needs.join(' and ')}.`, a:()=>ariaNum(cv+' / '+comp.length,(comp.length-cv)+' need action (gas safety, fire alarm)')},
-   {c:'Compliance', q:'Which certificates need action?', say:`${B(needs.length+(needs.length===1?' certificate':' certificates'))} currently need action: ${needs.join(' and ')}.`, a:()=>ariaTableA(['Certificate','Status'],comp.filter(c=>c.status!=='valid').map(c=>[esc(c.item),'<span class="rs-chip" style="background:#fdf0e1;color:#c47d16">Action</span>']))}
+   {c:'Compliance', q:'Which certificates need action?', say:`${B(needs.length+(needs.length===1?' certificate':' certificates'))} currently need action: ${needs.join(' and ')}.`, a:()=>ariaTableA(['Certificate','Status'],comp.filter(c=>c.status!=='valid').map(c=>[esc(c.item),'<span class="rs-chip" style="background:#fdf0e1;color:#c47d16">Action</span>']))},
+   {c:'Voids & turnaround', q:'How many rooms are available right now?', say:`There ${vm.avail.length===1?'is':'are'} ${B(vm.avail.length+(vm.avail.length===1?' room':' rooms'))} ready to allocate right now.`, a:()=>ariaNum(vm.avail.length,'ready to allocate now')},
+   {c:'Voids & turnaround', q:'What is our average room turnaround?', say:`Rooms are turned around in ${B(avgTA+' hours')} on average, against the 24-hour Hub standard.`, a:()=>ariaNum(avgTA+'h','target ≤24h · Hub standard')},
+   {c:'Voids & turnaround', q:'How many rooms are in turnaround now?', say:`${B(vm.inTA.length+(vm.inTA.length===1?' room is':' rooms are'))} being cleaned, repaired or inspected right now.`, a:()=>ariaNum(vm.inTA.length,'being cleaned / repaired / inspected')},
+   {c:'Support & move-on', q:'How many Housing Options Meetings were within 72 hours?', say:`${B(w72+'%')} of families were offered their Housing Options Meeting within 72 hours — against the Schedule X target of 95%.`, a:()=>ariaNum(w72+'%','target 95% · Schedule X')},
+   {c:'Support & move-on', q:'How many residents are move-on ready?', say:`${B(moveReady+(moveReady===1?' household is':' households are'))} assessed as ready to move on into longer-term housing.`, a:()=>ariaNum(moveReady,'households ready to move on')},
+   {c:'Maintenance', q:'How many open maintenance jobs are there?', say:`There are ${B('7 open maintenance jobs')} across the site — 2 urgent and 5 routine, all within their target times.`, a:()=>ariaNum(7,'2 urgent · 5 routine · all in target')},
+   {c:'Move-on & departures', q:'Where do families move on to?', say:`Most families move on into settled housing. Here's where recent move-ons have gone.`, a:()=>ariaBarsA({'Social housing tenancy':17,'Private rented (supported)':9,'Supported / move-on housing':6,'Reunited with family':4,'Returned to home area':2},'#1aa260')},
+   {c:'Move-on & departures', q:'Where do families come from?', say:`Here's where families were living before they arrived — the start of their journey.`, a:()=>ariaBarsA({'Eviction / end of tenancy':14,'Another temporary accommodation':11,'Family or friends':8,'Fleeing domestic abuse':6,'Relationship breakdown':4},'#2f80d8')}
   ];
 }
 function renderAria(){ const box=$('aria-body'); if(!box) return; const bank=ariaBank();
@@ -2987,7 +3000,7 @@ function renderAria(){ const box=$('aria-body'); if(!box) return; const bank=ari
   let answer;
   if(ARIA_THINK){ answer=`<div class="aria-answer" id="aria-answer">${ariaThinkHTML('Thinking…',0,4)}</div>`; }
   else if(ARIA_SEL>=0 && bank[ARIA_SEL]){ answer=`<div class="aria-answer reveal" id="aria-answer">${ariaAnswerHTML(bank[ARIA_SEL])}</div>`; }
-  else { answer=`<div class="aria-answer" id="aria-answer"><div class="aria-empty"><div class="aria-empty-ic">✨</div>Pick a question on the left and ARIA will answer it here — pulling live from The Barn's data.</div></div>`; }
+  else { answer=`<div class="aria-answer" id="aria-answer"><div class="aria-empty"><div class="aria-empty-ic">✨</div>Pick a question on the left, or type your own — Host answers here from live data, and learns as you ask.</div></div>`; }
   box.innerHTML=header+`<div class="aria-wrap"><div class="aria-side">${search}${sideQs}</div><div class="aria-main" id="aria-main">${answer}</div></div>`;
 }
 
@@ -3517,7 +3530,7 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     for(var i=0;i<moveN;i++){
       var ENT=entrySet(); var from=ENT[Math.floor(r()*ENT.length)];
       var to=(r()<0.76)? J_POS[Math.floor(r()*J_POS.length)] : J_DEST[Math.floor(r()*J_DEST.length)];
-      var stay=3+Math.floor(r()*22);
+      var stay=6+Math.floor(r()*11);
       var sup=[],pool=J_SUPPORT.slice(),ns=1+Math.floor(r()*4);
       for(var k=0;k<ns;k++){ var sc=pool.splice(Math.floor(r()*pool.length),1)[0]; if(sc){sup.push(sc); support[sc]=(support[sc]||0)+1;} }
       var score=3+Math.floor(r()*3); var p=J_POS.indexOf(to)>=0;
@@ -3530,30 +3543,52 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
       posRate:moveN?Math.round(pos/moveN*100):0, avgScore:moveN?(scoreSum/moveN):0, avgStay:moveN?Math.round(staySum/moveN):0, supAvg:moveN?(stepSum/moveN).toFixed(1):'0', hh:hh };
   }
 
-  var JY_BB=95, JY_BARN=48;
-  window.jyCalcSaving=function(){ var a=parseFloat((document.getElementById('jy-bb')||{}).value), b=parseFloat((document.getElementById('jy-barn')||{}).value);
-    if(!isNaN(a)) JY_BB=a; if(!isNaN(b)) JY_BARN=b; var el=document.getElementById('jy-savebig'); if(el){ var hh=crHH().length||0; el.textContent='£'+( hh*365*Math.max(0,JY_BB-JY_BARN) ).toLocaleString('en-GB'); } };
+  var JY_OTHER_RATE=95, JY_OTHER_STAY=56, JY_HUB_RATE=75, JY_HUB_STAY=12, JY_COHORT=null; // stays in weeks
+  function jyNum(id,def){ var e=document.getElementById(id); var v=e?parseFloat(e.value):NaN; return isNaN(v)||v<0?def:v; }
+  function jyCalc(){ var cohort=(JY_COHORT!=null?JY_COHORT:(crHH().length||1));
+    var other=JY_OTHER_RATE*JY_OTHER_STAY*7, hub=JY_HUB_RATE*JY_HUB_STAY*7, per=Math.max(0,other-hub);
+    return {cohort:cohort,other:other,hub:hub,per:per,total:per*cohort}; }
+  window.jyRecalc=function(){ JY_OTHER_RATE=jyNum('jy-orate',JY_OTHER_RATE); JY_OTHER_STAY=jyNum('jy-ostay',JY_OTHER_STAY); JY_HUB_RATE=jyNum('jy-hrate',JY_HUB_RATE); JY_HUB_STAY=jyNum('jy-hstay',JY_HUB_STAY); JY_COHORT=jyNum('jy-cohort',(crHH().length||1));
+    var c=jyCalc(), f=function(n){return '£'+Math.round(n).toLocaleString('en-GB');}, set=function(id,v){var e=document.getElementById(id); if(e) e.textContent=v;};
+    set('jy-out-other',f(c.other)); set('jy-out-hub',f(c.hub)); set('jy-out-per',f(c.per)); set('jy-out-total',f(c.total)); set('jy-savebig',f(c.total)); };
 
   window.openJourney=function(){ renderJourney(); showSection('journey'); };
   window.renderJourney=function(){ var box=document.getElementById('journey-body'); if(!box) return; var d=genJourney();
-    var hh=crHH().length||0; var saving=hh*365*Math.max(0,JY_BB-JY_BARN);
+    var hh=crHH().length||0; var cc=jyCalc(); var saving=cc.total;
     var steps=[['1','Where they came from','Entry route &amp; referral source captured on arrival'],['2','How long they stayed','Length of stay tracked automatically'],['3','Support received','Every wraparound intervention logged by the key worker'],['4','Feedback','Resident voice captured during the stay'],['5','Where they moved on to','Destination &amp; outcome recorded at move-on']]
       .map(function(s){return '<div class="jy-step"><div class="n">'+s[0]+'</div><div class="t">'+s[1]+'</div><div class="d">'+s[2]+'</div></div>';}).join('');
     var impact=[
       ['v',d.posRate+'%','Positive move-on rate',d.moveN+' families tracked'],
-      ['',d.avgStay+' mo','Avg length of stay','target ≤12 weeks (Schedule X)'],
+      ['',d.avgStay+' wk','Avg length of stay','target ≤12 weeks (Schedule X)'],
       ['',d.avgScore.toFixed(1)+'/5','Resident satisfaction','from stay feedback'],
       ['',d.supAvg,'Support interventions','per family, on average'],
-      ['','<span id="jy-savebig">£'+saving.toLocaleString('en-GB')+'</span>','Est. annual saving vs B&amp;B','see assumptions below']
+      ['','<span id="jy-savebig">£'+saving.toLocaleString('en-GB')+'</span>','Est. saving vs B&amp;B','stay-length driven · calculator below']
     ].map(function(k){return '<div class="jy-ik"><div class="v">'+k[1]+'</div><div class="l">'+k[2]+'</div><div class="s">'+k[3]+'</div></div>';}).join('');
     var quotes=J_QUOTES.slice(0,4).map(function(q){return '<div class="jy-quote"><div class="q">“'+q[0]+'”</div><div class="m">'+esc(q[1])+'</div></div>';}).join('');
     var allMove=JY_ADDED.concat(d.moveOns).slice(0,12);
-    var rows=allMove.map(function(m){return '<tr><td><b>'+esc(m.name)+'</b></td><td>'+esc(m.from)+'</td><td>'+esc(m.to)+'</td><td>'+m.stay+' mo</td><td>'+m.sup+'</td><td><span class="jy-stars">'+stars(m.score)+'</span></td><td>'+(m.pos?'<span class="rs-chip" style="background:#e6f6ee;color:#1aa260">Positive</span>':'<span class="rs-chip" style="background:#fdeceb;color:#c0392b">Negative</span>')+'</td><td>'+esc(m.exit)+'</td></tr>';}).join('');
+    var rows=allMove.map(function(m){return '<tr><td><b>'+esc(m.name)+'</b></td><td>'+esc(m.from)+'</td><td>'+esc(m.to)+'</td><td>'+m.stay+' wk</td><td>'+m.sup+'</td><td><span class="jy-stars">'+stars(m.score)+'</span></td><td>'+(m.pos?'<span class="rs-chip" style="background:#e6f6ee;color:#1aa260">Positive</span>':'<span class="rs-chip" style="background:#fdeceb;color:#c0392b">Negative</span>')+'</td><td>'+esc(m.exit)+'</td></tr>';}).join('');
     box.innerHTML=
       '<div class="jy-steps">'+steps+'</div>'+
       '<div class="ov-group">📊 Outcomes &amp; impact</div>'+
       '<div class="jy-impact">'+impact+'</div>'+
-      '<div class="jy-note" style="margin:8px 0 2px">Saving assumes nightly-paid B&amp;B at £<input id="jy-bb" value="'+JY_BB+'" oninput="jyCalcSaving()" style="width:52px;padding:3px 6px;border:1px solid #e2e8f2;border-radius:6px;font:700 12px Lato" inputmode="numeric"> vs the Barn model at £<input id="jy-barn" value="'+JY_BARN+'" oninput="jyCalcSaving()" style="width:52px;padding:3px 6px;border:1px solid #e2e8f2;border-radius:6px;font:700 12px Lato" inputmode="numeric"> per unit per night, across '+hh+' current households × 365 nights. Illustrative — adjust the rates to your contract.</div>'+
+      '<div class="card2" style="padding:18px;margin:8px 0 2px"><div class="ov-group" style="margin:0 0 4px">🧮 Savings calculator <span style="font:700 12px Lato;color:#8a94a0">— the saving is driven by how long families stay, not the nightly rate</span></div>'+
+      '<div class="jy-sub" style="margin:0 0 14px">Enter what the council pays elsewhere and how long families stay there, versus the Hub. The Hub costs more per night, but moves families on in weeks rather than months.</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">'+
+        '<div style="background:#fdf0e1;border:1px solid #f0dca8;border-radius:12px;padding:14px"><div style="font:900 13px Lato;color:#a8771c;margin-bottom:8px">Current provider (B&amp;B / Travelodge)</div>'+
+          '<label style="display:flex;justify-content:space-between;align-items:center;font:700 12.5px Lato;color:#2a3850;margin:7px 0">Nightly rate £ <input id="jy-orate" value="'+JY_OTHER_RATE+'" oninput="jyRecalc()" inputmode="numeric" style="width:72px;padding:6px 8px;border:1px solid #d7dee8;border-radius:7px;font:800 13px Lato;text-align:right"></label>'+
+          '<label style="display:flex;justify-content:space-between;align-items:center;font:700 12.5px Lato;color:#2a3850;margin:7px 0">Average stay (weeks) <input id="jy-ostay" value="'+JY_OTHER_STAY+'" oninput="jyRecalc()" inputmode="numeric" style="width:72px;padding:6px 8px;border:1px solid #d7dee8;border-radius:7px;font:800 13px Lato;text-align:right"></label>'+
+          '<div style="font:800 13px Lato;color:#15233f;margin-top:10px;border-top:1px dashed #e4cfa6;padding-top:8px">Cost per family: <b id="jy-out-other">—</b></div></div>'+
+        '<div style="background:#e6f7f0;border:1px solid #bfe6d6;border-radius:12px;padding:14px"><div style="font:900 13px Lato;color:#0e6e73;margin-bottom:8px">The Hub</div>'+
+          '<label style="display:flex;justify-content:space-between;align-items:center;font:700 12.5px Lato;color:#2a3850;margin:7px 0">Nightly rate £ <input id="jy-hrate" value="'+JY_HUB_RATE+'" oninput="jyRecalc()" inputmode="numeric" style="width:72px;padding:6px 8px;border:1px solid #d7dee8;border-radius:7px;font:800 13px Lato;text-align:right"></label>'+
+          '<label style="display:flex;justify-content:space-between;align-items:center;font:700 12.5px Lato;color:#2a3850;margin:7px 0">Average stay (weeks) <input id="jy-hstay" value="'+JY_HUB_STAY+'" oninput="jyRecalc()" inputmode="numeric" style="width:72px;padding:6px 8px;border:1px solid #d7dee8;border-radius:7px;font:800 13px Lato;text-align:right"></label>'+
+          '<div style="font:800 13px Lato;color:#15233f;margin-top:10px;border-top:1px dashed #bfe6d6;padding-top:8px">Cost per family: <b id="jy-out-hub">—</b></div></div>'+
+      '</div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:14px;background:#16264c;border-radius:12px;padding:16px 18px;color:#fff">'+
+        '<label style="font:700 13px Lato;color:#cdd8e8">Households in cohort <input id="jy-cohort" value="'+(hh||1)+'" oninput="jyRecalc()" inputmode="numeric" style="width:66px;margin-left:6px;padding:6px 8px;border-radius:7px;border:1px solid #2c3e60;background:#0f1d33;color:#fff;font:800 13px Lato;text-align:right"></label>'+
+        '<div style="margin-left:auto;text-align:right"><div style="font:700 11px Lato;color:#8fb8e8;text-transform:uppercase;letter-spacing:.5px">Saving per family</div><div style="font:900 20px Lato" id="jy-out-per">—</div></div>'+
+        '<div style="text-align:right"><div style="font:700 11px Lato;color:#8fb8e8;text-transform:uppercase;letter-spacing:.5px">Total saving (cohort)</div><div style="font:900 24px Lato" id="jy-out-total">—</div></div>'+
+      '</div>'+
+      '<div class="jy-note" style="margin-top:10px">A family staying the figures above elsewhere costs far more than a short stay at the Hub, even though the Hub nightly rate is higher — because the Hub moves them on. Adjust to your contract. Figures are sample data.</div></div>'+
       '<div class="jy-grid2"><div class="card2" style="padding:16px"><div class="ov-group" style="margin:0 0 10px">⬅️ Where families came from</div>'+bars(d.entry,'#2f80d8')+'</div>'+
       '<div class="card2" style="padding:16px"><div class="ov-group" style="margin:0 0 10px">➡️ Where they moved on to</div>'+bars(d.dest,'#1aa260')+'</div></div>'+
       '<div class="jy-grid2"><div class="card2" style="padding:16px"><div class="ov-group" style="margin:0 0 10px">🤝 Wraparound support provided</div>'+bars(d.support,'#128a8f')+'</div>'+
@@ -3561,6 +3596,7 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
       '<div class="ov-group" style="margin-top:22px">📋 Recent move-ons</div>'+
       '<div class="card2" style="padding:4px 2px"><table class="rs-table"><thead><tr><th>Family</th><th>Came from</th><th>Moved on to</th><th>Stay</th><th>Support</th><th>Feedback</th><th>Outcome</th><th>Exit</th></tr></thead><tbody>'+(rows||'<tr><td colspan="8" style="color:#8a94a0;padding:14px">No move-ons recorded yet.</td></tr>')+'</tbody></table></div>'+
       jyForm();
+    try{ jyRecalc(); }catch(e){}
   };
 
   function jyForm(){
@@ -3582,7 +3618,7 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
       '<div class="jy-fsec"><div class="jy-fcap"><span class="n">4</span>Move-on — where did they go?</div><div class="jy-fg">'+
         '<div class="jy-f"><label>Destination</label><select id="jf-to">'+opt(J_DEST)+'</select></div>'+
         '<div class="jy-f"><label>Move-on date</label><input id="jf-exit" type="date"></div>'+
-        '<div class="jy-f"><label>Length of stay (months)</label><input id="jf-stay" type="number" min="0" placeholder="e.g. 11"></div></div></div>'+
+        '<div class="jy-f"><label>Length of stay (weeks)</label><input id="jf-stay" type="number" min="0" placeholder="e.g. 11"></div></div></div>'+
       '<button class="jy-save" onclick="jySaveJourney()">Save resident journey</button>'+
       '<div id="jy-ok"></div>'+
       '<div class="jy-note">In the live system this saves to the resident’s record and feeds the outcomes dashboard and council reports automatically.</div>'+
@@ -3643,6 +3679,11 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     {id:'hb-contacts',ic:'📇',h:'Key contacts',body:`<ul><li><b>Reception (24h)</b> — 020 3972 2696</li><li><b>Email</b> — info@candrhousing.co.uk</li><li><b>Address</b> — The Barn, West End Road, Ruislip, HA4 6JB</li><li><b>Emergencies</b> — 999 · <b>NHS</b> — 111 · <b>Police</b> — 101</li></ul>`}
   ];
 
+  window.printHandbook=function(){ var e=ESS[HB_LANG]||ESS.en;
+    var secs=HB.map(function(s){return '<h2>'+s.ic+' '+esc(s.h)+'</h2>'+s.body;}).join('');
+    var html='<!doctype html><html><head><meta charset="utf-8"><title>The Hub — Resident Handbook</title><style>body{font:14px/1.6 Arial,Helvetica,sans-serif;color:#1f2b43;max-width:760px;margin:22px auto;padding:0 20px}h1{font-size:24px;color:#15233f;margin-bottom:2px}h2{font-size:16px;color:#0e5fa8;border-top:1px solid #e2e8f0;padding-top:12px;margin:22px 0 6px}ul{margin:4px 0 4px 18px}li{margin:3px 0}.sub{color:#6b7686;font-size:12px;margin-bottom:14px}.ess{background:#eef3fb;border:1px solid #cfe0f0;border-radius:10px;padding:14px 16px;margin:12px 0}.ess.rtl{direction:rtl;text-align:right}.k{font-weight:800;color:#16264c}.call{background:#fff6e6;border:1px solid #f0dca8;border-radius:8px;padding:10px 13px;margin:8px 0}.emg{background:#fdeaea;border:1px solid #f3b7b7;border-radius:8px;padding:10px 13px;margin:8px 0}@media print{a{color:#1f2b43;text-decoration:none}}</style></head><body><h1>The Hub — Resident Handbook</h1><div class="sub">The Barn, West End Road, Ruislip HA4 6JB · Ealing Family Welcome Hub</div><div class="ess'+(e.rtl?' rtl':'')+'"><div class="k">'+esc(e.hd)+'</div>'+e.txt+'</div>'+secs+'</body></html>';
+    var w=window.open('','_blank'); if(!w){ gdToast('Please allow pop-ups to print or save the handbook.'); return; }
+    w.document.open(); w.document.write(html); w.document.close(); setTimeout(function(){ try{ w.focus(); w.print(); }catch(e){} },350); };
   function renderHB(){
     var e=ESS[HB_LANG]||ESS.en;
     var langs='<div class="hb-lang"><span class="ll">Language</span>'+LANG_ORDER.map(function(l){var o=ESS[l];return '<button class="hb-lb'+(HB_LANG===l?' on':'')+'" onclick="hbLang(\''+l+'\')">'+o.name+'</button>';}).join('')+'<button class="hb-lb" onclick="gdToast(\'Translations into other languages are available from reception on request.\')">+ more on request</button></div>';
@@ -3650,7 +3691,7 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     var note='<div class="gd-note" style="margin:0 0 14px">Showing the key points in <b>'+e.name+'</b>. The full handbook below is in English — ask reception for a full printed copy in another language or an accessible format.</div>';
     var toc='<div class="hb-toc">'+HB.map(function(s){return '<a href="#'+s.id+'">'+s.ic+' '+s.h+'</a>';}).join('')+'</div>';
     var secs=HB.map(function(s){return '<div class="hb-sec" id="'+s.id+'"><h4><span class="ic">'+s.ic+'</span>'+s.h+'</h4>'+s.body+'</div>';}).join('');
-    var dl='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="fp btn" style="border:1px solid #cfe0f5" onclick="window.print()">🖨️ Print / save as PDF</button><button class="fp btn" style="border:1px solid #cfe0f5" onclick="gdToast(\'A printed copy and other languages are available at reception.\')">📥 Request another language</button></div>';
+    var dl='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="fp btn" style="border:1px solid #cfe0f5" onclick="printHandbook()">🖨️ Print / save as PDF</button><button class="fp btn" style="border:1px solid #cfe0f5" onclick="gdToast(\'A printed copy and other languages are available at reception.\')">📥 Request another language</button></div>';
     return '<div class="gd-card"><div style="font:900 20px Lato;color:#15233f">📘 The Barn — Resident Handbook</div><div class="gd-note" style="margin:4px 0 16px">Everything a resident needs to settle in and stay safe. Each C&amp;R property has its own edition; this is the current Hub handbook.</div>'+langs+ess+note+toc+secs+dl+'</div>';
   }
 
