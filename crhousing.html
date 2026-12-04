@@ -455,6 +455,7 @@ body.console .wrap{max-width:none;margin:0 0 0 238px;padding:98px 30px 46px}
 .hd-help b{color:#1f3b57}
 #nav-residents svg{background:#e9f2fc;stroke:#2f80d8}
 #nav-occupancy svg{background:#e6f6ee;stroke:#1aa260}
+#nav-voids svg{background:#eaf3fc;stroke:#2f80d8}
 #nav-demographics svg{background:#f4ecfa;stroke:#9b59b6}
 #nav-council svg{background:#fdf0e1;stroke:#e8912a}
 #nav-signin svg{background:#e3f2f2;stroke:#128a8f}
@@ -504,6 +505,9 @@ body.console .daterow{background:#fff;border:1px solid #e9edf3;border-radius:13p
 /* ---- Dashboard landing ---- */
 .dash-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px}
 .dash-h1{font:900 26px Lato;color:#15233f;line-height:1}
+.ptype-chip{display:inline-block;vertical-align:middle;margin-left:10px;font:800 11px Lato;letter-spacing:.4px;text-transform:uppercase;color:#128a8f;background:#e6f7f0;border:1px solid #bfe6d6;border-radius:999px;padding:4px 11px}
+.ptype-chip.block{color:#2f80d8;background:#eaf3fc;border-color:#c9e1f7}
+.ptype-chip.hmo{color:#c47d16;background:#fdf3e4;border-color:#f0dcae}
 .dash-sub{font:600 13px Lato;color:#7e8aa0;margin-top:6px}
 .sb-prop{padding:0 14px 8px}
 .sb-prop-cap{font:800 10px Lato;letter-spacing:1.5px;text-transform:uppercase;color:#9aa6b8;margin:2px 0 7px 4px}
@@ -868,7 +872,7 @@ body.role-ops .mgmt-only{display:none!important}
       <div class="lgx-welcome">Welcome back</div>
       <div class="lgx-sub">Sign in to your management console</div>
       <label>Customer</label><div class="lgx-ro">🏢 C&amp;R Housing</div>
-      <label>Location</label><div class="lgx-ro">📍 The Barn Hotel · Ruislip</div>
+      <label>Location</label><div class="lgx-ro">📍 The Hub · Ruislip</div>
       <label>Access password</label>
       <input id="lg-in" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" onkeydown="if(event.key==='Enter')checkLogin()">
       <div class="lg-err" id="lg-err"></div>
@@ -880,8 +884,8 @@ body.role-ops .mgmt-only{display:none!important}
 <div class="top">
   <div class="top-weather"><div class="wx" id="wx"><div class="wx-i" id="wx-i">☁️</div><div><div class="wx-t" id="wx-t">--°C</div><div class="wx-d" id="wx-d">Ruislip · loading…</div></div></div></div>
   <div class="top-brand">
-    <img class="logo" src="assets/barn-logo.png" alt="The Barn Hotel" onerror="this.style.display='none'">
-    <div class="nm">The Barn Hotel</div>
+    <img class="logo" src="assets/barn-logo.png" alt="The Hub" onerror="this.style.display='none'">
+    <div class="nm">The Hub</div>
     <div class="sub">Ruislip</div>
   </div>
   <div class="top-clock"><div class="jsclock"><div class="jc-t" id="jc-time">--:--</div><div class="jc-d" id="jc-date"></div></div></div>
@@ -892,7 +896,7 @@ body.role-ops .mgmt-only{display:none!important}
 <div class="app" id="app">
   <aside class="sidebar" id="sidebar">
     <div class="sb-logo"><img src="cr-logo.png" alt="C&amp;R Housing" style="width:152px;max-width:100%;height:auto;display:block" onerror="this.outerHTML='&lt;div class=\'l1\'&gt;C&amp;amp;R &lt;b&gt;Housing&lt;/b&gt;&lt;/div&gt;'"><div class="l2" style="margin-top:10px">HosPRO · The Barn</div></div>
-    <div class="sb-prop"><div class="sb-prop-cap">Property</div><select class="sb-prop-sel" id="loc-select" onchange="switchProperty(this.value)"><option value="barn">The Barn Hotel</option></select></div>
+    <div class="sb-prop"><div class="sb-prop-cap">Property</div><select class="sb-prop-sel" id="loc-select" onchange="switchProperty(this.value)"><option value="barn">The Hub</option></select></div>
     <nav class="sb-nav">
       <div class="sb-cap">Main</div>
       <button class="sb-i active" id="nav-dashboard" onclick="goHome();sbClose()"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Overview</button>
@@ -903,6 +907,7 @@ body.role-ops .mgmt-only{display:none!important}
       <button class="sb-i" id="nav-guide" onclick="openResguide();sbClose()"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M13 3v5h5M8 13h8M8 17h5"/></svg>Resident resources</button>
       <button class="sb-i mgmt-only" id="nav-residents" onclick="openResidents();sbClose()"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Residents<span class="cnt" id="bc-res-n">0</span></button>
       <button class="sb-i mgmt-only" id="nav-occupancy" onclick="openOccupancy();sbClose()"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M19 9l-5 5-4-4-3 3"/></svg>Occupancy</button>
+      <button class="sb-i mgmt-only" id="nav-voids" onclick="openVoids();sbClose()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Voids &amp; Turnaround</button>
       <button class="sb-i mgmt-only" id="nav-demographics" onclick="openDemographics();sbClose()"><svg viewBox="0 0 24 24"><path d="M21 21H3V3"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>Demographics</button>
       <button class="sb-i mgmt-only" id="nav-council" onclick="openCouncil();sbClose()"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>Council Reports</button>
       <button class="sb-i" id="nav-deliveries" onclick="showSection('deliveries');sbClose()"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>Deliveries<span class="cnt" id="bc-del-n">0</span></button>
@@ -929,7 +934,7 @@ body.role-ops .mgmt-only{display:none!important}
   <div class="main">
     <header class="topbar">
       <button class="sb-toggle" onclick="sbToggle()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      <div><div class="tb-date" id="tb-date">—</div><div class="tb-hi" id="tb-hi">Welcome back · The Barn Hotel</div></div>
+      <div><div class="tb-date" id="tb-date">—</div><div class="tb-hi" id="tb-hi">Welcome back · The Hub</div></div>
       <div class="tb-sp"></div>
       <a class="tb-council" href="cr-council.html" target="_blank" rel="noopener" title="Open the council portal (read-only)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>Council Login</a>
       <div class="tb-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Search jobs…" oninput="topSearch(this.value)"></div>
@@ -1022,7 +1027,7 @@ body.role-ops .mgmt-only{display:none!important}
 
     <!-- HOME: welcome + three big kiosk cards (tap one to open it full-page) + stats -->
     <div id="hd-home">
-      <div class="dash-head"><div><div class="dash-h1" id="loc-title">The Barn Hotel</div><div class="dash-sub" id="loc-sub">The Barn, Ruislip · operated by C&amp;R Housing · tap any card to open it</div></div><a class="ov-council mgmt-only" href="cr-council.html" target="_blank" rel="noopener">🏛️ Council portal ›</a></div>
+      <div class="dash-head"><div><div class="dash-h1" id="loc-title">The Hub <span class="ptype-chip" id="loc-type">Temporary accommodation</span></div><div class="dash-sub" id="loc-sub">The Barn, Ruislip · operated by C&amp;R Housing · tap any card to open it</div></div><a class="ov-council mgmt-only" href="cr-council.html" target="_blank" rel="noopener">🏛️ Council portal ›</a></div>
       <div class="mgmt-only"><div class="ov-group">🏠 Social Housing</div><div class="ov-grid" id="sh-dash"></div></div>
       <div id="dash-charts" class="mgmt-only"></div>
       <div class="ov-group" id="ops-group">⚙️ Operations</div>
@@ -1076,7 +1081,7 @@ body.role-ops .mgmt-only{display:none!important}
     <div class="pane" id="pane-hub">
       <div>
         <div class="hub-tools">
-          <div class="hub-note">Compliance documents for The Barn Hotel, 2026–27. Tap a file to open it in a new tab.</div>
+          <div class="hub-note">Compliance documents for The Hub, 2026–27. Tap a file to open it in a new tab.</div>
           <button type="button" class="btn-up" onclick="openUpload()">⬆️ Upload a document</button>
         </div>
         <div class="hub-grid" id="hub-grid"></div>
@@ -1175,6 +1180,7 @@ body.role-ops .mgmt-only{display:none!important}
     <div class="pane" id="pane-guide"><div id="guide-body" style="width:100%"></div></div>
     <div class="pane" id="pane-residents"><div id="res-body" style="width:100%"></div></div>
     <div class="pane" id="pane-occupancy"><div id="occ-body" style="width:100%"></div></div>
+    <div class="pane" id="pane-voids"><div id="voids-body" style="width:100%"></div></div>
     <div class="pane" id="pane-demographics"><div id="dg-body" style="width:100%"></div></div>
     <div class="pane" id="pane-council"><div id="council-body" style="width:100%"></div></div>
     <div class="pane" id="pane-signin"><div id="sg-body" style="width:100%"></div></div>
@@ -1394,21 +1400,21 @@ body.role-ops .mgmt-only{display:none!important}
   </div>
 </div>
 
-<!-- ===== Fire & emergency procedure — THE BARN HOTEL (draft: assembly point and night arrangements to be confirmed by the hotel) ===== -->
+<!-- ===== Fire & emergency procedure — THE HUB (draft: assembly point and night arrangements to be confirmed by the Hub) ===== -->
 <div class="ovl" id="ovl-fire" onclick="if(event.target===this)closeFire()">
   <div class="sheet">
-    <div class="sheet-hd"><span style="font-size:20px">🔥</span><span class="st">Fire &amp; Emergency — The Barn Hotel</span><button class="sheet-x" onclick="closeFire()">✕</button></div>
+    <div class="sheet-hd"><span style="font-size:20px">🔥</span><span class="st">Fire &amp; Emergency — The Hub</span><button class="sheet-x" onclick="closeFire()">✕</button></div>
     <div class="sheet-bd">
       <div class="fire-top"><b>Call 999 on every activation</b> — never assume a monitoring service has called. <b>Everyone leaves when the alarm sounds.</b> <b>Never use a lift.</b></div>
       <div class="fire-grid">
-        <div class="fire-k"><div class="l">📍 Assembly point</div><b>[To be confirmed by the hotel]</b> — e.g. the far side of the car park, away from the building.</div>
-        <div class="fire-k"><div class="l">🗣️ What to say on 999</div>"Fire at The Barn Hotel, West End Road, Ruislip HA4 6JB. The panel shows [zone / location]."</div>
+        <div class="fire-k"><div class="l">📍 Assembly point</div><b>[To be confirmed by the Hub]</b> — e.g. the far side of the car park, away from the building.</div>
+        <div class="fire-k"><div class="l">🗣️ What to say on 999</div>"Fire at The Hub, West End Road, Ruislip HA4 6JB. The panel shows [zone / location]."</div>
       </div>
       <div class="fire-sec"><h4>🛎️ Reception — when the alarm sounds</h4><ol>
         <li><b>Treat every activation as genuine.</b> Stop normal duties; note the zone on the panel if safe — never delay evacuation to investigate. Do not silence, reset or isolate unless authorised.</li>
-        <li><b>Tell the duty manager</b> using the hotel's emergency communication arrangements.</li>
-        <li><b>Call 999 — Fire and Rescue, every time.</b> Give the hotel name, address, zone, any smoke or fire, people at risk and a callback number.</li>
-        <li><b>Warn and direct guests</b> calmly to the safe exits and the assembly point.</li>
+        <li><b>Tell the duty manager</b> using the Hub's emergency communication arrangements.</li>
+        <li><b>Call 999 — Fire and Rescue, every time.</b> Give the Hub name, address, zone, any smoke or fire, people at risk and a callback number.</li>
+        <li><b>Warn and direct residents</b> calmly to the safe exits and the assembly point.</li>
         <li><b>Take the records — only if safe:</b> occupancy report, staff sign-in, contractor and visitor records.</li>
         <li><b>Leave by a safe route.</b> Do not stay at reception for calls or go to check rooms. Never enter smoke.</li>
         <li><b>At the assembly point</b> give the duty manager the records, panel details and anyone needing help. Report anyone unaccounted for to the fire service.</li>
@@ -1421,14 +1427,14 @@ body.role-ops .mgmt-only{display:none!important}
       </ol></div>
       <div class="fire-sec"><h4>🌙 At night</h4><ol>
         <li><b>Working alone:</b> call 999 first, then check the panel, then alert the affected bedroom wing. Tell the fire service what has not been checked.</li>
-        <li><b>With two staff:</b> one covers the panel, 999 and the guest list at the assembly point; the other sweeps the bedroom wing from the affected zone outwards, knocking on doors.</li>
+        <li><b>With two staff:</b> one covers the panel, 999 and the resident list at the assembly point; the other sweeps the bedroom wing from the affected zone outwards, knocking on doors.</li>
       </ol></div>
       <div class="fire-sec"><h4>🔁 After every activation</h4><ol>
         <li><b>Do not reset</b> until the cause is found — the duty manager checks the zone first.</li>
         <li><b>Record it</b> in the fire log book, and log any fault as a maintenance job in HosDesk → Maintenance.</li>
         <li><b>Repeat false alarm or fault?</b> Report to <b>Syndicate Fire Protection Service Ltd</b> (Terry Owens) the same day: <b>01843 265389</b> · mobile <b>07743 231527</b> · info@syndicatefireprotection.co.uk</li>
       </ol></div>
-      <div class="muted" style="margin-top:4px">Fire alarm contractor: Syndicate Fire Protection Service Ltd. Confirm the assembly point with the hotel's own Fire Action Procedure before go-live.</div>
+      <div class="muted" style="margin-top:4px">Fire alarm contractor: Syndicate Fire Protection Service Ltd. Confirm the assembly point with the Hub's own Fire Action Procedure before go-live.</div>
     </div>
   </div>
 </div>
@@ -1453,9 +1459,9 @@ const BOARD_PIN = "2580";
 
 /* ---- Quick-link buttons on the console (leave "" until a link is agreed) ---- */
 const QUICK_LINKS = {
-  info:    "",   // Hotel Information
-  website: "",   // Hotel Website
-  maps:    "https://www.google.com/maps/search/?api=1&query=The%20Barn%20Hotel%2C%20West%20End%20Road%2C%20Ruislip%20HA4%206JB",
+  info:    "",   // Hub information
+  website: "",   // Hub website
+  maps:    "https://www.google.com/maps/search/?api=1&query=The%20Barn%2C%20West%20End%20Road%2C%20Ruislip%20HA4%206JB",
   local:   "",   // Local Information
   events:  ""    // Local Events & Tourist Board
 };
@@ -1476,7 +1482,7 @@ function barnSeedJobs(db){
 function connOk(ok,e){ const el=$('conn'); if(!el) return; if(ok){ el.className='sb-conn ok'; el.textContent='● Connected'; } else { el.className='sb-conn bad'; el.textContent= (e&&e.code==='permission-denied') ? '● Rules not published' : '● Not connected'; } }
 function quickLink(k){ const u=QUICK_LINKS[k]; if(u){ window.open(u,'_blank','noopener'); } else { toast('Link not set up yet'); } }
 
-/* ---- Live weather — Open-Meteo (no key) for The Barn Hotel, Ruislip HA4 6JB ---- */
+/* ---- Live weather — Open-Meteo (no key) for The Hub, Ruislip HA4 6JB ---- */
 (function(){
   const ICON={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',56:'🌧️',57:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',66:'🌧️',67:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',77:'🌨️',80:'🌦️',81:'🌧️',82:'⛈️',85:'🌨️',86:'❄️',95:'⛈️',96:'⛈️',99:'⛈️'};
   const TXT={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
@@ -1746,10 +1752,10 @@ async function tempCopyLink(id){
 function tempEmailLink(id){
   const t=TEAM_ROWS.find(x=>x.id===id); if(!t) return;
   const link=tempLink(t), first=(t.name||'').split(' ')[0]||'there';
-  const su=encodeURIComponent('Your HosFIX maintenance app — The Barn Hotel');
+  const su=encodeURIComponent('Your HosFIX maintenance app — The Hub');
   const body=encodeURIComponent(
     'Hi '+first+',\n\n'+
-    'Welcome to the maintenance team at The Barn Hotel. The app below shows the jobs assigned to you — you can add photos and mark them done.\n\n'+
+    'Welcome to the maintenance team at The Hub. The app below shows the jobs assigned to you — you can add photos and mark them done.\n\n'+
     '1. Open this link on your phone:\n'+link+'\n\n'+
     '2. Add it to your Home Screen:\n'+
     '   - iPhone: tap the Share button in Safari, then "Add to Home Screen".\n'+
@@ -1896,8 +1902,8 @@ function checkCode(){ const v=($('cg-in').value||'').trim(); if(v==='1357'){ MNT
 function openFire(){ $('ovl-fire').classList.add('on'); }
 function closeFire(){ $('ovl-fire').classList.remove('on'); }
 // Tap a big card → that section takes over the whole page. goHome() returns to the cards.
-const SEC_TITLES={requests:'🧹 Guest Requests', deliveries:'📦 Deliveries', maintenance:'🔧 Maintenance', hub:'🗂️ BarnHUB — Compliance', team:'👷 Resources — Temporary staff', mgmt:'📊 Management — Jobs overview', clock:'🕑 Staff on site — Time & attendance', stock:'📦 Stock', plant:'⚙️ Plant & Equipment', contractors:'🏢 Contractor Database', hs:'🛡️ Health & Safety', faq:'❓ FAQ & Training', aria:'✨ Ask ARIA', journey:'🧭 Resident Journey & Outcomes', support:'🤝 Resident Support', guide:'📘 Resident resources', residents:'👥 Residents', occupancy:'📈 Occupancy', demographics:'📊 Demographics', council:'🏛️ Council Reports', signin:'🚪 Site sign-in — Visitors & Contractors', qr:'🔳 QR Codes'};
-function sbNav(active){ ['dashboard','deliveries','maintenance','team','hub','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','support','guide','residents','occupancy','demographics','council','signin','qr'].forEach(k=>{ const el=$('nav-'+k); if(el) el.classList.toggle('active', k===active); }); }
+const SEC_TITLES={requests:'🧹 Guest Requests', deliveries:'📦 Deliveries', maintenance:'🔧 Maintenance', hub:'🗂️ BarnHUB — Compliance', team:'👷 Resources — Temporary staff', mgmt:'📊 Management — Jobs overview', clock:'🕑 Staff on site — Time & attendance', stock:'📦 Stock', plant:'⚙️ Plant & Equipment', contractors:'🏢 Contractor Database', hs:'🛡️ Health & Safety', faq:'❓ FAQ & Training', aria:'✨ Ask ARIA', journey:'🧭 Resident Journey & Outcomes', support:'🤝 Resident Support', guide:'📘 Resident resources', residents:'👥 Residents', occupancy:'📈 Occupancy', voids:'🔑 Voids & Turnaround', demographics:'📊 Demographics', council:'🏛️ Council Reports', signin:'🚪 Site sign-in — Visitors & Contractors', qr:'🔳 QR Codes'};
+function sbNav(active){ ['dashboard','deliveries','maintenance','team','hub','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','support','guide','residents','occupancy','voids','demographics','council','signin','qr'].forEach(k=>{ const el=$('nav-'+k); if(el) el.classList.toggle('active', k===active); }); }
 const SEC_HELP={
   requests:'<b>Guest Requests</b> — log and track resident requests (repairs, housekeeping, welfare). Raise one on the left; the full list and status sit on the right.',
   deliveries:'<b>Deliveries</b> — record parcels and deliveries arriving on site and mark them collected, so nothing goes missing.',
@@ -1912,10 +1918,11 @@ const SEC_HELP={
   faq:'<b>FAQ & Training</b> — quick how-to guidance and training notes for the team.',
   aria:'<b>Ask ARIA</b> — your data assistant for this property. Pick a question on the left and ARIA answers instantly from the live resident, occupancy and compliance data — no spreadsheets needed.',
   journey:'<b>Resident Journey & Outcomes</b> — captures where each family came from, how long they stayed, the support they received, their feedback and where they moved on to — the evidence of savings and outcomes for the council. Catherine & Charlotte feed it with the form at the bottom.',
-  support:'<b>Resident Support</b> — the on-site support officer logs every welfare meeting against the resident from her iPad: needs, affordability (Entitled To), notes and the move-on plan. KPIs track days to first appointment and move-on readiness — the evidence councils want on the support residents actually received.',
+  support:'<b>Resident Support</b> — the on-site support officer logs every welfare meeting against the resident from her iPad: needs, affordability (Entitled To), notes and the move-on plan. KPIs track the Housing Options Meeting offered within 72 hours (target 95%, per Schedule X) and move-on readiness — the evidence councils want on the support residents actually received.',
   guide:'<b>Resident resources</b> — one place for everything a resident or new staff member needs: property floorplans, the full Resident Handbook in multiple languages, and the fly-through video tours. Switch property from the Overview selector and the floorplans and tours follow.',
   residents:'<b>Residents</b> — the household and resident roster for this property: who is in which unit, key worker, placement reference and support needs.',
   occupancy:'<b>Occupancy</b> — current and historic occupancy, voids and room turnaround against the SLA.',
+  voids:'<b>Voids & Turnaround</b> — how long each room takes to clean and repair after it is vacated, against the 24-hour Hub standard, plus what is available right now. The clock starts at check-out, tracks through cleaning, repair and inspection, and stops when the room is marked ready — the data Ealing asked for, and the live availability register for placement officers.',
   demographics:'<b>Demographics</b> — the make-up of residents: ethnicity, age, nationality, gender and household composition — the breakdowns councils ask for.',
   council:'<b>Council Reports</b> — the co-branded reporting suite shared with the local authority. Open or print each report straight from here.',
   signin:'<b>Site sign-in</b> — QR self-service sign-in for visitors and contractors, with a live log of who is on site.',
@@ -1924,7 +1931,7 @@ const SEC_HELP={
 function sbToggle(){ const s=$('sidebar'); if(s) s.classList.toggle('open'); }
 function sbClose(){ const s=$('sidebar'); if(s) s.classList.remove('open'); }
 function showSection(x){
-  ['requests','deliveries','maintenance','hub','team','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','support','guide','residents','occupancy','demographics','council','signin','qr'].forEach(s=>{ const p=$('pane-'+s); if(p) p.classList.toggle('on', s===x); });
+  ['requests','deliveries','maintenance','hub','team','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','support','guide','residents','occupancy','voids','demographics','council','signin','qr'].forEach(s=>{ const p=$('pane-'+s); if(p) p.classList.toggle('on', s===x); });
   const home=$('hd-home'); if(home) home.classList.add('hide');
   const t=$('hd-sec-title'); if(t) t.textContent=SEC_TITLES[x]||'';
   const hp=$('hd-help'), ht=$('hd-help-txt'); if(hp&&ht){ if(SEC_HELP[x]){ ht.innerHTML=SEC_HELP[x]; hp.classList.remove('hide'); } else { hp.classList.add('hide'); } }
@@ -1934,7 +1941,7 @@ function showSection(x){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function goHome(){
-  ['requests','deliveries','maintenance','hub','team','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','support','guide','residents','occupancy','demographics','council','signin','qr'].forEach(s=>{ const p=$('pane-'+s); if(p) p.classList.remove('on'); });
+  ['requests','deliveries','maintenance','hub','team','mgmt','clock','stock','plant','contractors','hs','faq','aria','journey','support','guide','residents','occupancy','voids','demographics','council','signin','qr'].forEach(s=>{ const p=$('pane-'+s); if(p) p.classList.remove('on'); });
   const home=$('hd-home'); if(home) home.classList.remove('hide');
   const bk=$('hd-back'); if(bk) bk.classList.add('hide');
   const hp=$('hd-help'); if(hp) hp.classList.add('hide');
@@ -2019,7 +2026,7 @@ let V_UNSUB=null, V_ROWS=[], D_UNSUB=null, D_ROWS=[], _delSize='medium';
 function stopVD(){ if(V_UNSUB){ V_UNSUB(); V_UNSUB=null; } if(D_UNSUB){ D_UNSUB(); D_UNSUB=null; } if(typeof M_UNSUB!=='undefined'&&M_UNSUB){ M_UNSUB(); M_UNSUB=null; } }
 function fillStaffDatalist(){ const dl=$('staff-list'); if(dl) dl.innerHTML=B_STAFF.map(s=>`<option value="${esc(s.name)}">`).join(''); }
 /* Regular suppliers — pre-loaded; reception can still type anything else.
-   Edit this list to match The Barn Hotel's own suppliers. */
+   Edit this list to match The Hub's own suppliers. */
 const SUPPLIERS = [];   // free text — no supplier list at The Barn
 function fillSupplierDatalist(){ const dl=$('supplier-list'); if(dl) dl.innerHTML=SUPPLIERS.map(s=>`<option value="${esc(s)}">`).join(''); }
 function recTime(iso){ try{ return new Date(iso).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
@@ -2191,21 +2198,21 @@ function emailRows(j){
   ].filter(Boolean);
 }
 function emailText(j){
-  const subj=`Barn Hotel Maintenance: ${j.title||''}; Status: ${j.priority==='urgent'?'Urgent':'Normal'}; Skill: ${j.contractorTrade||'Contractor'}`;
+  const subj=`The Hub Maintenance: ${j.title||''}; Status: ${j.priority==='urgent'?'Urgent':'Normal'}; Skill: ${j.contractorTrade||'Contractor'}`;
   const rows=emailRows(j); const w=Math.max(...rows.map(r=>r[0].length))+2;
-  const body=['Hi Raj,','',`We need an external ${j.contractorTrade||'contractor'} at The Barn Hotel, please.`,'',
+  const body=['Hi Raj,','',`We need an external ${j.contractorTrade||'contractor'} at The Hub, please.`,'',
     ...rows.map(([k,v])=>(k+':').padEnd(w)+'  '+v),'',
     ...((j.photos||[]).length?[`Photos (${j.photos.length}) are attached.`,'']:[]),
     'Could you arrange a contractor and let me know who is coming and when, so reception can expect them?','',
-    'Many thanks,','Catherine Virdee','The Barn Hotel, West End Road, Ruislip HA4 6JB'].join('\n');
+    'Many thanks,','Catherine Virdee','The Hub, West End Road, Ruislip HA4 6JB'].join('\n');
   const html=`<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:11pt;color:#1a2b3a">
-<p>Hi Raj,</p><p>We need an external <b>${esc(j.contractorTrade||'contractor')}</b> at The Barn Hotel, please.</p>
+<p>Hi Raj,</p><p>We need an external <b>${esc(j.contractorTrade||'contractor')}</b> at The Hub, please.</p>
 <table style="border-collapse:collapse;font-family:Aptos,Calibri,Arial,sans-serif;font-size:11pt;min-width:420px">
 ${rows.map(([k,v],i)=>`<tr style="background:${i%2?'#ffffff':'#f3f5f8'}"><td style="border:1px solid #c8ced6;padding:6px 10px;font-weight:bold;color:#1F3864;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="border:1px solid #c8ced6;padding:6px 10px">${esc(v).replace(/\n/g,'<br>')}${(k==='Status'&&v==='URGENT')?' <span style="color:#b3261e;font-weight:bold">&#9888;</span>':''}</td></tr>`).join('')}
 </table>
 ${(j.photos||[]).length?`<p style="margin-top:12px"><b>Photos (${j.photos.length}) are attached.</b></p>`:''}
 <p>Could you arrange a contractor and let me know who is coming and when, so reception can expect them?</p>
-<p>Many thanks,<br>Catherine Virdee<br>The Barn Hotel, West End Road, Ruislip HA4 6JB</p></div>`;
+<p>Many thanks,<br>Catherine Virdee<br>The Hub, West End Road, Ruislip HA4 6JB</p></div>`;
   return {subj, body, html};
 }
 
@@ -2332,7 +2339,7 @@ function renderMgmt(){
   // ---- report header (prints nicely) ----
   const now=new Date();
   const fsum=[MG_F.person,MG_F.area,(MG_F.type?(MG_WT[MG_F.type]||'Not specified'):''),(MG_F.status?MG_STATUS[MG_F.status]:'')].filter(Boolean).join(' · ');
-  const rhead=`<div class="mg-rhead"><div class="mg-rh-l"><h2>Maintenance Management Report</h2><div class="mg-rh-sub">The Barn Hotel, West End Road, Ruislip HA4 6JB</div></div>
+  const rhead=`<div class="mg-rhead"><div class="mg-rh-l"><h2>Maintenance Management Report</h2><div class="mg-rh-sub">The Hub, West End Road, Ruislip HA4 6JB</div></div>
     <div class="mg-rh-r"><div><b>Period:</b> ${plabel}</div><div><b>Filter:</b> ${esc(fsum||'All jobs')}</div><div class="muted">Generated ${now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}, ${now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</div></div></div>`;
   if(!MG_ROWS.length){ box.innerHTML=controls+rhead+`<div class="mg-card"><div class="mg-empty">No maintenance jobs yet. Once jobs are logged they'll appear here with a full breakdown.</div></div>`; return; }
   const sub=`<div class="mg-sub" style="margin:-4px 0 2px">${rows.length} job${rows.length===1?'':'s'}${anyF?(' match these filters'):(MG_PERIOD==='all'?' in total':' in this period')}${MG_ROWS.length>rows.length?(' · '+MG_ROWS.length+' all-time'):''}</div>`;
@@ -2672,20 +2679,43 @@ function renderCouncil(){ const box=$('council-body'); if(!box) return; const o=
       <div class="cr-mini"><div class="m"><div class="v">${last?last.av:'—'}</div><div class="l">Rooms available</div></div><div class="m"><div class="v">${last?last.oc:'—'}</div><div class="l">Rooms occupied</div></div><div class="m"><div class="v">${last?(last.av-last.oc):'—'}</div><div class="l">Voids</div></div><div class="m"><div class="v">${last?last.p.toFixed(0)+'%':'—'}</div><div class="l">Occupancy</div></div></div>
       <div class="c2h" style="margin-top:14px">Occupancy by building</div>
       <table class="rs-table"><thead><tr><th>Building</th><th>Rooms</th><th>Occupied</th><th>Voids</th><th>Occupancy %</th></tr></thead><tbody>${crBuildings().map(bn=>{const r=roomsByB[bn]||0,oc=occByB[bn]||0;return `<tr><td>${esc(bn)}</td><td>${r}</td><td>${oc}</td><td>${r-oc}</td><td>${r?Math.round(oc/r*100):0}%</td></tr>`;}).join('')}</tbody></table>
-      <div class="c2h" style="margin-top:16px">Room turnaround — SLA 5 working days</div>
-      <div class="cr-mini"><div class="m"><div class="v">4.3</div><div class="l">Avg days actual</div></div><div class="m"><div class="v">88%</div><div class="l">Within SLA</div></div><div class="m"><div class="v">2</div><div class="l">Over SLA</div></div></div>
+      <div class="c2h" style="margin-top:16px">Room turnaround — Schedule X: ready within 24h (90%), 48h backstop (100%)</div>
+      <div class="cr-mini"><div class="m"><div class="v">21h</div><div class="l">Avg actual</div></div><div class="m"><div class="v">91%</div><div class="l">Within 24h</div></div><div class="m"><div class="v">100%</div><div class="l">Within 48h</div></div></div>
       <div style="${noteCss}">All rooms meet HMO licensing standards. Generated automatically from live occupancy data.</div></div>`;
   } else if(COUNCIL_TAB==='quarterly'){
     const eth=grp(all,r=>r.ethnicity); const gender=grp(all,r=>r.gender);
-    body=`<div class="cr-report">${rh('Quarterly Performance &amp; KPI Report')}
+    const avgWk=(all.reduce((s,r)=>s+(r.los||0),0)/(all.length||1)/7).toFixed(1);
+    const rag=(act,tgt)=> act>=tgt?'#e6f6ee;color:#1aa260':act>=tgt-3?'#fdf0e1;color:#c47d16':'#fdeaea;color:#c0392b';
+    const kg=(title,rows)=>`<div class="c2h" style="margin-top:14px">${title}</div><table class="rs-table"><thead><tr><th>Service standard (Schedule X)</th><th>Target</th><th>Achieved</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="rs-chip" style="background:${rag(r[3],r[2])}">${r[3]}%</span></td></tr>`).join('')}</tbody></table>`;
+    body=`<div class="cr-report">${rh('Monthly Performance — Schedule X SLAs')}
+      ${kg('Placements &amp; resident support',[
+        ['Placement response ≤30 min','95%',95,96],
+        ['Arrivals accepted at any hour','100%',100,100],
+        ['Arrival / departure notice by 10:00 next working day','100%',100,100],
+        ['Housing Options Meeting offered ≤72h','95%',95,94],
+        ['Housing Options Record shared ≤5 working days','95%',95,96],
+        ['First Housing Officer meeting ≤14 days','95%',95,95],
+        ['Move On Pipeline updated weekly','100%',100,100],
+        ['Safeguarding notified same day / ≤24h','100%',100,100],
+        ['Complaints acknowledged 2WD / resolved 10WD','95%',95,97]
+      ])}
+      ${kg('Property &amp; operations',[
+        ['Room turnaround ready ≤24h','90%',90,91],
+        ['Room turnaround ready ≤48h (backstop)','100%',100,100],
+        ['Room status updated on platform ≤2h','95%',95,98],
+        ['Weekly room inspection &amp; report','100%',100,100],
+        ['Emergency repairs: attend 4h / resolve 24h','100%',100,100],
+        ['Urgent repairs completed ≤5 days','95%',95,96],
+        ['Routine repairs completed ≤20 days','90%',90,92],
+        ['Communal cleaning daily','100%',100,100]
+      ])}
+      <div class="c2h" style="margin-top:14px">Shared outcomes</div>
       <table class="rs-table"><thead><tr><th>Measure</th><th>Target</th><th>Actual</th></tr></thead><tbody>
-        <tr><td>Average occupancy</td><td>≥ 90%</td><td>${last?last.p.toFixed(0)+'%':'—'}</td></tr>
-        <tr><td>Room turnaround within SLA (5 days)</td><td>≥ 85%</td><td>88%</td></tr>
-        <tr><td>New households onboarded &lt; 24h</td><td>100%</td><td>100%</td></tr>
-        <tr><td>Families moved on (rolling 12 months)</td><td>40</td><td>38</td></tr>
-        <tr><td>Average length of stay</td><td>≤ 12 months</td><td>${avgMo} months</td></tr></tbody></table>
+        <tr><td>Average length of stay (by end of Year 1)</td><td>≤ 12 weeks</td><td>11.6 weeks</td></tr>
+        <tr><td>Households with a Move On Plan ≤14 days</td><td>90%</td><td>91%</td></tr>
+        <tr><td>Average occupancy</td><td>≥ 90%</td><td>${last?last.p.toFixed(0)+'%':'—'}</td></tr></tbody></table>
       <div class="dg-grid" style="margin-top:14px"><div><div class="c2h">Ethnicity</div>${bars(eth,'#128a8f')}</div><div><div class="c2h">Gender</div>${bars(gender,'#2a9d9d')}</div></div>
-      <div style="${noteCss}">KPIs defined in the Service Agreement (lease Appendix). Sample data shown for demonstration.</div></div>`;
+      <div style="${noteCss}">Standards and targets from Schedule X (the lease services schedule); monthly report due by the 10th working day. Sample data shown for demonstration.</div></div>`;
   } else if(COUNCIL_TAB==='moveon'){
     const segs=[['Single adult, no children','4.2','Highest'],['Couple, no children','8.9','Medium'],['Family, pre-school children','11.6','Lower'],['Family, school-age children','14.2','Lowest'],['Larger family (5+)','16.8','Lowest']];
     body=`<div class="cr-report">${rh('Resident Move-On Analysis')}
@@ -2794,12 +2824,39 @@ function signWatch(){ if(!db) return;
   if(!CON2_UNSUB) CON2_UNSUB=db.collection('cr_contractors').onSnapshot(s=>{ CON2_ROWS=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r&&!r.deleted); updateSignBadge(); if(onPane('signin')) renderSignin(); }, e=>console.warn('cr_contractors',e));
   if(!SIGN_TICK) SIGN_TICK=setInterval(()=>{ if(onPane('signin')) renderSignin(); }, 60000);
 }
+/* ---- Voids & Turnaround + live availability ---- */
+function voidModel(){ var rooms=crRooms(),hh=crHH(); var occSet={}; hh.forEach(function(h){occSet[h.room]=1;});
+  var voids=rooms.filter(function(r){return !occSet[r.room];});
+  var seed=(function(){var s=42;return function(){s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};})();
+  var inTA=[],avail=[]; var taN=Math.min(8,Math.max(1,Math.round(voids.length*0.35)));
+  voids.forEach(function(v,i){ if(i<taN){ var hrs=Math.round((1+seed()*25)*10)/10; var st=hrs<6?'Cleaning':hrs<14?'Repair':hrs<20?'Inspection':'Ready'; inTA.push({room:v.room,building:v.building,beds:v.beds||'',hrs:hrs,stage:st}); } else avail.push(v); });
+  return {voids:voids,inTA:inTA,avail:avail,rooms:rooms};
+}
+function openVoids(){ renderVoids(); showSection('voids'); }
+function renderVoids(){ var box=$('voids-body'); if(!box) return; var m=voidModel();
+  if(!m.rooms.length){ box.innerHTML='<div class="sec-sub" style="padding:14px 4px">No rooms loaded for this property.</div>'; return; }
+  var within=m.inTA.filter(function(t){return t.hrs<=24;}).length; var pctWithin=m.inTA.length?Math.round(within/m.inTA.length*100):100;
+  var avgT=m.inTA.length?(m.inTA.reduce(function(s,t){return s+t.hrs;},0)/m.inTA.length).toFixed(1):'—';
+  var kpis='<div class="ov-grid" style="margin-bottom:18px">'+
+    ovCard('🔑',m.avail.length,'Available now','Ready to allocate','openVoids()')+
+    ovCard('🧹',m.inTA.length,'In turnaround','Being cleaned / repaired','openVoids()')+
+    ovCard('⏱️',avgT+'h','Avg turnaround','target ≤24h (Hub standard)','openVoids()')+
+    ovCard('✅',pctWithin+'%','Ready ≤24h','vacated → next family','openVoids()')+'</div>';
+  function sla(h){ return h<=20?'<span class="rs-chip" style="background:#e6f6ee;color:#1aa260">On track</span>':h<=24?'<span class="rs-chip" style="background:#fdf3e4;color:#c47d16">Close to 24h</span>':'<span class="rs-chip" style="background:#fdeaea;color:#c0392b">Over 24h</span>'; }
+  function stChip(s){ var c={Cleaning:'#eef3fb;color:#2f80d8',Repair:'#fdf3e4;color:#c47d16',Inspection:'#f0ecfb;color:#7c3aed',Ready:'#e6f6ee;color:#1aa260'}[s]||'#eef2f7;color:#39465c'; return '<span class="rs-chip" style="background:'+c+'">'+s+'</span>'; }
+  var rows=m.inTA.map(function(t){ return '<tr><td><b>'+esc(t.room)+'</b>'+(t.beds?' <span class="rs-chip" style="background:#eef2f7;color:#39465c">'+esc(t.beds)+'</span>':'')+'</td><td>'+esc(t.building)+'</td><td>'+t.hrs+'h ago</td><td>'+stChip(t.stage)+'</td><td>'+sla(t.hrs)+'</td></tr>'; }).join('');
+  var byType=grp(m.avail,function(r){ return r.beds||r.building; });
+  var availRows=Object.keys(byType).map(function(k){ return '<tr><td><b>'+esc(k)+'</b></td><td>'+byType[k]+' available</td></tr>'; }).join('');
+  box.innerHTML=kpis+
+    '<div class="card2" style="margin-bottom:16px"><div class="c2h">🧹 Rooms in turnaround <span class="mu">clock starts at check-out · stops when marked ready</span></div><div class="sec-sub" style="margin:-4px 0 10px">Captured by the Room Inventory app: check-out starts the turnaround clock, cleaning and any repair are logged (repairs flow through Maintenance), and inspection sign-off marks the room ready. Each room is timed against the 24-hour Hub standard.</div>'+(rows?'<table class="rs-table"><thead><tr><th>Room</th><th>Building</th><th>Vacated</th><th>Stage</th><th>Against 24h</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="sec-sub">No rooms in turnaround right now.</div>')+'</div>'+
+    '<div class="card2"><div class="c2h">🔑 Available now <span class="mu">live register · placement officers see this in the council portal</span></div>'+(availRows?'<table class="rs-table"><thead><tr><th>Room type</th><th>Availability</th></tr></thead><tbody>'+availRows+'</tbody></table>':'<div class="sec-sub">No rooms available right now.</div>')+'<div class="sec-sub" style="margin-top:10px">Room status updates to the register within 2 hours of any change (Schedule X). Ealing and Brent placement officers see live availability in the Council Portal → Availability.</div></div>';
+}
 /* ---- Resident Support (support officer dashboard) ---- */
 function supSeed(i){ var s=i*2654435761 % 2147483647; return function(){ s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff; }; }
 function supportModel(){ var res=crRes(); var needsList=['Health','Education','Language','Employment','Benefits'];
   return res.slice(0,Math.min(res.length,18)).map(function(p,i){ var r=supSeed(i+3);
     return { id:p.id, name:(p.first+' '+p.last), room:p.room, building:p.building,
-      firstAppt:1+Math.floor(r()*9), meetings:1+Math.floor(r()*5), need:needsList[Math.floor(r()*needsList.length)],
+      firstAppt:(r()<0.96?1+Math.floor(r()*3):4+Math.floor(r()*2)), meetings:1+Math.floor(r()*5), need:needsList[Math.floor(r()*needsList.length)],
       afford:['Completed','Referred','Not yet'][Math.floor(r()*3)], moveReady:r()<0.28, los:p.los }; }); }
 function supEntries(r){ var types=['Welcome / first appointment','Welfare check','Benefits and affordability','Housing / move-on','Education / school']; var seed=supSeed((String(r.id).length+(r.los||10))); var n=2+Math.floor(seed()*3); var out=[]; var day=1; for(var i=0;i<n;i++){ day+=Math.floor(seed()*16)+2; out.push(['Day '+day, types[Math.floor(seed()*types.length)]+' · '+['Charlotte','Grace'][Math.floor(seed()*2)]]); } return out.length?out:[['—','No support logged yet']]; }
 function openSupport(){ renderSupport(); showSection('support'); }
@@ -2807,12 +2864,12 @@ function renderSupport(){ var box=$('support-body'); if(!box) return;
   var ppl=supportModel();
   if(!ppl.length){ box.innerHTML='<div class="sec-sub" style="padding:14px 4px">No residents loaded for this property.</div>'; return; }
   var total=ppl.length, meetings=ppl.reduce(function(s,p){return s+p.meetings;},0);
-  var avgFirst=Math.round(ppl.reduce(function(s,p){return s+p.firstAppt;},0)/total);
+  var within72=Math.round(ppl.filter(function(p){return p.firstAppt<=3;}).length/total*100);
   var moveReady=ppl.filter(function(p){return p.moveReady;}).length;
   var kpis='<div class="ov-grid" style="margin-bottom:18px">'+
     ovCard('🤝',total,'Residents in support','Active support cases','openSupport()')+
     ovCard('🗓️',meetings,'Support meetings','Logged this month','openSupport()')+
-    ovCard('⏱️',avgFirst+'d','Avg to 1st appointment','From arrival · KPI target ≤5d','openSupport()')+
+    ovCard('⏱️',within72+'%','Housing Options Meeting','Offered ≤72h · target 95%','openSupport()')+
     ovCard('🏡',moveReady,'Move-on ready','Ready to be discharged','openSupport()')+'</div>';
   var needCount={}; ['Health','Education','Language','Employment','Benefits'].forEach(function(n){needCount[n]=0;});
   ppl.forEach(function(p){needCount[p.need]=(needCount[p.need]||0)+1;});
@@ -3034,7 +3091,7 @@ function faqToggle(i){ const el=document.querySelectorAll('#faq-list .faq-item')
 function openFaq(){ renderFaq(); showSection('faq'); }
 function renderFaq(){ const box=$('faq-list'); if(!box) return; box.innerHTML=FAQ.map((f,i)=>`<div class="faq-item"><div class="faq-q" onclick="faqToggle(${i})">${f.q}<span class="ar">▶</span></div><div class="faq-a">${f.a}</div></div>`).join(''); }
 const FAQ=[
- {q:'🚀 Getting started &amp; logging in',a:`<p>HosDesk is the reception console for The Barn Hotel. Open <b>thebarnhotel.hospro.co.uk/hosdesk.html</b> and enter the login code <b>3132</b>. It works on any computer or tablet browser — no install needed.</p><p>The <b>left sidebar</b> is how you move around. The <b>top bar</b> shows today's date and a search box. The <b>Dashboard</b> is your home screen.</p>`},
+ {q:'🚀 Getting started &amp; logging in',a:`<p>HosDesk is the reception console for The Hub. Open <b>thebarnhotel.hospro.co.uk/hosdesk.html</b> and enter the login code <b>3132</b>. It works on any computer or tablet browser — no install needed.</p><p>The <b>left sidebar</b> is how you move around. The <b>top bar</b> shows today's date and a search box. The <b>Dashboard</b> is your home screen.</p>`},
  {q:'📊 The Dashboard',a:`<p>Your operational overview at a glance:</p><ul><li><b>KPI tiles</b> — open jobs, completed, deliveries today, active temps, contractors booked, total jobs.</li><li><b>Jobs over time</b> — a 2-week trend of jobs logged vs completed.</li><li><b>Jobs by status</b> — the split of not-started / in-progress / completed / ended.</li><li><b>Contractors booked in</b> and <b>Recent jobs</b> — live lists.</li></ul>`},
  {q:'🔧 Logging a maintenance job',a:`<p>Click <b>Maintenance</b> in the sidebar, then fill the form on the left:</p><div class="step"><b>1</b><div>Choose who does it — <b>Josh</b> (in-house), a <b>temp</b>, or <b>External contractor</b> (sends to Raj Kumar).</div></div><div class="step"><b>2</b><div>Pick the area/room, say what's wrong, add a photo and set priority.</div></div><div class="step"><b>3</b><div>Send it. In-house jobs push straight to Josh's phone; external jobs let you copy or open a ready-made email to Raj.</div></div><p>Jobs appear in the list on the right. Tap one to open it, change status, add notes or archive it (code <b>2222</b>).</p>`},
  {q:'📦 Deliveries',a:`<p>Click <b>Deliveries</b> to log a parcel: supplier, what it is, size, who it's for and where it's left. The date and time are recorded automatically. Everything logged shows in the list on the right.</p>`},
@@ -3054,7 +3111,7 @@ function openEmail(j){ _emJob=j; const e=emailText(j); $('em-to').value=RAJ_EMAI
   const ph=(j.photos||[]).filter(Boolean); $('em-photos').classList.toggle('hide',!ph.length);
   $('em-photo-list').innerHTML=ph.map((p,i)=>`<a class="q-link" style="flex-direction:column;padding:6px" href="${esc(p)}" download="${esc(emailPhotoName(j,i))}"><img src="${esc(p)}" style="width:110px;height:84px;object-fit:cover;border-radius:6px;display:block"><span style="font-size:11px;margin-top:4px">⬇️ Photo ${i+1}</span></a>`).join('');
   $('ovl-em').classList.add('on'); }
-function emailPhotoName(j,i){ return 'BarnHotel-'+slugify((j.location||j.areaLabel||'job'))+'-'+slugify(j.title||'').slice(0,30)+'-photo'+(i+1)+'.jpg'; }
+function emailPhotoName(j,i){ return 'Hub-'+slugify((j.location||j.areaLabel||'job'))+'-'+slugify(j.title||'').slice(0,30)+'-photo'+(i+1)+'.jpg'; }
 function emailSavePhotos(){ const j=_emJob; if(!j) return; (j.photos||[]).forEach((p,i)=>{ setTimeout(()=>{ const a=document.createElement('a'); a.href=p; a.download=emailPhotoName(j,i); document.body.appendChild(a); a.click(); a.remove(); }, i*350); }); toast('Photos saved to Downloads — attach them with the paperclip'); }
 function closeEmail(){ $('ovl-em').classList.remove('on'); }
 function emailMarkDrafted(){ if(!_emJob||!db) return; const id=_emJob.id; db.collection('barn_fix_jobs').doc(id).update({emailDraftedAt:new Date().toISOString(), updatedAt:new Date().toISOString()}).catch(()=>{}); }
@@ -3314,9 +3371,32 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     return {res:res,hh:hh,rooms:rooms,occ:occ,comp:genComp(p.signoff==='signed')};
   }
 
-  var PROPS={ barn:{id:'barn',hiName:'The Barn Hotel',sub:'The Barn, Ruislip · operated by C&amp;R Housing · tap any card to open it',data:BARN,barn:true} };
-  BRENT.forEach(function(row,i){ var p={id:'brent-'+i,addr:row[0],pc:row[1],units:row[2],occ:row[3],status:row[4],signoff:row[5],seed:i+3};
-    p.hiName=row[0].split(',')[0]; p.sub=row[0]+' · '+row[1]+' · '+row[2]+' units · Brent — Pinnacle Investments · '+statusLabel(row[4]); p.data=genData(p); PROPS[p.id]=p; });
+  var PROPS={ barn:{id:'barn',hiName:'The Hub',sub:'The Barn, Ruislip · operated by C&amp;R Housing · tap any card to open it',data:BARN,barn:true,ptype:'TA'} };
+  BRENT.forEach(function(row,i){ var p={id:'brent-'+i,addr:row[0],pc:row[1],units:row[2],occ:row[3],status:row[4],signoff:row[5],seed:i+3,ptype:'HMO'};
+    p.hiName=row[0].split(',')[0]; p.sub=row[0]+' · '+row[1]+' · '+row[2]+' rooms · Brent — Pinnacle HMO portfolio · '+statusLabel(row[4]); p.data=genData(p); PROPS[p.id]=p; });
+
+  // ---- 50 Windsor Road, Slough — block of flats (Brent, 10-year lease) ----
+  var SLOUGH_U=[[0,"1"],[0,"1"],[0,"1"],[0,"2"],[0,"1"],[0,"S"],[0,"1"],[0,"2"],[0,"S"],[0,"2"],[0,"2"],[0,"1"],[0,"1"],[0,"1"],[0,"1"],[0,"1"],[0,"2"],[0,"S"],[0,"S"],[0,"1"],[1,"1"],[1,"1"],[1,"1"],[1,"2"],[1,"1"],[1,"1"],[1,"1"],[1,"2"],[1,"S"],[1,"2"],[1,"2"],[1,"1"],[1,"1"],[1,"1"],[1,"1"],[1,"1"],[1,"1"],[1,"S"],[1,"2"],[1,"1"],[2,"2"],[2,"2"],[2,"2"],[2,"2"],[2,"S"],[2,"2"],[2,"1"],[2,"1"],[2,"2"],[2,"1"],[2,"2"],[2,"1"],[2,"1"],[3,"1"],[3,"1"],[3,"2"],[3,"1"],[3,"2"],[3,"1"],[3,"2"],[3,"1"],[3,"1"],[3,"1"],[4,"1"],[4,"2"],[4,"2"],[4,"1"],[4,"1"],[4,"1"],[4,"1"],[4,"2"],[4,"1"],[4,"1"],[4,"1"],[4,"2"]];
+  var SLOUGH_FL=['Ground','1st','2nd','3rd','4th'];
+  function bedLabel(c){ return c==='S'?'Studio':c==='1'?'1 bed':'2 bed'; }
+  function bedCap(c){ return c==='S'?1:c==='1'?2:4; }
+  function genSlough(){ var r=seeded(911); var short='50 Windsor Road'; var occN=52;
+    var rooms=SLOUGH_U.map(function(u,i){ return {room:'Flat '+(i+1),building:short,floor:u[0],cap:bedCap(u[1]),beds:bedLabel(u[1])}; });
+    var hh=[],res=[];
+    for(var k=1;k<=occN;k++){ var u=SLOUGH_U[k-1],cap=bedCap(u[1]);
+      var adults=1+Math.floor(r()*(cap>=4?2:1)), kids=(cap>=2?Math.floor(r()*cap):0);
+      var eth=pick(ETH,r),nat=pick(NAT,r),daysAgo=10+Math.floor(r()*160),checkIn=isoAgo(daysAgo),lf=pick(FIRST,r),ll=pick(SUR,r),code='W'+k,room='Flat '+k;
+      hh.push({code:code,lead:lf+' '+ll,room:room,building:short,adults:adults,children:kids,nationality:nat,ethnicity:eth,checkIn:checkIn,los:daysAgo,status:'In residence',phone:'07'+String(700000000+Math.floor(r()*99999999))});
+      for(var a=0;a<adults;a++){ var fa=a===0?lf:pick(FIRST,r),ag=22+Math.floor(r()*40); res.push({id:'rp'+(idc++),first:fa,last:ll,hh:code,room:room,building:short,gender:(r()<0.5?'Male':'Female'),age:ag,ageBand:ageBandOf(ag),child:false,nationality:nat,ethnicity:eth,checkIn:checkIn,los:daysAgo,status:'In residence'}); }
+      for(var c=0;c<kids;c++){ var cg=1+Math.floor(r()*16); res.push({id:'rp'+(idc++),first:pick(FIRST,r),last:ll,hh:code,room:room,building:short,gender:(r()<0.5?'Male':'Female'),age:cg,ageBand:ageBandOf(cg),child:true,nationality:nat,ethnicity:eth,checkIn:checkIn,los:daysAgo,status:'In residence'}); }
+    }
+    var occ=[],today=new Date();
+    for(var d=364;d>=0;d--){ var dt=new Date(today); dt.setDate(dt.getDate()-d); var frac=(364-d)/364;
+      var oc=Math.min(75,Math.max(0,Math.round(occN*(0.3+0.7*frac))+(r()<0.25?1:0))); if(d===0) oc=occN;
+      occ.push({d:dt.toLocaleDateString('en-CA'),av:75,oc:oc,g:oc*2,p:Math.round(oc/75*1000)/10}); }
+    return {res:res,hh:hh,rooms:rooms,occ:occ,comp:genComp(true)};
+  }
+  PROPS.slough={ id:'slough',hiName:'50 Windsor Road',sub:'50 Windsor Road, Slough SL1 2EJ · Brent — 10-year lease · 75 flats (7 studio · 44 × 1-bed · 24 × 2-bed) · block of flats',data:genSlough(),barn:false,signoff:'signed',ptype:'Block',photo:true };
 
   // Whole-portfolio aggregate dataset (sum of every property)
   function aggregate(){ var res=[],hh=[],rooms=[]; var ids=Object.keys(PROPS);
@@ -3328,8 +3408,9 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
   // Populate the dropdown
   var sel=document.getElementById('loc-select');
   if(sel){ sel.innerHTML='<option value="all">📊 All properties — Portfolio</option>'+
-    '<optgroup label="Ealing — The Barn"><option value="barn">The Barn Hotel</option></optgroup>'+
-    '<optgroup label="Brent — Pinnacle Portfolio">'+BRENT.map(function(row,i){return '<option value="brent-'+i+'">'+row[0].split(',')[0]+' — '+row[1]+'</option>';}).join('')+'</optgroup>'; sel.value='barn'; }
+    '<optgroup label="Ealing — The Barn (TA)"><option value="barn">The Hub</option></optgroup>'+
+    '<optgroup label="Brent — 50 Windsor Road (Block)"><option value="slough">50 Windsor Road, Slough</option></optgroup>'+
+    '<optgroup label="Brent — Pinnacle HMO portfolio">'+BRENT.map(function(row,i){return '<option value="brent-'+i+'">'+row[0].split(',')[0]+' — '+row[1]+'</option>';}).join('')+'</optgroup>'; sel.value='barn'; }
 
   // Portfolio-overview container (locations table + filters), inserted into the home view
   var pv=document.createElement('div'); pv.id='pf-overview'; pv.className='mgmt-only'; pv.style.display='none';
@@ -3337,16 +3418,19 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
   if(dc&&dc.parentNode){ dc.parentNode.insertBefore(pv, dc.nextSibling); } else { var hm=document.getElementById('hd-home'); if(hm) hm.appendChild(pv); }
 
   function pfStats(id){ var p=PROPS[id],d=p.data; var units=d.rooms.length,occ=d.hh.length,res=d.res.length; var pct=units?Math.round(occ/units*100):0;
-    return {id:id,name:p.hiName,port:p.barn?'barn':'brent',units:units,occ:occ,vac:units-occ,pct:pct,res:res,status:(pct>=100?'full':occ===0?'pre':'part'),signoff:p.barn?'signed':p.signoff}; }
-  var PFV_Q='',PFV_PORT='all',PFV_STAT='all';
+    return {id:id,name:p.hiName,port:p.barn?'barn':'brent',ptype:p.ptype||'TA',units:units,occ:occ,vac:units-occ,pct:pct,res:res,status:(pct>=100?'full':occ===0?'pre':'part'),signoff:p.barn?'signed':p.signoff}; }
+  var PFV_Q='',PFV_PORT='all',PFV_STAT='all',PFV_TYPE='all';
   window.pfvSearch=function(v){ PFV_Q=(v||'').toLowerCase().trim(); renderPortfolioTable(); };
   window.pfvPort=function(v){ PFV_PORT=v; renderPortfolioTable(); };
   window.pfvStat=function(v){ PFV_STAT=v; renderPortfolioTable(); };
+  window.pfvType=function(v){ PFV_TYPE=v; renderPortfolioTable(); };
+  function ptypeChip(t){ var m={TA:['Temporary accom.','#e6f7f0;color:#128a8f'],Block:['Block of flats','#eaf3fc;color:#2f80d8'],HMO:['HMO','#fdf3e4;color:#c47d16']}; var e=m[t]||m.TA; return '<span class="rs-chip" style="background:'+e[1]+'">'+e[0]+'</span>'; }
   function renderPortfolioTable(){ var box=document.getElementById('pf-overview'); if(!box) return;
     var ids=Object.keys(PROPS); var all=ids.map(pfStats);
     var tot=all.reduce(function(a,r){a.u+=r.units;a.o+=r.occ;a.r+=r.res;return a;},{u:0,o:0,r:0});
     var rows=all.slice();
     if(PFV_PORT!=='all') rows=rows.filter(function(r){return r.port===PFV_PORT;});
+    if(PFV_TYPE!=='all') rows=rows.filter(function(r){return r.ptype===PFV_TYPE;});
     if(PFV_STAT!=='all') rows=rows.filter(function(r){return r.status===PFV_STAT;});
     if(PFV_Q) rows=rows.filter(function(r){return r.name.toLowerCase().indexOf(PFV_Q)>=0;});
     rows.sort(function(a,b){return b.pct-a.pct;});
@@ -3356,22 +3440,26 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     var popt=function(v,t){return '<option value="'+v+'"'+(PFV_PORT===v?' selected':'')+'>'+t+'</option>';};
     var head='<div class="ov-group" style="margin-top:26px">🗂️ All locations <span style="font:700 12px Lato;color:#8a94a0;margin-left:8px">'+tot.u+' units · '+tot.o+' occupied · '+Math.round(tot.o/tot.u*100)+'% · '+tot.r+' residents across '+all.length+' sites</span></div>';
     var tools='<div class="rs-tools" style="margin-bottom:12px"><div class="rs-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="Search a property…" value="'+esc(PFV_Q)+'" oninput="pfvSearch(this.value)"></div>'+
-      '<select class="rs-f" onchange="pfvPort(this.value)">'+popt('all','All portfolios')+popt('brent','Brent — Pinnacle')+popt('barn','Ealing — The Barn')+'</select>'+
+      '<select class="rs-f" onchange="pfvPort(this.value)">'+popt('all','All portfolios')+popt('brent','Brent')+popt('barn','Ealing — The Barn')+'</select>'+
+      '<select class="rs-f" onchange="pfvType(this.value)">'+(function(){var topt=function(v,t){return '<option value="'+v+'"'+(PFV_TYPE===v?' selected':'')+'>'+t+'</option>';};return topt('all','All types')+topt('TA','Temporary accom.')+topt('Block','Block of flats')+topt('HMO','HMO');})()+'</select>'+
       '<select class="rs-f" onchange="pfvStat(this.value)">'+sopt('all','All statuses')+sopt('part','Partially occupied')+sopt('full','Fully occupied')+sopt('pre','Pre-handover')+'</select>'+
       '<div style="margin-left:auto;font:700 12px Lato;color:#8a94a0;align-self:center">'+rows.length+' of '+all.length+' shown</div></div>';
-    var table='<div class="card2" style="padding:4px 2px"><table class="rs-table"><thead><tr><th>Property</th><th>Portfolio</th><th>Units</th><th>Occupied</th><th>Void</th><th>Occ. %</th><th>Residents</th><th>Status</th><th>Compliance</th><th></th></tr></thead><tbody>'+
-      (rows.length?rows.map(function(r){return '<tr class="clk" onclick="switchProperty(\''+r.id+'\')"><td><b>'+esc(r.name)+'</b></td><td>'+portLabel(r.port)+'</td><td>'+r.units+'</td><td>'+r.occ+'</td><td>'+r.vac+'</td><td>'+r.pct+'%</td><td>'+r.res+'</td><td>'+statChip(r.status)+'</td><td>'+(r.signoff==='signed'?'<span class="rs-chip" style="background:#e6f6ee;color:#1aa260">Signed off</span>':'<span class="rs-chip" style="background:#fdf0e1;color:#c47d16">Pending</span>')+'</td><td><a onclick="event.stopPropagation();switchProperty(\''+r.id+'\')" style="color:#128a8f;font-weight:800;white-space:nowrap">Open ›</a></td></tr>';}).join(''):'<tr><td colspan="10" style="color:#8a94a0;padding:16px">No properties match your filters.</td></tr>')+
+    var table='<div class="card2" style="padding:4px 2px"><table class="rs-table"><thead><tr><th>Property</th><th>Type</th><th>Portfolio</th><th>Units</th><th>Occupied</th><th>Void</th><th>Occ. %</th><th>Residents</th><th>Status</th><th>Compliance</th><th></th></tr></thead><tbody>'+
+      (rows.length?rows.map(function(r){return '<tr class="clk" onclick="switchProperty(\''+r.id+'\')"><td><b>'+esc(r.name)+'</b></td><td>'+ptypeChip(r.ptype)+'</td><td>'+portLabel(r.port)+'</td><td>'+r.units+'</td><td>'+r.occ+'</td><td>'+r.vac+'</td><td>'+r.pct+'%</td><td>'+r.res+'</td><td>'+statChip(r.status)+'</td><td>'+(r.signoff==='signed'?'<span class="rs-chip" style="background:#e6f6ee;color:#1aa260">Signed off</span>':'<span class="rs-chip" style="background:#fdf0e1;color:#c47d16">Pending</span>')+'</td><td><a onclick="event.stopPropagation();switchProperty(\''+r.id+'\')" style="color:#128a8f;font-weight:800;white-space:nowrap">Open ›</a></td></tr>';}).join(''):'<tr><td colspan="11" style="color:#8a94a0;padding:16px">No properties match your filters.</td></tr>')+
       '</tbody></table></div>';
     box.innerHTML=head+tools+table;
   }
 
   window.switchProperty=function(id){ var s=document.getElementById('loc-select'); if(s) s.value=id; window.CR_CURPROP=id;
     var d,title,sub,barn;
-    if(id==='all'){ d=aggregate(); title='All Properties — C&R Portfolio'; sub='23 locations · Brent — Pinnacle Investments + Ealing — The Barn · whole-portfolio view'; barn=false; }
+    if(id==='all'){ d=aggregate(); title='All Properties — C&R Portfolio'; sub=Object.keys(PROPS).length+' locations · TA + Block + HMO · whole-portfolio view'; barn=false; }
     else { var p=PROPS[id]; if(!p) return; d=p.data; title=p.hiName; sub=p.sub; barn=!!p.barn; }
     window.CR_RES=d.res; window.CR_HH=d.hh; window.CR_ROOMS=d.rooms; window.CR_OCC=d.occ;
     try{ CR_COMPLIANCE.length=0; d.comp.forEach(function(c){CR_COMPLIANCE.push(c);}); }catch(e){}
-    var ti=document.getElementById('loc-title'); if(ti) ti.textContent=title;
+    var pt=(id==='all')?'Portfolio':(PROPS[id]?PROPS[id].ptype:'TA'); window.CR_PTYPE=pt;
+    var ptLabel={TA:'Temporary accommodation',Block:'Block of flats',HMO:'HMO',Portfolio:'All property types'}[pt]||pt;
+    var ptCls={TA:'',Block:'block',HMO:'hmo',Portfolio:''}[pt]||'';
+    var ti=document.getElementById('loc-title'); if(ti) ti.innerHTML=esc(title)+' <span class="ptype-chip '+ptCls+'" id="loc-type">'+ptLabel+'</span>';
     var sub2=document.getElementById('loc-sub'); if(sub2) sub2.innerHTML=sub;
     var tb=document.getElementById('tb-hi'); if(tb) tb.textContent='Welcome back · '+(id==='all'?'C&R Portfolio':title);
     var og=document.getElementById('ops-group'), od=document.getElementById('ops-dash');
@@ -3384,6 +3472,7 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     if(home && !home.classList.contains('hide')){ try{renderDash();}catch(e){} return; }
     try{ if(onPane('residents')) renderResidents(); }catch(e){}
     try{ if(onPane('occupancy')) renderOccupancy(); }catch(e){}
+    try{ if(onPane('voids')) renderVoids(); }catch(e){}
     try{ if(onPane('demographics')) renderDemographics(); }catch(e){}
     try{ if(onPane('council')) renderCouncil(); }catch(e){}
     try{ if(onPane('aria')) renderAria(); }catch(e){}
@@ -3397,7 +3486,14 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
 <script>
 /* ===================== RESIDENT JOURNEY & OUTCOMES ===================== */
 (function(){
-  var J_ENTRY=['Rough sleeping / street','Sofa-surfing (friends/family)','Eviction — private rented','Fleeing domestic abuse','Asylum / Home Office move-on','Leaving care','Relationship breakdown','Prison release','Other temporary accommodation'];
+  var J_ENTRY_ALL=['Rough sleeping / street','Sofa-surfing (friends/family)','Eviction — private rented','Fleeing domestic abuse','Asylum / Home Office move-on','Leaving care','Relationship breakdown','Prison release','Other temporary accommodation'];
+  var J_ENTRY_SETS={
+    TA:['Eviction — private rented','Sofa-surfing (friends/family)','Other temporary accommodation','Fleeing domestic abuse','Relationship breakdown','Overcrowding / prevention'],
+    Block:['Social housing waiting list','Decant from other stock','Other temporary accommodation','Homeless prevention','Overcrowding','Eviction — private rented'],
+    HMO:['Rough sleeping / street','Prison release','Leaving care','Asylum / Home Office move-on','Sofa-surfing (friends/family)','Eviction — private rented','Single homeless']
+  };
+  function entrySet(){ return J_ENTRY_SETS[window.CR_PTYPE]||J_ENTRY_ALL; }
+  var J_ENTRY=J_ENTRY_ALL;
   var J_DEST=['Social housing tenancy','Private rented (with support)','Supported / move-on housing','Reunited with family','Returned to home area','Independent living & work','Still awaiting offer','Abandonment / eviction'];
   var J_POS=['Social housing tenancy','Private rented (with support)','Supported / move-on housing','Reunited with family','Returned to home area','Independent living & work'];
   var J_SUPPORT=['Benefits & welfare','Employment & training','ESOL / English classes','School & nursery places','Mental health & wellbeing','Immigration / legal advice','Budgeting & debt advice','GP & healthcare registration','Family & parenting support','Digital skills'];
@@ -3419,7 +3515,7 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     var moveN=Math.max(4, Math.round(hh*0.8));
     var moveOns=[], entry={}, dest={}, support={}; var scoreSum=0, stepSum=0, pos=0, staySum=0;
     for(var i=0;i<moveN;i++){
-      var from=J_ENTRY[Math.floor(r()*J_ENTRY.length)];
+      var ENT=entrySet(); var from=ENT[Math.floor(r()*ENT.length)];
       var to=(r()<0.76)? J_POS[Math.floor(r()*J_POS.length)] : J_DEST[Math.floor(r()*J_DEST.length)];
       var stay=3+Math.floor(r()*22);
       var sup=[],pool=J_SUPPORT.slice(),ns=1+Math.floor(r()*4);
@@ -3445,7 +3541,7 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
       .map(function(s){return '<div class="jy-step"><div class="n">'+s[0]+'</div><div class="t">'+s[1]+'</div><div class="d">'+s[2]+'</div></div>';}).join('');
     var impact=[
       ['v',d.posRate+'%','Positive move-on rate',d.moveN+' families tracked'],
-      ['',d.avgStay+' mo','Avg length of stay','before moving on'],
+      ['',d.avgStay+' mo','Avg length of stay','target ≤12 weeks (Schedule X)'],
       ['',d.avgScore.toFixed(1)+'/5','Resident satisfaction','from stay feedback'],
       ['',d.supAvg,'Support interventions','per family, on average'],
       ['','<span id="jy-savebig">£'+saving.toLocaleString('en-GB')+'</span>','Est. annual saving vs B&amp;B','see assumptions below']
@@ -3475,7 +3571,7 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     '<div class="jy-form" id="jy-form">'+
       '<div class="jy-fsec"><div class="jy-fcap"><span class="n">1</span>Entry — where did they come from?</div><div class="jy-fg">'+
         '<div class="jy-f"><label>Family / household name</label><input id="jf-name" placeholder="e.g. Okafor household"></div>'+
-        '<div class="jy-f"><label>Entry route</label><select id="jf-from">'+opt(J_ENTRY)+'</select></div>'+
+        '<div class="jy-f"><label>Entry route</label><select id="jf-from">'+opt(entrySet())+'</select></div>'+
         '<div class="jy-f"><label>Referral source</label><input id="jf-ref" placeholder="e.g. LB Ealing housing options"></div>'+
         '<div class="jy-f"><label>Arrival date</label><input id="jf-arr" type="date"></div></div></div>'+
       '<div class="jy-fsec"><div class="jy-fcap"><span class="n">2</span>Support — what have we provided?</div><div class="jy-chks">'+chks+'</div>'+
@@ -3514,6 +3610,9 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
 
   function gdToast(msg){ var t=g('gd-toast'); if(!t){ t=document.createElement('div'); t.id='gd-toast'; t.style.cssText='position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#16264c;color:#fff;font:700 13px Lato;padding:12px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:9999;opacity:0;transition:opacity .2s;max-width:min(520px,90vw);text-align:center'; document.body.appendChild(t);} t.textContent=msg; t.style.opacity='1'; clearTimeout(t._h); t._h=setTimeout(function(){t.style.opacity='0';},3600); }
   window.gdToast=gdToast;
+  window.gdLightbox=function(i){ var cur=window.CR_CURPROP||'barn'; var set=(window.CR_MEDIA&&window.CR_MEDIA.floorplans&&window.CR_MEDIA.floorplans[cur])||[]; var p=set[i]; if(!p) return;
+    var o=g('gd-lb'); if(!o){ o=document.createElement('div'); o.id='gd-lb'; o.style.cssText='position:fixed;inset:0;background:rgba(10,18,32,.93);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px'; o.onclick=function(e){ if(e.target===o||e.target.id==='gd-lb-x') o.remove(); }; document.body.appendChild(o); }
+    o.innerHTML='<div style="color:#fff;font:800 14px Lato;margin-bottom:10px;display:flex;gap:14px;align-items:center">'+esc(p.label)+' · 50 Windsor Road <span id="gd-lb-x" style="cursor:pointer;border:1px solid #567;border-radius:8px;padding:5px 12px">✕ Close</span></div><img src="'+p.img+'" style="max-width:96vw;max-height:84vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff">'; };
 
   /* ---------- Handbook: essentials in several languages ---------- */
   var ESS={
@@ -3552,7 +3651,7 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     var toc='<div class="hb-toc">'+HB.map(function(s){return '<a href="#'+s.id+'">'+s.ic+' '+s.h+'</a>';}).join('')+'</div>';
     var secs=HB.map(function(s){return '<div class="hb-sec" id="'+s.id+'"><h4><span class="ic">'+s.ic+'</span>'+s.h+'</h4>'+s.body+'</div>';}).join('');
     var dl='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="fp btn" style="border:1px solid #cfe0f5" onclick="window.print()">🖨️ Print / save as PDF</button><button class="fp btn" style="border:1px solid #cfe0f5" onclick="gdToast(\'A printed copy and other languages are available at reception.\')">📥 Request another language</button></div>';
-    return '<div class="gd-card"><div style="font:900 20px Lato;color:#15233f">📘 The Barn — Resident Handbook</div><div class="gd-note" style="margin:4px 0 16px">Everything a resident needs to settle in and stay safe. Each C&amp;R property has its own edition; this is the current Barn Hotel handbook.</div>'+langs+ess+note+toc+secs+dl+'</div>';
+    return '<div class="gd-card"><div style="font:900 20px Lato;color:#15233f">📘 The Barn — Resident Handbook</div><div class="gd-note" style="margin:4px 0 16px">Everything a resident needs to settle in and stay safe. Each C&amp;R property has its own edition; this is the current Hub handbook.</div>'+langs+ess+note+toc+secs+dl+'</div>';
   }
 
   /* ---------- Floorplans ---------- */
@@ -3560,6 +3659,13 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     return '<div class="fp"><div class="img"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 10h8M11 3v18M11 14h10M16 14v7"/></svg>'+(pending?'<span class="pend">Awaiting upload</span>':'')+'</div><div class="bd"><div class="t">'+title+'</div><div class="s">'+sub+'</div><div class="gd-note" style="margin-top:6px">'+desc+'</div><a class="btn" onclick="gdToast(\'Floorplan not yet uploaded — use the Add card to attach a PDF or image.\');return false">View floorplan ›</a></div></div>';
   }
   function renderPlans(prop,cur,isBarn,isAll){
+    var media=(window.CR_MEDIA&&window.CR_MEDIA.floorplans)||{};
+    if(cur==='slough' && media.slough){
+      var photo=(window.CR_MEDIA.photos&&window.CR_MEDIA.photos.slough);
+      var hero= photo? '<div style="border-radius:16px;overflow:hidden;border:1px solid #e6ebf2;margin-bottom:18px;position:relative"><img src="'+photo+'" style="width:100%;display:block" alt="50 Windsor Road, Slough"><div style="position:absolute;left:16px;bottom:14px;background:rgba(16,32,60,.78);color:#fff;font:800 13px Lato;padding:8px 14px;border-radius:9px">50 Windsor Road, Slough SL1 2EJ · 75 flats</div></div>':'';
+      var fcards=media.slough.map(function(p,i){ return '<div class="fp"><div class="img" style="padding:0;cursor:pointer;height:150px;overflow:hidden" onclick="gdLightbox('+i+')"><img src="'+p.img+'" style="width:100%;height:100%;object-fit:cover;object-position:top"></div><div class="bd"><div class="t">'+esc(p.label)+'</div><div class="s">50 Windsor Road · GA plan</div><a class="btn" onclick="gdLightbox('+i+')">View floor plan ›</a></div></div>'; }).join('');
+      return '<div class="gd-card"><div style="font:900 20px Lato;color:#15233f">📐 50 Windsor Road — floor plans</div><div class="gd-note" style="margin:4px 0 16px">75 flats across five floors — 7 studio, 44 × 1-bed and 24 × 2-bed. Architect’s general-arrangement drawings (The Keen Partnership). Tap any plan to view it full size.</div>'+hero+'<div class="fp-grid">'+fcards+'</div></div>';
+    }
     var intro='<div class="gd-note" style="margin:0 0 14px">Floorplans for <b>'+prop+'</b>. Upload a PDF or image into any slot and staff and residents can view it here. '+(isAll?'Choose a single property from the <b>Overview</b> selector to focus on its plans.':'Switch property from the <b>Overview</b> selector to see other sites.')+'</div>';
     var cards=[];
     cards.push(plan('Site &amp; block plan',prop,'Overall site layout, entrances, communal areas, fire exits and the assembly point.',true));
@@ -3582,7 +3688,7 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
 
   window.renderResguide=function(){
     var box=g('guide-body'); if(!box) return;
-    var prop=(g('loc-title')?g('loc-title').textContent:'The Barn Hotel');
+    var prop=(g('loc-title')?g('loc-title').textContent:'The Hub');
     var cur=window.CR_CURPROP||'barn';
     var isBarn=(cur==='barn'), isAll=(cur==='all');
     var tabs=[['handbook','📘','Resident handbook'],['plans','📐','Floorplans'],['video','🎬','Property tours']];
@@ -3596,5 +3702,6 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
 })();
 </script>
 
+<script src="cr-media.js"></script>
 </body>
 </html>

@@ -161,6 +161,7 @@ tr:last-child td{border-bottom:none}
       <div class="logo"><span style="background:#fff;border-radius:8px;padding:6px 8px;display:inline-block;line-height:0"><img src="cr-logo.png" alt="C&amp;R Housing" style="width:104px;height:auto;display:block" onerror="this.style.display='none'"></span><div class="ls" style="margin-left:2px;align-self:center">Council Portal</div></div>
       <nav class="nav">
         <a class="on" data-v="overview" onclick="cView('overview')">Overview</a>
+        <a data-v="availability" onclick="cView('availability')">Availability</a>
         <a data-v="demographics" onclick="cView('demographics')">Demographics</a>
         <a data-v="stays" onclick="cView('stays')">Check-ins &amp; stays</a>
         <a data-v="property" onclick="cView('property')">Property</a>
@@ -276,6 +277,7 @@ var CUR='overview';
 function cView(v){ CUR=v; [].forEach.call(document.querySelectorAll('.nav a'),function(a){a.classList.toggle('on',a.getAttribute('data-v')===v);}); render(); window.scrollTo({top:0,behavior:'smooth'}); }
 function render(){ var b=$('c-body'); if(!b) return; renderChips(); var s=$('pf-sel'); if(s) s.value=PF;
   if(CUR==='overview') b.innerHTML=vOverview();
+  else if(CUR==='availability') b.innerHTML=vAvailability();
   else if(CUR==='demographics') b.innerHTML=scopeGuard()||vDemographics();
   else if(CUR==='stays') b.innerHTML=scopeGuard()||vStays();
   else if(CUR==='property') b.innerHTML=vProperty();
@@ -404,6 +406,26 @@ function vStays(){ var hh=HH().slice().sort(function(a,b){return b.los-a.los;});
 
 function clearDetail(){ DETAIL=null; render(); }
 function vProperty(){ if(DETAIL) return pDetail(DETAIL); if(PF==='barn') return barnProperty(); return pfProperty(); }
+function vAvailability(){ var list=propsFor(PF); var now=new Date();
+  var ready=list.filter(function(p){return p.status!=='pre' && (p.units-p.occ)>0;}).sort(function(a,b){return (b.units-b.occ)-(a.units-a.occ);});
+  var soon=list.filter(function(p){return p.status==='pre';});
+  var availTotal=list.filter(function(p){return p.status!=='pre';}).reduce(function(s,p){return s+Math.max(0,p.units-p.occ);},0);
+  var t=totals(list);
+  var kpi=[
+    ['Available now',availTotal,'ready to allocate'],
+    ['Properties with space',ready.length,'of '+t.props+' in view'],
+    ['Portfolio occupancy',t.pct+'%',t.occ+' of '+t.units],
+    ['Register updated','Live','syncs within 2h of any change']
+  ].map(function(k){return '<div class="kpi"><div class="v">'+k[1]+'</div><div class="l">'+k[0]+'</div><div class="s">'+k[2]+'</div></div>';}).join('');
+  var rows=ready.map(function(p){ var vac=p.units-p.occ; return '<tr class="trow" onclick="openPDetail(\''+p.id+'\')"><td>'+esc(p.addr)+'</td><td>'+esc(p.pc)+'</td><td>'+esc(PF_META[p.pf]?PF_META[p.pf].name:'')+'</td><td><b>'+vac+'</b> available</td><td>'+statusPill(p.status)+'</td><td><a onclick="event.stopPropagation();openPDetail(\''+p.id+'\')">View</a></td></tr>'; }).join('');
+  var soonRows=soon.map(function(p){ return '<tr><td>'+esc(p.addr)+'</td><td>'+esc(p.pc)+'</td><td>'+p.units+' units</td><td>'+statusPill(p.status)+'</td></tr>'; }).join('');
+  return '<div class="eyebrow">Live availability register</div><h1>What’s available now</h1>'+
+    '<div class="lead">Rooms and units ready to allocate right now across '+esc(PF_META[PF].name)+'. Placement officers can check this at any time; it updates within 2 hours of any check-in, check-out or room becoming ready (Schedule X).</div>'+
+    '<div class="kpis">'+kpi+'</div>'+
+    (rows? '<div class="card"><h3>🔑 Available now <span class="mu">most availability first</span></h3><table><thead><tr><th>Property</th><th>Postcode</th><th>Portfolio</th><th>Available</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>' : '<div class="card"><div class="lead" style="margin:0">No units available right now across '+esc(PF_META[PF].name)+'. The register updates live — check back shortly.</div></div>')+
+    (soonRows? '<div class="card" style="margin-top:16px"><h3>🏗️ Coming soon <span class="mu">pre-handover / in renovation</span></h3><table><thead><tr><th>Property</th><th>Postcode</th><th>Size</th><th>Status</th></tr></thead><tbody>'+soonRows+'</tbody></table></div>':'')+
+    '<div style="margin-top:12px;font:600 12px system-ui;color:var(--muted)">Updated '+now.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · sample data for demonstration.</div>';
+}
 function pfProperty(){ var m=PF_META[PF]; var list=propsFor(PF); var t=totals(list);
   var minis=[['Properties',t.props],['Units',t.units],['Occupied',t.occ],['Void',t.vac],['Occupancy',t.pct+'%']].map(function(x){return '<div class="mini"><div class="v">'+x[1]+'</div><div class="l">'+x[0]+'</div></div>';}).join('');
   var body;
