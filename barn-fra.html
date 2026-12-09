@@ -3,68 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Barn Hotel — Fire Risk Assessment</title>
+<title>The Barn Hotel — Fire Risk Assessment Worksheet</title>
 <meta name="theme-color" content="#2C3E50">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#2C3E50;--red:#B3261E;--redbg:#FCEBE8;--ok:#2a6a4a;--okbg:#E7F2EC;--amber:#9c5a00;--ambbg:#FFF4E0;--prog:#C77D12;--line:#e2ded6;--mut:#5f6b78;--ink:#1f2a37;--bg:#F5F3EF;--cream:#F2ECE2}
+:root{--navy:#2C3E50;--red:#B3261E;--redbg:#FCEBE8;--ok:#2a6a4a;--okbg:#E7F2EC;--amber:#9c5a00;--ambbg:#FFF4E0;--prog:#C77D12;--line:#e2ded6;--mut:#5f6b78;--ink:#1f2a37;--bg:#F5F3EF}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Lato,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:860px;margin:0 auto;padding:0 16px}
-header{background:linear-gradient(135deg,#22313F,#2C3E50);color:#fff;padding:calc(env(safe-area-inset-top) + 16px) 0 16px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 14px}
+header{background:linear-gradient(135deg,#22313F,#2C3E50);color:#fff;padding:calc(env(safe-area-inset-top) + 15px) 0 15px}
 header .wrap{display:flex;align-items:center;gap:13px}
-.logo{width:44px;height:44px;border-radius:11px;background:#fff;color:var(--navy);display:grid;place-items:center;font:900 20px Lato;flex:0 0 auto}
-header h1{font:900 19px Lato;margin:0;line-height:1.1}
+.logo{width:42px;height:42px;border-radius:11px;background:#fff;color:var(--navy);display:grid;place-items:center;font:900 19px Lato;flex:0 0 auto}
+header h1{font:900 18px Lato;margin:0;line-height:1.1}
 header .sub{font:700 12px Lato;color:#c3d2e0;margin-top:2px}
-header .kick{font:800 10px Lato;letter-spacing:1.4px;text-transform:uppercase;color:#e79a90}
+header .kick{font:800 10px Lato;letter-spacing:1.3px;text-transform:uppercase;color:#e79a90}
 .prog{position:sticky;top:0;z-index:20;background:rgba(245,243,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.prog .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px}
-.prog .bar{flex:1;height:8px;background:#e3ddd3;border-radius:5px;overflow:hidden}
+.prog .wrap{display:flex;align-items:center;gap:12px;padding:9px 14px}
+.prog .bar{flex:1;height:7px;background:#e3ddd3;border-radius:5px;overflow:hidden}
 .prog .bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
-.prog .pc{font:900 13px Lato;color:var(--navy);min-width:38px;text-align:right}
-main{padding:18px 0 60px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.prog .pc{font:900 13px Lato;color:var(--navy);min-width:36px;text-align:right}
+main{padding:16px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .card.sec{border-top:5px solid var(--navy)}
 .sec-h{display:flex;align-items:center;gap:10px;cursor:pointer}
-.sec-h .ic{font-size:22px}
-.sec-h h2{font:900 17px Lato;color:var(--navy);margin:0;flex:1}
+.sec-h .ic{font-size:21px}
+.sec-h h2{font:900 16px Lato;color:var(--navy);margin:0;flex:1}
 .sec-h .cnt{font:800 11px Lato;color:var(--mut)}
 .sec-h .chev{font-size:18px;color:#9aa6b8;transition:transform .2s}
 .sec.open .sec-h .chev{transform:rotate(90deg)}
-.sec-body{display:none;margin-top:14px}
+.sec-body{display:none;margin-top:12px}
 .sec.open .sec-body{display:block}
-.intro{font:600 13px/1.6 Lato;color:var(--mut);margin:-2px 0 12px}
-.item{border-top:1px solid var(--line);padding:14px 0}
-.item:first-child{border-top:none;padding-top:2px}
-.q{font:800 14.5px/1.5 Lato;color:var(--ink)}
-.guide{font:600 12.5px/1.6 Lato;color:var(--mut);margin:4px 0 9px}
-.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;flex-wrap:wrap}
-.seg button{border:none;background:#fff;padding:8px 13px;font:800 12.5px Lato;cursor:pointer;color:var(--mut);border-right:1.5px solid var(--line)}
+.intro{font:600 12.5px/1.6 Lato;color:var(--mut);margin:-2px 0 10px}
+/* worksheet rows */
+.whead{display:grid;grid-template-columns:1.7fr 148px 1.5fr;gap:12px;padding:0 2px 7px;border-bottom:2px solid var(--navy);font:800 10.5px Lato;letter-spacing:.4px;text-transform:uppercase;color:var(--navy)}
+.wrow{display:grid;grid-template-columns:1.7fr 148px 1.5fr;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:start}
+.wrow.flag{background:#fff8f3;border-left:4px solid var(--prog);padding-left:10px;border-radius:0 8px 8px 0}
+.wrow.flag.urgent{background:#fdeeec;border-left-color:var(--red)}
+.wq{font:800 13.5px/1.45 Lato;color:var(--ink)}
+.wref{display:inline-block;background:#eef1f5;color:var(--navy);font:800 10.5px Lato;border-radius:5px;padding:1px 6px;margin-right:5px}
+.wq .flagtag{display:inline-block;background:var(--prog);color:#fff;font:800 9px Lato;text-transform:uppercase;letter-spacing:.4px;border-radius:5px;padding:2px 6px;margin-left:5px;vertical-align:1px}
+.wrow.urgent .flagtag{background:var(--red)}
+.wguide{font:600 11.5px/1.5 Lato;color:var(--mut);margin-top:3px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;width:100%}
+.seg button{flex:1;border:none;background:#fff;padding:7px 4px;font:800 11.5px Lato;cursor:pointer;color:var(--mut);border-right:1.5px solid var(--line)}
 .seg button:last-child{border-right:none}
 .seg button.on.ok{background:var(--ok);color:#fff} .seg button.on.att{background:var(--red);color:#fff} .seg button.on.na{background:#7f8c8d;color:#fff}
-.sub-att{display:none;margin-top:11px;background:var(--redbg);border:1px solid #f0c4c0;border-radius:11px;padding:12px 13px}
-.item.att .sub-att{display:block}
-label.fl{display:block;font:800 11.5px Lato;color:#2a3850;margin:8px 0 4px}
-input.f,select.f,textarea.f{width:100%;padding:10px 11px;border:1px solid #d7dee8;border-radius:9px;font:600 13.5px Lato;background:#fff}
-textarea.f{min-height:52px;resize:vertical}
-.note-f{margin-top:9px}
-.pri-row{display:flex;gap:7px;flex-wrap:wrap}
-.pri{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font:800 11.5px Lato;cursor:pointer;color:var(--mut)}
+.wfields textarea,.wfields input,.f{width:100%;padding:8px 10px;border:1px solid #d7dee8;border-radius:8px;font:600 12.5px Lato;background:#fff;margin-bottom:6px}
+textarea.f{min-height:44px;resize:vertical}
+.pri-row{display:flex;gap:5px;flex-wrap:wrap}
+.pri{border:1.5px solid var(--line);background:#fff;border-radius:7px;padding:5px 9px;font:800 10.5px Lato;cursor:pointer;color:var(--mut)}
 .pri.on[data-p="Urgent"]{background:var(--red);color:#fff;border-color:var(--red)}
 .pri.on[data-p="High"]{background:#c77d12;color:#fff;border-color:#c77d12}
 .pri.on[data-p="Medium"]{background:#8a6d1f;color:#fff;border-color:#8a6d1f}
 .pri.on[data-p="Low"]{background:#5b6472;color:#fff;border-color:#5b6472}
-.ext-row,.door-row{border:1px solid var(--line);border-radius:11px;padding:12px 13px;margin-bottom:10px;background:#fbfaf7}
+.wactwrap{display:none;margin-top:4px} .wrow.att .wactwrap{display:block}
+label.fl{display:block;font:800 11px Lato;color:#2a3850;margin:6px 0 3px}
+.concern-banner{background:#fdeeec;border:1px solid #f3b7b7;border-radius:12px;padding:15px 17px;margin-bottom:14px}
+.concern-banner h2{font:900 15px Lato;color:var(--red);margin:0 0 8px}
+.concern-banner ol{margin:0;padding-left:20px} .concern-banner li{font:700 12.5px/1.65 Lato;color:#7a1b16;margin-bottom:3px}
+.ext-row,.door-row{border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:10px;background:#fbfaf7}
 .ext-top{display:flex;gap:9px;flex-wrap:wrap;align-items:flex-end}
 .ext-top .fld{flex:1;min-width:120px}
 .chk-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:10px}
-.chk{display:flex;align-items:center;gap:8px;font:700 12.5px Lato;color:#39465c}
+.chk{display:flex;align-items:center;gap:8px;font:700 12px Lato;color:#39465c}
 .chk input{width:17px;height:17px;flex:0 0 auto}
 .addbtn{background:#eef3fb;border:1px dashed #9db8dd;color:#2f5f9e;border-radius:10px;padding:10px;font:800 13px Lato;cursor:pointer;width:100%}
 .del{background:none;border:none;color:#b3261e;font:800 12px Lato;cursor:pointer;margin-left:auto}
-.btn{display:block;width:100%;background:var(--navy);color:#fff;border:none;border-radius:12px;padding:15px;font:900 15px Lato;cursor:pointer;margin-top:8px}
+.btn{display:block;width:100%;background:var(--navy);color:#fff;border:none;border-radius:12px;padding:14px;font:900 15px Lato;cursor:pointer;margin-top:8px}
 .btn.red{background:var(--red)} .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
-.rating .seg button.on.lo{background:var(--ok)} .rating .seg button.on.me{background:var(--prog)} .rating .seg button.on.hi{background:var(--red)}
+.rating .seg{width:auto} .rating .seg button{flex:0 0 auto;padding:8px 16px}
+.rating .seg button.on.lo{background:var(--ok);color:#fff} .rating .seg button.on.me{background:var(--prog);color:#fff} .rating .seg button.on.hi{background:var(--red);color:#fff}
 .pill{display:inline-block;font:800 11px Lato;padding:3px 9px;border-radius:20px}
 .p-ok{background:var(--okbg);color:var(--ok)} .p-red{background:var(--redbg);color:var(--red)} .p-amb{background:var(--ambbg);color:var(--amber)}
 .tiles{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
@@ -78,13 +86,14 @@ th{background:var(--navy);color:#fff;text-align:left;padding:8px 9px;font-size:1
 td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
 .save-note{font:600 12px Lato;color:var(--mut);text-align:center;margin-top:8px}
 .hide{display:none!important}
+@media(max-width:780px){.whead{display:none}.wrow{grid-template-columns:1fr;gap:8px}.wrow .wq{order:0}.seg{width:100%}}
 @media print{.noprint{display:none!important}body{background:#fff}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="logo">H</div>
-  <div><div class="kick">HosPRO · Fire Safety</div><h1>Fire Risk Assessment</h1><div class="sub">The Barn Hotel · West End Road, Ruislip HA4 6JB</div></div>
+  <div><div class="kick">HosPRO · Fire Safety</div><h1>Fire Risk Assessment — Worksheet</h1><div class="sub">The Barn Hotel · West End Road, Ruislip HA4 6JB</div></div>
 </div></header>
 
 <div class="prog noprint"><div class="wrap"><div class="bar"><i id="pg-bar"></i></div><div class="pc" id="pg-pc">0%</div></div></div>
@@ -96,74 +105,73 @@ function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function todayUK(){return new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
 
-/* ---------- Assessment content (PAS 79-2 structure, tailored to The Barn) ---------- */
+/* ============ The 8 concerns from the on-site fire review ============ */
+var CONCERNS=[
+ 'Fire doors not fitting or closing properly, leaving gaps for fire and smoke to pass.',
+ 'High-risk areas (boiler rooms, electrical cupboards) not compartmentalised.',
+ 'Lack of fire-stopping where wiring or pipework passes between areas — unprotected gaps.',
+ 'Some corridors with unacceptable escape distances, and areas needing more detection.',
+ 'Review whether rooms need hard-wired smoke/heat detectors rather than battery units.',
+ 'Fire panels showing confusing indications — need checking more often.',
+ 'Reception floor plan to be clearer, laminated, showing hazards and all escape routes for the Fire Brigade.',
+ 'More evidence of fire training and fire drills with staff.'
+];
+
+/* ============ Worksheet content (PAS 79-2, with the on-site findings pre-flagged) ============ */
+/* row: [ref, check, guide, preResult, preAction, prePriority]  — pre* set the live findings */
 var SECTIONS=[
- {id:'premises',ic:'🏢',t:'1 · The premises & people',intro:'Confirm the context for this assessment. The Barn is temporary accommodation across several buildings (Shirley’s Farm, Middle, Back, Deanes Lodge and the modern rear block), two storeys, ~74 units sleeping up to ~148, with staff on site 24 hours.',items:[
-   {q:'Building(s) & areas covered by this assessment confirmed',g:'List every block and any areas excluded. Note the imminent refurbishment areas so measures can be built into those works.'},
-   {q:'Responsible person & management arrangements confirmed',g:'Responsible person (Biju Ramakrishnan / site manager) and who manages fire safety day to day.'},
-   {q:'Occupants especially at risk identified',g:'Sleeping residents, families with children, disabled or mobility-impaired residents, people unfamiliar with the layout, lone workers at night.'},
-   {q:'Evacuation strategy confirmed and appropriate',g:'Currently stay-put / evacuate per block. Confirm it is still appropriate given the construction and that staff and residents understand it.'}
+ {id:'doors',ic:'🚪',t:'A · Fire doors',intro:'Communal fire doors are inspected quarterly and flat entrance doors yearly. Record each door in the door log below.',rows:[
+   ['A1','Communal fire doors self-close fully onto the latch','No sticking, dropping or failing to latch.','att','Doors not fitting/closing properly — adjust/replace so they close fully and latch. Re-hang or replace mis-fitting doors.','Urgent'],
+   ['A2','Gaps within tolerance — no gaps letting smoke pass','≤4mm to the sides/bottom, ≤3mm at the head; consistent all round.','att','Excessive gaps found letting fire/smoke pass — fit correct seals, adjust frames, replace doors where gaps cannot be closed.','Urgent'],
+   ['A3','Intumescent & cold-smoke seals intact and continuous','No missing, painted-over or damaged seals.','att','Seals missing/incomplete on several doors — install continuous intumescent + cold-smoke seals.','High'],
+   ['A4','Flat entrance doors FD30S, self-closing, sound','Correct rating, closer fitted, no damage.','',''],
+   ['A5','No fire doors wedged or propped open','Including by furniture or hold-opens not linked to the alarm.','','']
  ]},
- {id:'ignition',ic:'⚡',t:'2 · Sources of ignition & fuel',intro:'Fire hazards — what could start a fire and what would feed it.',items:[
-   {q:'Fixed electrical installation inspected & in date (EICR)',g:'EICR satisfactory and in date. No signs of overloading, daisy-chained extension leads, scorching or damaged cables/sockets.'},
-   {q:'Portable appliances tested (PAT) & in good condition',g:'PAT in date; no damaged plugs/leads; appliances used safely.'},
-   {q:'Meter / intake cupboards secure and clear',g:'Gas and electricity intake cupboards locked and free of combustible storage.'},
-   {q:'No-smoking policy in place, signed and observed',g:'No-smoking signage in all buildings; designated external area and smoking bins; policy observed at inspection.'},
-   {q:'Arson risk controlled',g:'External bins stored away from the building; stores locked; no unnecessary combustible materials accessible to outsiders; basic security reasonable.'},
-   {q:'Cooking controlled — communal kitchen only',g:'No cooking in rooms; communal kitchen clean, extraction maintained, fire blanket and suitable extinguisher present.'},
-   {q:'Portable heaters controlled; fixed heating maintained',g:'Portable heaters banned or controlled; boiler room secure; heating/ventilation maintained. (Note: gas safety record requires renewal — see certificates.)'},
-   {q:'Housekeeping — escape routes & common areas clear',g:'No storage or personal items in corridors, stairs or escape routes (personal items in hallways were flagged previously). No build-up of combustible waste.'},
-   {q:'Contractors & hot works controlled',g:'Sign-in book used; permit-to-work for hot works; contractors supervised.'},
-   {q:'Dangerous substances / chemicals stored safely',g:'Cleaners’ chemicals and any flammables in a locked, suitable store.'}
+ {id:'compart',ic:'🧱',t:'B · Compartmentation & fire-stopping',intro:'The barriers that hold fire and smoke back — a major theme of the on-site review.',rows:[
+   ['B1','Boiler rooms compartmented to the required fire resistance','Walls, ceiling and door provide the rated separation.','att','Boiler room(s) not adequately compartmentalised — upgrade walls/ceiling/door to the required FR rating.','Urgent'],
+   ['B2','Electrical cupboards / intake rooms compartmented','Rated enclosure, FR door, kept clear.','att','Electrical cupboards not compartmentalised — provide rated enclosure and FR door.','Urgent'],
+   ['B3','Cable penetrations fire-stopped through compartment walls/floors','Correct fire-stopping product where wiring passes between areas.','att','No evidence of fire-stopping to cable penetrations — survey all penetrations and fire-stop to the wall/floor rating.','Urgent'],
+   ['B4','Pipework penetrations fire-stopped','Collars/wraps/sealant where pipes pass between compartments.','att','No fire-stopping to pipework penetrations — install correct collars/sealant and record.','Urgent'],
+   ['B5','Riser and ceiling-void compartment lines intact','No open breaches in risers or above ceilings.','att','Breaches found in risers / voids — fire-stop and record on the compartmentation plan.','High'],
+   ['B6','No breaches introduced by past or current works','Especially where refurbishment has opened walls/floors.','','']
  ]},
- {id:'escape',ic:'🚪',t:'3 · Means of escape',intro:'Can everyone get out safely, quickly and by more than one route where needed?',items:[
-   {q:'Adequate exits and travel distances',g:'Reasonable number of exits; travel distances acceptable; alternative routes where required.'},
-   {q:'Exits open in direction of escape and easily openable',g:'Final exits openable without a key from inside (no deadlocks/padlocks in use when occupied); open in direction of travel where needed.'},
-   {q:'Escape routes & final exits clear, inside and out',g:'Routes unobstructed; external areas beyond final exits clear; assembly point accessible.'},
-   {q:'Reasonable arrangements for disabled residents (PEEPs)',g:'Personal Emergency Evacuation Plans where needed; evac-chairs/refuges considered.'}
+ {id:'escape',ic:'🏃',t:'C · Means of escape & detection',intro:'Escape distances, route protection and detection coverage.',rows:[
+   ['C1','Travel distances within guidance; no excessive single-direction corridors','Measure the longest corridors; check dead-ends.','att','Some corridors have unacceptable escape distances — review layout, add protected routes or alternative exits where needed.','High'],
+   ['C2','Detection coverage adequate; additional detection where required','Corridors, risk rooms, voids.','att','More detection needed in places — extend coverage to the identified areas.','High'],
+   ['C3','Room detection — review hard-wired vs battery','Decision needed: upgrade bedrooms to hard-wired, interlinked smoke/heat detection rather than battery units.','att','Review and decide on hard-wired interlinked detection to rooms in place of battery units; cost and specify.','High'],
+   ['C4','Escape routes clear and adequately wide','No obstructions, storage or trip hazards.','',''],
+   ['C5','Final exits openable without a key from inside; clear externally','No deadlocks when occupied; assembly point clear.','',''],
+   ['C6','Emergency lighting covers all escape routes','On routes, stairs and at exits; tests logged.','','']
  ]},
- {id:'doors',ic:'🚪',t:'4 · Fire doors',intro:'Check communal fire doors and a sample of flat entrance doors. Add each door or area checked. Communal doors are inspected quarterly, flat entrance doors yearly.',items:[],doors:true},
- {id:'compart',ic:'🧱',t:'5 · Compartmentation & fire spread',intro:'The barriers that hold fire and smoke back.',items:[
-   {q:'Compartmentation between units and escape routes intact',g:'Walls and floors between flats/rooms and the common escape routes sound; no obvious breaches.'},
-   {q:'Service penetrations fire-stopped',g:'Holes where pipes/cables pass through fire-resisting walls and floors are properly fire-stopped — especially important with refurbishment works ongoing.'},
-   {q:'Roof void / concealed space separation reasonable',g:'As far as can be ascertained, reasonable fire separation in roof spaces and risers.'},
-   {q:'No breaches introduced by refurbishment works',g:'Any works in progress are not leaving open penetrations or defeating compartmentation overnight.'}
+ {id:'alarm',ic:'🔔',t:'D · Fire alarm & panel',intro:'The alarm system and panel — raised on site as showing confusing indications.',rows:[
+   ['D1','Panel free of faults / confusing indications','Any faults understood, recorded and actioned.','att','Panel showing confusing indications — have the alarm engineer attend, clear/clarify faults and brief staff on what each indication means.','High'],
+   ['D2','Increase the frequency of panel checks','More frequent staff checks of the panel between services.','att','Introduce more frequent (e.g. daily) panel checks recorded in the log until stable.','Medium'],
+   ['D3','Weekly alarm test carried out and logged','Different call point each week.','',''],
+   ['D4','Call points accessible and unobstructed','Visible and reachable.','','']
  ]},
- {id:'warning',ic:'🔔',t:'6 · Fire detection & alarm',intro:'The L5 system (Kentec panel, Apollo devices, 4 loops / 48 zones).',items:[
-   {q:'Call points accessible and unobstructed',g:'Manual call points visible, reachable and not blocked by furniture/storage.'},
-   {q:'Detection coverage appropriate to the risk',g:'Detectors in rooms, corridors and risk areas appropriate to an L5 sleeping-risk system.'},
-   {q:'Weekly test carried out and logged',g:'A different call point tested weekly; results in the log book.'},
-   {q:'System serviced and in date; panel fault-free',g:'6-monthly service in date (last service 16 Jan 2026 — due again); panel showing no faults/disablements.'},
-   {q:'Batteries in good condition',g:'Standby batteries not beyond life (replacement was recommended due to age at last service).'},
-   {q:'Zone plan displayed at the panel',g:'Clear zone chart so the brigade can locate an activation.'}
+ {id:'signage',ic:'🗺️',t:'E · Signage, plans & information',intro:'What the Fire Brigade and occupants rely on.',rows:[
+   ['E1','Reception fire plan — clear, laminated, shows hazards & all escape routes','For the Fire Brigade on arrival; main building and site.','att','Produce a clear, laminated site/building fire plan at reception showing hazards, risk rooms and all escape routes for the Fire Brigade.','High'],
+   ['E2','Fire action notices at call points and exits','Correct for the evacuation strategy.','',''],
+   ['E3','Exit and directional signage visible / illuminated','Consider residents’ languages.','',''],
+   ['E4','Premises information box (where applicable)','Up-to-date plans for the brigade.','','']
  ]},
- {id:'ext',ic:'🧯',t:'7 · Fire extinguishers',intro:'Check every extinguisher. Known on site: 5× CO₂ and 2× water, plus the boiler-room units. At the last service 3 units failed (a 6L foam and a 2kg powder in the boiler room — discharged) and the signage did not match the extinguishers.',items:[],ext:true},
- {id:'light',ic:'💡',t:'8 · Emergency lighting & signs',intro:'Will people see their way out if the power fails?',items:[
-   {q:'Emergency lighting covers escape routes',g:'Self-contained 3-hour units on routes, stairs and at exits. (Certificate in date to Jun 2027.)'},
-   {q:'Monthly flick test & annual duration test logged',g:'Monthly short test and annual full-duration test recorded; no failed fittings.'},
-   {q:'Fire action notices displayed',g:'“What to do in case of fire” notices by exits/call points; assembly point shown.'},
-   {q:'Exit and directional signage adequate',g:'Running-man exit signs visible and, where needed, illuminated. Consider residents’ languages.'}
- ]},
- {id:'systems',ic:'🛠️',t:'9 · Other fire systems & access',intro:'Smoke control, risers and firefighting access.',items:[
-   {q:'AOV / smoke control (if fitted) operational',g:'Automatic opening vents, if present, maintained. Mark N/A if none.'},
-   {q:'Dry risers / firefighting shafts (if fitted) tested',g:'6-monthly visual / annual test if present. Mark N/A if none.'},
-   {q:'Firefighting access & premises information',g:'Access for appliances; hydrant location known; premises information box if required.'}
- ]},
- {id:'mgmt',ic:'📋',t:'10 · Management of fire safety',intro:'Procedures, training, records and the golden thread.',items:[
-   {q:'Fire strategy & evacuation procedure documented',g:'Written procedure; staff know their roles; it matches the stay-put / per-block strategy.'},
-   {q:'Staff trained and drills carried out & recorded',g:'Induction and refresher training; fire drills (including a night scenario) logged.'},
-   {q:'Testing & maintenance records complete (master log)',g:'Alarm weekly, emergency lighting monthly/annual, extinguishers annual, all in the master log.'},
-   {q:'Fire safety information given to residents',g:'Covered at induction and in the resident handbook; provided in residents’ languages where needed.'},
-   {q:'Certificates current and FRA review in date',g:'All compliance certificates current (note gas record and asbestos survey need attention); this FRA reviewed within 12 months.'}
+ {id:'mgmt',ic:'📋',t:'F · Management, training & drills',intro:'Procedures and the evidence behind them.',rows:[
+   ['F1','Staff fire training records up to date, with evidence','Induction and refresher training recorded.','att','Provide more evidence of staff fire training — record sessions, attendees and dates.','Medium'],
+   ['F2','Fire drills carried out and recorded (including a night scenario)','Dated records with learning points.','att','Carry out and record fire drills, including a night drill, with evidence.','Medium'],
+   ['F3','Fire logbook maintained','Alarm, emergency lighting and extinguisher tests all logged.','',''],
+   ['F4','Evacuation strategy understood (stay-put / per block)','Staff and residents aware.','',''],
+   ['F5','PEEPs in place for residents who need them','Personal evacuation plans.','','']
  ]}
 ];
 
-/* ---------- State ---------- */
-var KEY='barn_fra_v1';
-var S={meta:{assessor:'',role:'',date:'',time:''},items:{},ext:[],doors:[],rating:{like:'',cons:''},open:{premises:true}};
+/* ============ State ============ */
+var KEY='barn_fra_ws_v1';
+var S={meta:{assessor:'',role:'',date:''},rows:{},ext:[],doors:[],rating:{like:'',cons:''},open:{meta:true,doors:true,compart:true}};
 function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)); if(d) S=Object.assign(S,d); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} updateProgress(); }
 load();
+/* seed pre-flagged findings on first run */
+(function(){ SECTIONS.forEach(function(sec){ sec.rows.forEach(function(r){ if(r[3] && !S.rows[r[0]]){ S.rows[r[0]]={r:r[3],obs:'',act:r[4]||'',pri:r[5]||''}; } }); }); })();
 if(!S.ext.length){ S.ext=[
   {type:'CO₂ 2kg',loc:'Boiler room',ch:{}},
   {type:'Foam 6L',loc:'Boiler room',ch:{},note:'Previously discharged / failed — replace'},
@@ -171,169 +179,148 @@ if(!S.ext.length){ S.ext=[
   {type:'Water 9L',loc:'Main corridor',ch:{}},
   {type:'CO₂ 2kg',loc:'Reception',ch:{}}
 ]; }
-if(!S.doors.length){ S.doors=[{loc:'Stair / lobby door',type:'Communal',ch:{}},{loc:'Sample flat entrance door',type:'Flat entrance',ch:{}}]; }
+if(!S.doors.length){ S.doors=[{loc:'Boiler room door',type:'Communal',ch:{},note:'Check closes & latches; gaps; rating'},{loc:'Stair / lobby door',type:'Communal',ch:{}},{loc:'Sample flat entrance door',type:'Flat entrance',ch:{}}]; }
 
-/* ---------- Render ---------- */
 var EXT_CHECKS=['In place at correct location','Correct type for the risk','Pressure gauge in green','Seal & safety pin intact','No damage or corrosion','Service label in date','Signage present & matches','Accessible & unobstructed'];
-var DOOR_CHECKS=['Self-closes fully onto latch','Intumescent & smoke seals intact','Gaps ≤4mm, even all round','No damage / not wedged open','Glazing & vision panel sound','Correct rating & certification'];
+var DOOR_CHECKS=['Self-closes fully onto latch','Intumescent & smoke seals intact','Gaps ≤4mm, even all round','No damage / not wedged','Glazing & vision panel sound','Correct rating & certification'];
 
+/* ============ Render ============ */
 function render(){
   var h='';
-  // meta card
-  h+='<div class="card sec open" id="sec-meta"><div class="sec-h" onclick="toggle(\'meta\')"><span class="ic">📝</span><h2>Assessment details</h2><span class="chev">›</span></div><div class="sec-body">'+
-     '<div class="intro">Complete as you carry out the walk-round. Your answers save automatically on this device. When finished, go to the summary and generate the report to share with the HosPRO / Winslow team.</div>'+
-     '<label class="fl">Assessor name</label><input class="f" id="m-assessor" value="'+esc(S.meta.assessor)+'" oninput="S.meta.assessor=this.value;save()" placeholder="Who is carrying out the assessment">'+
-     '<label class="fl">Role / company</label><input class="f" id="m-role" value="'+esc(S.meta.role)+'" oninput="S.meta.role=this.value;save()" placeholder="e.g. Site Manager, The Barn">'+
-     '<label class="fl">Date</label><input class="f" type="date" id="m-date" value="'+esc(S.meta.date)+'" oninput="S.meta.date=this.value;save()">'+
+  // concerns banner
+  h+='<div class="concern-banner"><h2>⚠️ Key concerns from the on-site fire review</h2><ol>'+CONCERNS.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ol><div style="font:600 11.5px Lato;color:#7a1b16;margin-top:8px">These are pre-entered in the worksheet below as deficiencies for you to confirm, detail and photograph.</div></div>';
+  // meta
+  h+='<div class="card sec open" id="sec-meta"><div class="sec-h" onclick="toggle(\'meta\')"><span class="ic">📝</span><h2>Worksheet details</h2><span class="chev">›</span></div><div class="sec-body">'+
+     '<div class="intro">Work through each section on site. Answers save automatically on this device. When done, go to the summary and generate the report to share with the HosPRO / Ealing team.</div>'+
+     '<label class="fl">Assessor name</label><input class="f" value="'+esc(S.meta.assessor)+'" oninput="S.meta.assessor=this.value;save()" placeholder="Who is carrying out the assessment">'+
+     '<label class="fl">Role / company</label><input class="f" value="'+esc(S.meta.role)+'" oninput="S.meta.role=this.value;save()" placeholder="e.g. Site Manager, The Barn">'+
+     '<label class="fl">Date</label><input class="f" type="date" value="'+esc(S.meta.date)+'" oninput="S.meta.date=this.value;save()">'+
      '</div></div>';
-  // sections
+  // worksheet sections
   SECTIONS.forEach(function(sec){
     var open=S.open[sec.id];
-    var done=sectionDone(sec), total=sectionTotal(sec);
-    h+='<div class="card sec'+(open?' open':'')+'" id="sec-'+sec.id+'"><div class="sec-h" onclick="toggle(\''+sec.id+'\')"><span class="ic">'+sec.ic+'</span><h2>'+esc(sec.t)+'</h2><span class="cnt">'+done+'/'+total+'</span><span class="chev">›</span></div><div class="sec-body">';
+    var done=sec.rows.filter(function(r){return (S.rows[r[0]]||{}).r;}).length;
+    h+='<div class="card sec'+(open?' open':'')+'" id="sec-'+sec.id+'"><div class="sec-h" onclick="toggle(\''+sec.id+'\')"><span class="ic">'+sec.ic+'</span><h2>'+esc(sec.t)+'</h2><span class="cnt">'+done+'/'+sec.rows.length+'</span><span class="chev">›</span></div><div class="sec-body">';
     h+='<div class="intro">'+sec.intro+'</div>';
-    if(sec.ext){ h+=renderExt(); }
-    else if(sec.doors){ h+=renderDoors(); }
-    else { sec.items.forEach(function(it,ix){ h+=renderItem(sec.id,ix,it); }); }
+    h+='<div class="whead"><div>Check</div><div>Result</div><div>Observation &amp; action</div></div>';
+    sec.rows.forEach(function(r){ h+=wrow(r); });
+    if(sec.id==='doors') h+='<div style="margin-top:14px">'+renderDoors()+'</div>';
     h+='</div></div>';
   });
+  // extinguishers
+  h+='<div class="card sec" id="sec-ext"><div class="sec-h" onclick="toggle(\'ext\')"><span class="ic">🧯</span><h2>G · Fire extinguishers</h2><span class="cnt">'+S.ext.length+'</span><span class="chev">›</span></div><div class="sec-body"><div class="intro">Check every extinguisher. Known: the boiler-room foam 6L and 2kg powder were discharged/failed and signage did not match — recorded below.</div>'+renderExt()+'</div></div>';
   // rating
   h+=renderRating();
-  // summary button
-  h+='<button class="btn red noprint" onclick="showSummary()">View summary & generate report →</button>';
+  h+='<button class="btn red noprint" onclick="showSummary()">View summary &amp; generate report →</button>';
   h+='<div class="save-note noprint">Saved on this device · '+countAnswered()+' of '+countTotal()+' checks answered</div>';
   $('app').innerHTML=h;
   updateProgress();
 }
-function renderItem(sid,ix,it){
-  var k=sid+'-'+ix; var v=S.items[k]||{};
-  var cls=v.r==='att'?'att':'';
-  var h='<div class="item '+cls+'" id="it-'+k+'"><div class="q">'+esc(it.q)+'</div><div class="guide">'+it.g+'</div>';
-  h+='<div class="seg"><button class="ok'+(v.r==='ok'?' on':'')+'" onclick="setR(\''+k+'\',\'ok\')">✓ Satisfactory</button>'+
-     '<button class="att'+(v.r==='att'?' on':'')+'" onclick="setR(\''+k+'\',\'att\')">⚠ Needs attention</button>'+
-     '<button class="na'+(v.r==='na'?' on':'')+'" onclick="setR(\''+k+'\',\'na\')">N/A</button></div>';
-  h+='<div class="note-f"><textarea class="f" placeholder="Notes / observations (optional)" oninput="setNote(\''+k+'\',this.value)">'+esc(v.note||'')+'</textarea></div>';
-  h+='<div class="sub-att"><label class="fl">Priority of action</label><div class="pri-row">'+
-     ['Urgent','High','Medium','Low'].map(function(p){return '<button class="pri'+(v.pri===p?' on':'')+'" data-p="'+p+'" onclick="setPri(\''+k+'\',\''+p+'\')">'+p+'</button>';}).join('')+'</div>'+
-     '<label class="fl">Action required</label><textarea class="f" placeholder="What needs to be done to put this right" oninput="setAct(\''+k+'\',this.value)">'+esc(v.act||'')+'</textarea></div>';
+function wrow(r){
+  var k=r[0]; var v=S.rows[k]||{}; var flagged=!!r[3]; var urgent=(v.pri==='Urgent'||r[5]==='Urgent');
+  var cls='wrow'+(v.r==='att'?' att':'')+(flagged?(' flag'+(urgent?' urgent':'')):'');
+  var h='<div class="'+cls+'" id="row-'+k+'">';
+  h+='<div class="wq"><span class="wref">'+k+'</span>'+esc(r[1])+(flagged?'<span class="flagtag">On-site finding</span>':'')+'<div class="wguide">'+esc(r[2])+'</div></div>';
+  h+='<div><div class="seg"><button class="ok'+(v.r==='ok'?' on':'')+'" onclick="setR(\''+k+'\',\'ok\')">Sat</button><button class="att'+(v.r==='att'?' on':'')+'" onclick="setR(\''+k+'\',\'att\')">Defect</button><button class="na'+(v.r==='na'?' on':'')+'" onclick="setR(\''+k+'\',\'na\')">N/A</button></div></div>';
+  h+='<div class="wfields"><textarea class="f" placeholder="Observation / what you saw" oninput="setF(\''+k+'\',\'obs\',this.value)">'+esc(v.obs||'')+'</textarea>'+
+     '<div class="wactwrap"><textarea class="f" placeholder="Action required" oninput="setF(\''+k+'\',\'act\',this.value)">'+esc(v.act||'')+'</textarea>'+
+     '<div class="pri-row">'+['Urgent','High','Medium','Low'].map(function(p){return '<button class="pri'+(v.pri===p?' on':'')+'" data-p="'+p+'" onclick="setPri(\''+k+'\',\''+p+'\')">'+p+'</button>';}).join('')+'</div></div></div>';
   h+='</div>';
   return h;
 }
 function renderExt(){
-  var h='';
-  S.ext.forEach(function(e,i){
-    h+='<div class="ext-row"><div class="ext-top">'+
-       '<div class="fld" style="flex:2"><label class="fl">Type</label><input class="f" value="'+esc(e.type)+'" oninput="S.ext['+i+'].type=this.value;save()"></div>'+
-       '<div class="fld" style="flex:2"><label class="fl">Location</label><input class="f" value="'+esc(e.loc)+'" oninput="S.ext['+i+'].loc=this.value;save()"></div>'+
-       '<button class="del" onclick="S.ext.splice('+i+',1);save();render()">Remove</button></div>';
-    h+='<div class="chk-grid">'+EXT_CHECKS.map(function(c,ci){var on=(e.ch||{})[ci];return '<label class="chk"><input type="checkbox" '+(on?'checked':'')+' onchange="extChk('+i+','+ci+',this.checked)">'+c+'</label>';}).join('')+'</div>';
-    h+='<textarea class="f" style="margin-top:9px" placeholder="Defect / action (e.g. discharged — replace)" oninput="S.ext['+i+'].note=this.value;save()">'+esc(e.note||'')+'</textarea></div>';
-  });
-  h+='<button class="addbtn" onclick="S.ext.push({type:\'\',loc:\'\',ch:{}});save();render()">+ Add extinguisher</button>';
-  return h;
+  var h=S.ext.map(function(e,i){
+    return '<div class="ext-row"><div class="ext-top">'+
+     '<div class="fld" style="flex:2"><label class="fl">Type</label><input class="f" value="'+esc(e.type)+'" oninput="S.ext['+i+'].type=this.value;save()"></div>'+
+     '<div class="fld" style="flex:2"><label class="fl">Location</label><input class="f" value="'+esc(e.loc)+'" oninput="S.ext['+i+'].loc=this.value;save()"></div>'+
+     '<button class="del" onclick="S.ext.splice('+i+',1);save();render()">Remove</button></div>'+
+     '<div class="chk-grid">'+EXT_CHECKS.map(function(c,ci){return '<label class="chk"><input type="checkbox" '+((e.ch||{})[ci]?'checked':'')+' onchange="extChk('+i+','+ci+',this.checked)">'+c+'</label>';}).join('')+'</div>'+
+     '<textarea class="f" style="margin-top:9px" placeholder="Defect / action" oninput="S.ext['+i+'].note=this.value;save()">'+esc(e.note||'')+'</textarea></div>';
+  }).join('');
+  return h+'<button class="addbtn" onclick="S.ext.push({type:\'\',loc:\'\',ch:{}});save();render()">+ Add extinguisher</button>';
 }
 function renderDoors(){
-  var h='';
-  S.doors.forEach(function(e,i){
-    h+='<div class="door-row"><div class="ext-top">'+
-       '<div class="fld" style="flex:2"><label class="fl">Door / location</label><input class="f" value="'+esc(e.loc)+'" oninput="S.doors['+i+'].loc=this.value;save()"></div>'+
-       '<div class="fld"><label class="fl">Type</label><select class="f" onchange="S.doors['+i+'].type=this.value;save()"><option'+(e.type==='Communal'?' selected':'')+'>Communal</option><option'+(e.type==='Flat entrance'?' selected':'')+'>Flat entrance</option></select></div>'+
-       '<button class="del" onclick="S.doors.splice('+i+',1);save();render()">Remove</button></div>';
-    h+='<div class="chk-grid">'+DOOR_CHECKS.map(function(c,ci){var on=(e.ch||{})[ci];return '<label class="chk"><input type="checkbox" '+(on?'checked':'')+' onchange="doorChk('+i+','+ci+',this.checked)">'+c+'</label>';}).join('')+'</div>';
-    h+='<textarea class="f" style="margin-top:9px" placeholder="Defect / action (optional)" oninput="S.doors['+i+'].note=this.value;save()">'+esc(e.note||'')+'</textarea></div>';
-  });
-  h+='<button class="addbtn" onclick="S.doors.push({loc:\'\',type:\'Communal\',ch:{}});save();render()">+ Add door</button>';
-  return h;
+  var h='<div style="font:800 13px Lato;color:#2C3E50;margin:0 0 8px">Fire door log</div>'+S.doors.map(function(e,i){
+    return '<div class="door-row"><div class="ext-top">'+
+     '<div class="fld" style="flex:2"><label class="fl">Door / location</label><input class="f" value="'+esc(e.loc)+'" oninput="S.doors['+i+'].loc=this.value;save()"></div>'+
+     '<div class="fld"><label class="fl">Type</label><select class="f" onchange="S.doors['+i+'].type=this.value;save()"><option'+(e.type==='Communal'?' selected':'')+'>Communal</option><option'+(e.type==='Flat entrance'?' selected':'')+'>Flat entrance</option></select></div>'+
+     '<button class="del" onclick="S.doors.splice('+i+',1);save();render()">Remove</button></div>'+
+     '<div class="chk-grid">'+DOOR_CHECKS.map(function(c,ci){return '<label class="chk"><input type="checkbox" '+((e.ch||{})[ci]?'checked':'')+' onchange="doorChk('+i+','+ci+',this.checked)">'+c+'</label>';}).join('')+'</div>'+
+     '<textarea class="f" style="margin-top:9px" placeholder="Defect / action" oninput="S.doors['+i+'].note=this.value;save()">'+esc(e.note||'')+'</textarea></div>';
+  }).join('');
+  return h+'<button class="addbtn" onclick="S.doors.push({loc:\'\',type:\'Communal\',ch:{}});save();render()">+ Add door</button>';
 }
 function renderRating(){
   var r=S.rating;
-  return '<div class="card sec rating open" id="sec-rating"><div class="sec-h" onclick="toggle(\'rating\')"><span class="ic">📊</span><h2>11 · Risk rating</h2><span class="chev">›</span></div><div class="sec-body">'+
-    '<div class="intro">Your overall judgement after the walk-round, taking the deficiencies into account.</div>'+
-    '<label class="fl">Likelihood of fire</label><div class="seg">'+
-    [['Low','lo'],['Medium','me'],['High','hi']].map(function(x){return '<button class="'+x[1]+(r.like===x[0]?' on':'')+'" onclick="S.rating.like=\''+x[0]+'\';save();render()">'+x[0]+'</button>';}).join('')+'</div>'+
-    '<label class="fl" style="margin-top:12px">Potential consequence to life</label><div class="seg">'+
-    [['Slight','lo'],['Moderate','me'],['Extreme','hi']].map(function(x){return '<button class="'+x[1]+(r.cons===x[0]?' on':'')+'" onclick="S.rating.cons=\''+x[0]+'\';save();render()">'+x[0]+'</button>';}).join('')+'</div>'+
+  return '<div class="card sec rating open" id="sec-rating"><div class="sec-h" onclick="toggle(\'rating\')"><span class="ic">📊</span><h2>H · Risk rating</h2><span class="chev">›</span></div><div class="sec-body">'+
+    '<div class="intro">Your overall judgement after the walk-round, taking the deficiencies into account. Note: the compartmentation, fire-stopping and fire-door findings are significant.</div>'+
+    '<label class="fl">Likelihood of fire</label><div class="seg">'+[['Low','lo'],['Medium','me'],['High','hi']].map(function(x){return '<button class="'+x[1]+(r.like===x[0]?' on':'')+'" onclick="S.rating.like=\''+x[0]+'\';save();render()">'+x[0]+'</button>';}).join('')+'</div>'+
+    '<label class="fl" style="margin-top:12px">Potential consequence to life</label><div class="seg">'+[['Slight','lo'],['Moderate','me'],['Extreme','hi']].map(function(x){return '<button class="'+x[1]+(r.cons===x[0]?' on':'')+'" onclick="S.rating.cons=\''+x[0]+'\';save();render()">'+x[0]+'</button>';}).join('')+'</div>'+
     (r.like&&r.cons?'<div style="margin-top:14px;font:800 14px Lato;color:var(--navy)">Overall risk to life: <span class="pill '+riskClass(r)+'">'+riskLevel(r)+'</span></div>':'')+
     '</div></div>';
 }
 function riskLevel(r){ var L={Low:0,Medium:1,High:2},C={Slight:0,Moderate:1,Extreme:2}; var s=(L[r.like]||0)+(C[r.cons]||0); return ['Trivial','Tolerable','Moderate','Substantial','Intolerable'][s]||'Tolerable'; }
 function riskClass(r){ var lv=riskLevel(r); return (lv==='Trivial'||lv==='Tolerable')?'p-ok':(lv==='Moderate')?'p-amb':'p-red'; }
 
-/* ---------- Handlers ---------- */
+/* handlers */
 function toggle(id){ S.open[id]=!S.open[id]; var el=$('sec-'+id); if(el) el.classList.toggle('open'); save(); }
-function setR(k,r){ S.items[k]=S.items[k]||{}; S.items[k].r=r; var el=$('it-'+k); if(el){ el.classList.toggle('att',r==='att'); el.querySelectorAll('.seg button').forEach(function(b){b.classList.remove('on');}); el.querySelector('.seg button.'+r).classList.add('on'); } save(); }
-function setNote(k,v){ S.items[k]=S.items[k]||{}; S.items[k].note=v; save(); }
-function setAct(k,v){ S.items[k]=S.items[k]||{}; S.items[k].act=v; save(); }
-function setPri(k,p){ S.items[k]=S.items[k]||{}; S.items[k].pri=p; var el=$('it-'+k); if(el){ el.querySelectorAll('.pri').forEach(function(b){b.classList.toggle('on',b.dataset.p===p);}); } save(); }
+function setR(k,r){ S.rows[k]=S.rows[k]||{}; S.rows[k].r=r; var el=$('row-'+k); if(el){ el.classList.toggle('att',r==='att'); el.querySelectorAll('.seg button').forEach(function(b){b.classList.remove('on');}); el.querySelector('.seg button.'+r).classList.add('on'); } save(); }
+function setF(k,f,v){ S.rows[k]=S.rows[k]||{}; S.rows[k][f]=v; save(); }
+function setPri(k,p){ S.rows[k]=S.rows[k]||{}; S.rows[k].pri=p; var el=$('row-'+k); if(el){ el.querySelectorAll('.pri').forEach(function(b){b.classList.toggle('on',b.dataset.p===p);}); el.classList.toggle('urgent',p==='Urgent'&&el.classList.contains('flag')); } save(); }
 function extChk(i,ci,v){ S.ext[i].ch=S.ext[i].ch||{}; S.ext[i].ch[ci]=v; save(); }
 function doorChk(i,ci,v){ S.doors[i].ch=S.doors[i].ch||{}; S.doors[i].ch[ci]=v; save(); }
 
-/* ---------- Progress ---------- */
-function sectionTotal(sec){ if(sec.ext) return S.ext.length; if(sec.doors) return S.doors.length; return sec.items.length; }
-function sectionDone(sec){ if(sec.ext) return S.ext.filter(function(e){return Object.keys(e.ch||{}).some(function(k){return e.ch[k];})||e.note;}).length; if(sec.doors) return S.doors.filter(function(e){return Object.keys(e.ch||{}).some(function(k){return e.ch[k];})||e.note;}).length; return sec.items.filter(function(it,ix){return (S.items[sec.id+'-'+ix]||{}).r;}).length; }
-function countTotal(){ var n=0; SECTIONS.forEach(function(s){n+=sectionTotal(s);}); return n; }
-function countAnswered(){ var n=0; SECTIONS.forEach(function(s){n+=sectionDone(s);}); return n; }
+/* progress */
+function countTotal(){ var n=0; SECTIONS.forEach(function(s){n+=s.rows.length;}); return n; }
+function countAnswered(){ var n=0; SECTIONS.forEach(function(s){s.rows.forEach(function(r){if((S.rows[r[0]]||{}).r)n++;});}); return n; }
 function updateProgress(){ var t=countTotal(),a=countAnswered(); var pc=t?Math.round(a/t*100):0; var bar=$('pg-bar'),pct=$('pg-pc'); if(bar)bar.style.width=pc+'%'; if(pct)pct.textContent=pc+'%'; }
 
-/* ---------- Summary / report ---------- */
+/* summary / report */
 function collectActions(){
   var acts=[];
-  SECTIONS.forEach(function(sec){
-    if(sec.ext){ S.ext.forEach(function(e){ var fails=EXT_CHECKS.filter(function(c,ci){return !(e.ch||{})[ci];}); if(fails.length||e.note){ acts.push({pri:e.note&&/replace|discharg|fail/i.test(e.note)?'Urgent':'High',area:'Extinguisher — '+(e.type||'')+' ('+(e.loc||'')+')',act:(e.note?e.note+'. ':'')+(fails.length?('Check: '+fails.join('; ')):'')}); } }); return; }
-    if(sec.doors){ S.doors.forEach(function(e){ var fails=DOOR_CHECKS.filter(function(c,ci){return !(e.ch||{})[ci];}); if(e.note){ acts.push({pri:'High',area:'Fire door — '+(e.loc||''),act:e.note+(fails.length?(' ('+fails.join('; ')+')'):'')}); } }); return; }
-    sec.items.forEach(function(it,ix){ var v=S.items[sec.id+'-'+ix]; if(v&&v.r==='att'){ acts.push({pri:v.pri||'Medium',area:it.q,act:v.act||v.note||'Action required'}); } });
-  });
+  SECTIONS.forEach(function(sec){ sec.rows.forEach(function(r){ var v=S.rows[r[0]]; if(v&&v.r==='att'){ acts.push({ref:r[0],pri:v.pri||'Medium',area:r[1],act:v.act||v.obs||'Action required'}); } }); });
+  S.ext.forEach(function(e){ var fails=EXT_CHECKS.filter(function(c,ci){return !(e.ch||{})[ci];}); if((fails.length&&(e.type||e.loc))||e.note){ acts.push({ref:'EXT',pri:e.note&&/replace|discharg|fail/i.test(e.note)?'Urgent':'High',area:'Extinguisher — '+(e.type||'')+' ('+(e.loc||'')+')',act:(e.note?e.note+'. ':'')+(fails.length?('Check: '+fails.join('; ')):'')}); } });
   var order={Urgent:0,High:1,Medium:2,Low:3};
   acts.sort(function(a,b){return (order[a.pri]??9)-(order[b.pri]??9);});
   return acts;
 }
 function showSummary(){
-  var acts=collectActions();
-  var t=countTotal(),a=countAnswered();
-  var att=0,ok=0,na=0; SECTIONS.forEach(function(s){ if(s.ext||s.doors)return; s.items.forEach(function(it,ix){var v=S.items[s.id+'-'+ix]||{}; if(v.r==='att')att++; else if(v.r==='ok')ok++; else if(v.r==='na')na++;}); });
-  var pc=FRpri(acts);
+  var acts=collectActions(); var t=countTotal(),a=countAnswered();
+  var ok=0; SECTIONS.forEach(function(s){s.rows.forEach(function(r){if((S.rows[r[0]]||{}).r==='ok')ok++;});});
   var h='<div class="card"><div class="sec-h" style="cursor:default"><span class="ic">📊</span><h2>Summary</h2></div>';
   h+='<div class="tiles"><div class="tile g"><div class="n">'+ok+'</div><div class="l">Satisfactory</div></div>'+
      '<div class="tile r"><div class="n">'+acts.length+'</div><div class="l">Deficiencies / actions</div></div>'+
-     '<div class="tile a"><div class="n">'+Math.round(a/t*100)+'%</div><div class="l">Assessment complete</div></div>'+
+     '<div class="tile a"><div class="n">'+Math.round(a/t*100)+'%</div><div class="l">Worksheet complete</div></div>'+
      '<div class="tile"><div class="n" style="font-size:18px;padding-top:4px">'+(S.rating.like&&S.rating.cons?riskLevel(S.rating):'—')+'</div><div class="l">Risk to life</div></div></div>';
   h+='<div style="font:800 14px Lato;color:var(--navy);margin:6px 0 8px">Action plan</div>';
-  if(acts.length){ h+='<div style="overflow-x:auto"><table><thead><tr><th>Priority</th><th>Finding</th><th>Action</th></tr></thead><tbody>'+
-    acts.map(function(x){var cl=x.pri==='Urgent'?'p-red':x.pri==='High'?'p-amb':'p-amb';return '<tr><td><span class="pill '+cl+'">'+esc(x.pri)+'</span></td><td style="font-weight:700">'+esc(x.area)+'</td><td>'+esc(x.act)+'</td></tr>';}).join('')+'</tbody></table></div>'; }
-  else { h+='<div class="intro">No deficiencies recorded yet — complete the walk-round first.</div>'; }
+  if(acts.length){ h+='<div style="overflow-x:auto"><table><thead><tr><th>Ref</th><th>Priority</th><th>Finding</th><th>Action</th></tr></thead><tbody>'+
+    acts.map(function(x){var cl=x.pri==='Urgent'?'p-red':'p-amb';return '<tr><td><b>'+esc(x.ref)+'</b></td><td><span class="pill '+cl+'">'+esc(x.pri)+'</span></td><td style="font-weight:700">'+esc(x.area)+'</td><td>'+esc(x.act)+'</td></tr>';}).join('')+'</tbody></table></div>'; }
+  else { h+='<div class="intro">No deficiencies recorded yet.</div>'; }
   h+='<button class="btn noprint" onclick="makeReport()" style="margin-top:14px">📄 Generate report (print / save as PDF)</button>';
-  h+='<button class="btn ghost noprint" onclick="render();window.scrollTo(0,0)">← Back to assessment</button>';
-  h+='</div>';
+  h+='<button class="btn ghost noprint" onclick="render();window.scrollTo(0,0)">← Back to worksheet</button></div>';
   $('app').innerHTML=h; window.scrollTo(0,0);
 }
-function FRpri(a){return a;}
 function makeReport(){
-  var acts=collectActions();
-  var m=S.meta; var r=S.rating;
-  var ok=0,att=0,na=0; SECTIONS.forEach(function(s){ if(s.ext||s.doors)return; s.items.forEach(function(it,ix){var v=S.items[s.id+'-'+ix]||{}; if(v.r==='att')att++; else if(v.r==='ok')ok++; else if(v.r==='na')na++;}); });
-  var secRows=SECTIONS.map(function(sec){
-    var findings=[];
-    if(sec.ext){ S.ext.forEach(function(e){ var fails=EXT_CHECKS.filter(function(c,ci){return !(e.ch||{})[ci];}); if(fails.length||e.note) findings.push((e.type||'')+' @ '+(e.loc||'')+': '+(e.note||'')+(fails.length?(' ['+fails.join('; ')+']'):'')); }); }
-    else if(sec.doors){ S.doors.forEach(function(e){ if(e.note) findings.push((e.loc||'')+': '+e.note); }); }
-    else sec.items.forEach(function(it,ix){ var v=S.items[sec.id+'-'+ix]||{}; if(v.r==='att') findings.push(it.q+' — '+(v.act||v.note||'action required')); });
-    return '<tr><td><b>'+sec.t+'</b></td><td>'+(findings.length?findings.map(esc).join('<br>'):'<span style="color:#2a6a4a">No deficiencies noted</span>')+'</td></tr>';
-  }).join('');
-  var actRows=acts.map(function(x){return '<tr><td><b>'+esc(x.pri)+'</b></td><td>'+esc(x.area)+'</td><td>'+esc(x.act)+'</td></tr>';}).join('');
+  var acts=collectActions(); var m=S.meta, r=S.rating;
+  var ok=0,att=0; SECTIONS.forEach(function(s){s.rows.forEach(function(x){var v=S.rows[x[0]]||{};if(v.r==='ok')ok++;else if(v.r==='att')att++;});});
+  var secRows=SECTIONS.map(function(sec){ var f=[]; sec.rows.forEach(function(x){ var v=S.rows[x[0]]||{}; if(v.r==='att') f.push('['+x[0]+'] '+x[1]+' — '+(v.act||v.obs||'action required')+(v.pri?(' ('+v.pri+')'):'')); });
+   S.ext.forEach(function(e){ if(sec.id!=='ext')return; }); return '<tr><td><b>'+sec.t+'</b></td><td>'+(f.length?f.map(esc).join('<br>'):'<span style="color:#2a6a4a">No deficiencies noted</span>')+'</td></tr>'; }).join('');
+  var actRows=acts.map(function(x){return '<tr><td><b>'+esc(x.ref)+'</b></td><td><b>'+esc(x.pri)+'</b></td><td>'+esc(x.area)+'</td><td>'+esc(x.act)+'</td></tr>';}).join('');
+  var concernRows=CONCERNS.map(function(c,i){return '<tr><td><b>'+(i+1)+'</b></td><td>'+esc(c)+'</td></tr>';}).join('');
   var css='<style>body{font-family:Arial,Helvetica,sans-serif;color:#1f2a37;margin:0;padding:26px 32px;font-size:12px}h1{color:#2C3E50;font-size:22px;margin:0}h2{color:#2C3E50;font-size:14px;border-bottom:2px solid #B3261E;padding-bottom:4px;margin:20px 0 7px}.kick{color:#B3261E;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:11px}.sub{color:#5f6b78;font-size:12px;margin:4px 0 0}table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:4px}th{background:#2C3E50;color:#fff;text-align:left;padding:6px 7px}td{padding:5px 7px;border-bottom:1px solid #e2ded6;vertical-align:top}.meta{display:grid;grid-template-columns:150px 1fr;gap:3px 10px;font-size:12px;margin:12px 0}.meta b{color:#2C3E50}.tiles{display:flex;gap:8px;margin:12px 0}.tile{flex:1;border:1px solid #e2ded6;border-left:5px solid #2C3E50;border-radius:8px;padding:9px 11px}.tile .n{font-size:20px;font-weight:bold;color:#2C3E50}.tile .l{font-size:10px;color:#5f6b78}.foot{margin-top:22px;color:#9aa6b8;font-size:10px;border-top:1px solid #e2ded6;padding-top:8px}@media print{.noprint{display:none}}</style>';
   var html='<!doctype html><html><head><meta charset="utf-8"><title>The Barn Hotel — Fire Risk Assessment Report</title>'+css+'</head><body>'+
-    '<div class="kick">HosPRO · Fire Safety</div><h1>Fire Risk Assessment — The Barn Hotel</h1>'+
-    '<div class="sub">West End Road, Ruislip HA4 6JB · Temporary accommodation · PAS 79-2 structure · Regulatory Reform (Fire Safety) Order 2005</div>'+
-    '<div class="meta"><b>Assessor</b><span>'+esc(m.assessor||'—')+(m.role?(' ('+esc(m.role)+')'):'')+'</span>'+
-    '<b>Date of assessment</b><span>'+esc(m.date?new Date(m.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):todayUK())+'</span>'+
-    '<b>Responsible person</b><span>Biju Ramakrishnan / Site Manager</span>'+
-    '<b>Overall risk to life</b><span>'+((r.like&&r.cons)?(riskLevel(r)+' (likelihood '+r.like+' / consequence '+r.cons+')'):'To be confirmed')+'</span></div>'+
-    '<div class="tiles"><div class="tile"><div class="n">'+ok+'</div><div class="l">Satisfactory</div></div>'+
-    '<div class="tile" style="border-left-color:#B3261E"><div class="n" style="color:#B3261E">'+acts.length+'</div><div class="l">Deficiencies / actions</div></div>'+
-    '<div class="tile" style="border-left-color:#C77D12"><div class="n" style="color:#C77D12">'+countAnswered()+'/'+countTotal()+'</div><div class="l">Checks completed</div></div></div>'+
-    '<h2>Action plan</h2>'+(acts.length?('<table><thead><tr><th>Priority</th><th>Finding</th><th>Action required</th></tr></thead><tbody>'+actRows+'</tbody></table>'):'<p>No deficiencies recorded.</p>')+
-    '<h2>Findings by section</h2><table><thead><tr><th>Section</th><th>Findings</th></tr></thead><tbody>'+secRows+'</tbody></table>'+
-    '<div class="foot">Generated from the HosPRO digital Fire Risk Assessment · The Barn Hotel · '+todayUK()+'. This record supports the Responsible Person’s duties under Article 9 of the Regulatory Reform (Fire Safety) Order 2005. A competent-person review should follow.</div>'+
-    '<div class="noprint" style="margin-top:16px"><button onclick="window.print()" style="background:#2C3E50;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-weight:bold;cursor:pointer">Print / Save as PDF</button></div></body></html>';
+   '<div class="kick">HosPRO · Fire Safety</div><h1>Fire Risk Assessment — The Barn Hotel</h1>'+
+   '<div class="sub">West End Road, Ruislip HA4 6JB · Temporary accommodation · PAS 79-2 · Regulatory Reform (Fire Safety) Order 2005</div>'+
+   '<div class="meta"><b>Assessor</b><span>'+esc(m.assessor||'—')+(m.role?(' ('+esc(m.role)+')'):'')+'</span>'+
+   '<b>Date</b><span>'+esc(m.date?new Date(m.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):todayUK())+'</span>'+
+   '<b>Responsible person</b><span>Biju Ramakrishnan / Site Manager</span>'+
+   '<b>Overall risk to life</b><span>'+((r.like&&r.cons)?(riskLevel(r)+' (likelihood '+r.like+' / consequence '+r.cons+')'):'To be confirmed')+'</span></div>'+
+   '<div class="tiles"><div class="tile"><div class="n">'+ok+'</div><div class="l">Satisfactory</div></div><div class="tile" style="border-left-color:#B3261E"><div class="n" style="color:#B3261E">'+acts.length+'</div><div class="l">Deficiencies / actions</div></div><div class="tile" style="border-left-color:#C77D12"><div class="n" style="color:#C77D12">'+countAnswered()+'/'+countTotal()+'</div><div class="l">Checks completed</div></div></div>'+
+   '<h2>Key concerns from the on-site review</h2><table><tbody>'+concernRows+'</tbody></table>'+
+   '<h2>Action plan</h2>'+(acts.length?('<table><thead><tr><th>Ref</th><th>Priority</th><th>Finding</th><th>Action required</th></tr></thead><tbody>'+actRows+'</tbody></table>'):'<p>No deficiencies recorded.</p>')+
+   '<h2>Findings by section</h2><table><thead><tr><th>Section</th><th>Findings</th></tr></thead><tbody>'+secRows+'</tbody></table>'+
+   '<div class="foot">Generated from the HosPRO digital Fire Risk Assessment worksheet · The Barn Hotel · '+todayUK()+'. Supports the Responsible Person’s duties under Article 9 of the Regulatory Reform (Fire Safety) Order 2005. A competent-person review should follow.</div>'+
+   '<div class="noprint" style="margin-top:16px"><button onclick="window.print()" style="background:#2C3E50;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-weight:bold;cursor:pointer">Print / Save as PDF</button></div></body></html>';
   var w=window.open('','_blank'); if(!w){ alert('Please allow pop-ups to generate the report.'); return; }
   w.document.write(html); w.document.close(); w.focus(); setTimeout(function(){try{w.print();}catch(e){}},400);
 }
