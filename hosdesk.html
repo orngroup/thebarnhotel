@@ -937,8 +937,29 @@ body.console .hd-back.hide{display:none!important}
     #pane-fra .fbtn{background:#fff;border:1px solid var(--fline);border-radius:8px;padding:5px 10px;font:700 11.5px Lato;color:var(--fnavy);cursor:pointer}
     #pane-fra .fdoc{background:#fff;border:1px solid var(--fline);border-top:4px solid var(--fnavy);border-radius:12px;padding:14px 16px;margin-bottom:12px}
     #pane-fra .fdoc.r{border-top-color:var(--fred)} #pane-fra .fdoc.a{border-top-color:var(--fprog)} #pane-fra .fdoc.g{border-top-color:var(--fok)}
+    /* full width — override the maintenance 1fr/2fr grid */
+    #pane-fra.on{display:block!important}
+    #pane-fra .g4c{grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media(max-width:1200px){#pane-fra .g4c{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){#pane-fra .g4c{grid-template-columns:1fr}}
+    #pane-fra .fclick{cursor:pointer}
+    #pane-fra .ftw tr.fclick:hover td{background:#fff4f2}
+    #pane-fra .fbar.fclick:hover .bl{text-decoration:underline}
+    #pane-fra .fbtn.primary{background:var(--fnavy);color:#fff;border-color:var(--fnavy)}
+    /* detail modal — the act-on tool */
+    #pane-fra .fmodal{position:fixed;inset:0;background:rgba(20,28,38,.55);display:none;align-items:flex-start;justify-content:center;z-index:70;overflow:auto;padding:28px 14px}
+    #pane-fra .fmodal.on{display:flex}
+    #pane-fra .fmbox{background:#fff;border-radius:14px;width:min(640px,100%);border-top:6px solid var(--fnavy);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+    #pane-fra .fmbox.r{border-top-color:var(--fred)} #pane-fra .fmbox.a{border-top-color:var(--fprog)} #pane-fra .fmbox.g{border-top-color:var(--fok)}
+    #pane-fra .fmh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:17px 20px 13px;border-bottom:1px solid var(--fline)}
+    #pane-fra .fmh .x{background:none;border:none;font-size:24px;cursor:pointer;color:#8a94a4;line-height:1;padding:0}
+    #pane-fra .fmbody{padding:16px 20px 20px}
+    #pane-fra .fkv{display:grid;grid-template-columns:140px 1fr;gap:7px 12px;font-size:13px;margin:0 0 12px}
+    #pane-fra .fkv dt{color:var(--fmuted);font-weight:700} #pane-fra .fkv dd{margin:0;color:var(--fink);font-weight:700}
+    #pane-fra .fmacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--fline);padding-top:14px}
     </style>
-    <div class="pane" id="pane-fra"><div style="width:100%"><div id="fra-body"></div></div></div>
+    <div class="pane" id="pane-fra"><div style="width:100%"><div id="fra-body"></div></div>
+      <div class="fmodal" id="fra-modal" onclick="if(event.target===this)fraCloseModal()"><div class="fmbox" id="fra-mbox"></div></div></div>
 
     <!-- ===== FAQ & TRAINING ===== -->
     <div class="pane" id="pane-faq"><div style="width:100%;max-width:900px">
@@ -1483,28 +1504,47 @@ function renderFRA(){
     '<div class="fcard ftile g"><div class="n">'+nOk+'</div><div class="l">Fully compliant</div></div>'+
     '<div class="fcard ftile"><div class="n" style="font-size:21px;padding-top:4px">'+(nextExp?fraUK(nextExp.next):'—')+'</div><div class="l">Next renewal due</div></div>'+
   '</div>';
-  // analytics g2
-  h+='<div class="fgrid g2">';
+  // analytics band (4 cards, full width — matches Brandon)
+  h+='<div class="fgrid g4c">';
+  // 1 compliance by area (clickable)
   h+='<div class="fcard"><div class="fh">Compliance by area</div>';
-  rows.forEach(({it,st})=>{ const b=KBAR[st.k]; h+='<div class="fbar"><span class="bl">'+it.icon+' '+shortA(it.area)+'</span><span class="bt"><i style="width:'+b[1]+'%;background:'+b[0]+'"></i></span><span class="bv"><span class="fpill '+KP[st.k]+'">'+st.label+'</span></span></div>'; });
+  rows.forEach(({it,st})=>{ const b=KBAR[st.k]; h+='<div class="fbar fclick" onclick="fraOpen(\''+it.id+'\')"><span class="bl">'+it.icon+' '+shortA(it.area)+'</span><span class="bt"><i style="width:'+b[1]+'%;background:'+b[0]+'"></i></span><span class="bv"><span class="fpill '+KP[st.k]+'">'+st.label+'</span></span></div>'; });
   h+='</div>';
+  // 2 actions by priority
+  const pcount={urgent:0,action:0,low:0,routine:0}; acts.forEach(a=>{pcount[a.p]=(pcount[a.p]||0)+1;});
+  const maxP=Math.max(1,...Object.values(pcount));
+  h+='<div class="fcard"><div class="fh">Actions by priority</div>';
+  [['urgent','Urgent'],['action','Action'],['low','Low'],['routine','Routine']].forEach(([k,l])=>{ const p=FRA_PRI[k]; const n=pcount[k]||0; h+='<div class="fbar"><span class="bl" style="width:84px;flex-basis:84px"><span class="fpill" style="background:'+p.bg+';color:#fff">'+l+'</span></span><span class="bt"><i style="width:'+Math.round(n/maxP*100)+'%;background:'+p.bg+'"></i></span><span class="bv">'+n+'</span></div>'; });
+  h+='<div style="font:600 11.5px Lato;color:#8a94a4;margin-top:8px">'+acts.length+' open action'+(acts.length===1?'':'s')+' in total</div></div>';
+  // 3 renewals coming up
   const up=FRA_REG.filter(it=>it.next&&fraDaysTo(it.next)>=0).sort((a,b)=>fraDaysTo(a.next)-fraDaysTo(b.next));
   const maxD=up.length?Math.max(1,fraDaysTo(up[up.length-1].next)):1;
   h+='<div class="fcard"><div class="fh">Renewals coming up</div>';
-  up.forEach(it=>{ const d=fraDaysTo(it.next); const pct=Math.max(8,Math.round(100-(d/maxD)*86)); const col=d<60?'#C77D12':'#2C3E50'; h+='<div class="fbar"><span class="bl">'+it.icon+' '+shortA(it.area)+'</span><span class="bt"><i style="width:'+pct+'%;background:'+col+'"></i></span><span class="bv">'+fraUK(it.next)+'</span></div>'; });
+  up.forEach(it=>{ const d=fraDaysTo(it.next); const pct=Math.max(8,Math.round(100-(d/maxD)*86)); const col=d<60?'#C77D12':'#2C3E50'; h+='<div class="fbar fclick" onclick="fraOpen(\''+it.id+'\')"><span class="bl">'+it.icon+' '+shortA(it.area)+'</span><span class="bt"><i style="width:'+pct+'%;background:'+col+'"></i></span><span class="bv">'+fraUK(it.next)+'</span></div>'; });
   const od=FRA_REG.filter(it=>it.next&&fraDaysTo(it.next)<0);
   if(od.length){ h+='<div style="margin-top:10px;font:700 12px Lato;color:#B3261E">⚠ Overdue: '+od.map(it=>shortA(it.area)).join(', ')+'</div>'; }
-  if(!up.length&&!od.length) h+='<div style="color:#5f6b78">—</div>';
-  h+='</div></div>';
+  h+='</div>';
+  // 4 status snapshot
+  const sw=t=>Math.round(t/total*100);
+  h+='<div class="fcard"><div class="fh">Status snapshot</div>'+
+     '<div style="display:flex;height:22px;border-radius:6px;overflow:hidden;margin:4px 0 10px">'+
+     (nOk?'<div style="width:'+sw(nOk)+'%;background:#2a6a4a"></div>':'')+(nAmber?'<div style="width:'+sw(nAmber)+'%;background:#C77D12"></div>':'')+(nRed?'<div style="width:'+sw(nRed)+'%;background:#B3261E"></div>':'')+'</div>'+
+     '<div style="font:600 12.5px/1.9 Lato;color:#48566c">'+
+       '<div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2a6a4a;margin-right:6px"></span>Compliant — <b>'+nOk+'</b></div>'+
+       '<div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#C77D12;margin-right:6px"></span>Action needed — <b>'+nAmber+'</b></div>'+
+       '<div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#B3261E;margin-right:6px"></span>Overdue / urgent — <b>'+nRed+'</b></div>'+
+     '</div>'+
+     '<div style="border-top:1px solid var(--fline);margin-top:10px;padding-top:10px;font:600 12.5px/1.8 Lato;color:#48566c">FRA risk rating: <b>'+esc(FRA_META.risk)+'</b><br>FRA review due: <b>'+fraUK(FRA_META.fraReview)+'</b></div></div>';
+  h+='</div>';
   // action list
   h+='<div class="fcard" style="margin-bottom:12px"><div class="fh">✅ Action list — what needs doing</div>';
-  acts.forEach(a=>{ const p=FRA_PRI[a.p]||FRA_PRI.routine; h+='<div class="fact"><span class="ftag" style="background:'+p.bg+'">'+p.l+'</span><div style="flex:1"><div style="font:700 13px/1.5 Lato;color:#26303f">'+a.t+'</div><div style="font:600 11.5px Lato;color:#8a94a4;margin-top:2px">'+a.icon+' '+esc(a.area)+' · '+esc(a.due)+'</div></div></div>'; });
+  acts.forEach(a=>{ const p=FRA_PRI[a.p]||FRA_PRI.routine; const srcId=(FRA_REG.find(x=>x.area===a.area)||{}).id||''; h+='<div class="fact fclick" onclick="fraOpen(\''+srcId+'\')"><span class="ftag" style="background:'+p.bg+'">'+p.l+'</span><div style="flex:1"><div style="font:700 13px/1.5 Lato;color:#26303f">'+a.t+'</div><div style="font:600 11.5px Lato;color:#8a94a4;margin-top:2px">'+a.icon+' '+esc(a.area)+' · '+esc(a.due)+'</div></div><span style="color:#b9c1cc;font-size:18px;align-self:center">›</span></div>'; });
   if(!acts.length) h+='<div style="color:#5f6b78">No outstanding actions.</div>';
   h+='</div>';
-  // certificate directory table
-  h+='<div class="fcard" style="margin-bottom:12px"><div class="fh">📋 Certificate directory &amp; expiry</div><div class="ftw"><table><thead><tr><th>Area</th><th>Provider</th><th>Last done</th><th>Next due</th><th>Status</th><th>Document</th></tr></thead><tbody>';
-  rows.forEach(({it,st})=>{ h+='<tr><td style="font-weight:800;color:#2C3E50">'+it.icon+' '+esc(it.area)+'</td><td style="color:#55606f">'+esc(it.provider)+'</td><td style="white-space:nowrap">'+fraUK(it.last)+'</td><td style="white-space:nowrap">'+(it.next?fraUK(it.next):'see notes')+'</td><td><span class="fpill '+KP[st.k]+'">'+st.label+'</span></td><td><button class="fbtn" onclick="openHub()">BarnHUB</button></td></tr>'; });
-  h+='</tbody></table></div><div style="font:600 11.5px Lato;color:#8a94a4;margin-top:8px">Certificates are stored in BarnHUB — upload a new certificate or the inspector’s report there and the register updates.</div></div>';
+  // certificate directory table (clickable rows)
+  h+='<div class="fcard" style="margin-bottom:12px"><div class="fh">📋 Certificate directory &amp; expiry</div><div class="ftw"><table><thead><tr><th>Area</th><th>Provider</th><th>Last done</th><th>Next due</th><th>Status</th><th></th></tr></thead><tbody>';
+  rows.forEach(({it,st})=>{ h+='<tr class="fclick" onclick="fraOpen(\''+it.id+'\')"><td style="font-weight:800;color:#2C3E50">'+it.icon+' '+esc(it.area)+'</td><td style="color:#55606f">'+esc(it.provider)+'</td><td style="white-space:nowrap">'+fraUK(it.last)+'</td><td style="white-space:nowrap">'+(it.next?fraUK(it.next):'see notes')+'</td><td><span class="fpill '+KP[st.k]+'">'+st.label+'</span></td><td style="text-align:right;color:#2f80d8;font-weight:800">Open ›</td></tr>'; });
+  h+='</tbody></table></div><div style="font:600 11.5px Lato;color:#8a94a4;margin-top:8px">Click any certificate to open its full record, actions and documents. New certificates &amp; the inspector’s report are uploaded in BarnHUB.</div></div>';
   // detail cards
   h+='<div class="fh" style="margin:6px 0 10px">📁 By document</div>';
   rows.forEach(({it,st})=>{ h+='<div class="fdoc '+KC[st.k]+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="font:800 15px Lato;color:#2C3E50">'+it.icon+' '+esc(it.area)+'</div><span class="fpill '+KP[st.k]+'">'+st.label+'</span></div>'+
@@ -1516,6 +1556,25 @@ function renderFRA(){
   h+='<div class="fdoc" style="border-style:dashed;border-top-style:solid"><div class="fh" style="margin-bottom:6px">📝 Inspector’s comments / report</div><div style="font:600 12.5px/1.6 Lato;color:#48566c">To be added. Upload the inspector’s written report or comments in BarnHUB (FRA folder) and I’ll fold any further actions into the list.</div><div style="margin-top:10px"><button class="fbtn" onclick="openHub()">⬆️ Upload inspector report in BarnHUB</button></div></div>';
   box.innerHTML=h;
 }
+function fraMarkDone(id){ var it=FRA_REG.find(x=>x.id===id); try{ toast((it?it.area:'Item')+' — logged as actioned (demo)'); }catch(e){} fraCloseModal(); }
+function fraOpen(id){
+  if(!id) return; var it=FRA_REG.find(x=>x.id===id); if(!it) return;
+  var st=fraStatus(it); var KC={ok:'g',soon:'a',action:'a',overdue:'r',fail:'r'}; var KP={ok:'p-ok',soon:'p-amb',action:'p-amb',overdue:'p-red',fail:'p-red'};
+  var box=$('fra-mbox'); if(!box) return;
+  var b='<div class="fmh"><div><div style="font:900 17px Lato;color:#2C3E50">'+it.icon+' '+esc(it.area)+'</div><div style="margin-top:5px"><span class="fpill '+KP[st.k]+'">'+st.label+'</span></div></div><button class="x" onclick="fraCloseModal()">×</button></div>';
+  b+='<div class="fmbody"><dl class="fkv">'+
+     '<dt>Provider</dt><dd>'+esc(it.provider)+'</dd>'+
+     '<dt>Frequency</dt><dd>'+esc(it.cadence)+'</dd>'+
+     '<dt>Last done</dt><dd>'+fraUK(it.last)+'</dd>'+
+     '<dt>Next due</dt><dd>'+(it.next?fraUK(it.next):'See notes')+'</dd>'+
+     '<dt>Document</dt><dd>'+esc(it.doc)+'</dd></dl>';
+  b+='<div style="font:800 11.5px Lato;color:#2C3E50;text-transform:uppercase;letter-spacing:.4px;margin:4px 0 6px">Findings</div><ul style="margin:0 0 8px;padding-left:18px">'+it.notes.map(function(n){return '<li style="font:600 12.5px/1.6 Lato;color:#48566c">'+n+'</li>';}).join('')+'</ul>';
+  if(it.actions&&it.actions.length){ b+='<div style="font:800 11.5px Lato;color:#B3261E;text-transform:uppercase;letter-spacing:.4px;margin:10px 0 6px">Actions required</div>'+it.actions.map(function(a){var p=FRA_PRI[a.p]||FRA_PRI.routine;return '<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:5px"><span class="ftag" style="background:'+p.bg+'">'+p.l+'</span><span style="font:700 12.5px/1.5 Lato;color:#49414a">'+a.t+' <span style="color:#8a94a4;font-weight:600">('+esc(a.due)+')</span></span></div>';}).join(''); }
+  b+='<div class="fmacts"><button class="fbtn primary" onclick="openHub();fraCloseModal()">📄 Open document in BarnHUB</button><button class="fbtn" onclick="fraMarkDone(\''+it.id+'\')">✓ Mark actioned</button><button class="fbtn" onclick="fraCloseModal()">Close</button></div></div>';
+  box.className='fmbox '+(KC[st.k]||''); box.innerHTML=b;
+  $('fra-modal').classList.add('on');
+}
+function fraCloseModal(){ var m=$('fra-modal'); if(m) m.classList.remove('on'); }
 
 async function startBoard(){
   document.body.classList.add('console');
