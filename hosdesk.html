@@ -902,6 +902,42 @@ body.console .hd-back.hide{display:none!important}
     </div></div>
 
     <!-- ===== FRA & FIRE COMPLIANCE ===== -->
+    <style>
+    #pane-fra{--fnavy:#2C3E50;--fred:#B3261E;--fredbg:#FCEBE8;--fok:#2a6a4a;--fokbg:#E7F2EC;--famber:#9c5a00;--fambbg:#FFF4E0;--fprog:#C77D12;--fline:#e2ded6;--fmuted:#5f6b78;--fink:#1f2a37}
+    #pane-fra .fx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    #pane-fra .fx-h2{color:var(--fnavy);font:900 23px Lato;margin:2px 0 2px} #pane-fra .fx-h2 .fl{color:var(--fred)}
+    #pane-fra .fx-lead{color:var(--fmuted);font:700 13.5px Lato;margin:0 0 14px}
+    #pane-fra .fgrid{display:grid;gap:12px;margin-bottom:12px}
+    #pane-fra .g5{grid-template-columns:repeat(5,minmax(0,1fr))} #pane-fra .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:1100px){#pane-fra .g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:760px){#pane-fra .g5{grid-template-columns:1fr 1fr}#pane-fra .g2{grid-template-columns:1fr}}
+    @media(max-width:460px){#pane-fra .g5{grid-template-columns:1fr}}
+    #pane-fra .fcard{background:#fff;border:1px solid var(--fline);border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    #pane-fra .ftile{border-left:5px solid var(--fnavy)} #pane-fra .ftile .n{font:900 29px Lato;color:var(--fnavy);line-height:1.05} #pane-fra .ftile .l{font:700 12.5px Lato;color:var(--fmuted);margin-top:3px}
+    #pane-fra .ftile.r{border-left-color:var(--fred)} #pane-fra .ftile.r .n{color:var(--fred)}
+    #pane-fra .ftile.a{border-left-color:var(--fprog)} #pane-fra .ftile.a .n{color:var(--fprog)}
+    #pane-fra .ftile.g{border-left-color:var(--fok)} #pane-fra .ftile.g .n{color:var(--fok)}
+    #pane-fra .fh{color:var(--fnavy);font:800 16px Lato;margin:0 0 10px}
+    #pane-fra .fbar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+    #pane-fra .fbar .bl{width:160px;flex:0 0 160px;color:var(--fink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #pane-fra .fbar .bt{flex:1;min-width:0;height:18px;background:#eef0f2;border-radius:5px;overflow:hidden}
+    #pane-fra .fbar .bt i{display:block;height:100%;border-radius:5px}
+    #pane-fra .fbar .bv{flex:0 0 auto;min-width:86px;text-align:right;font-weight:800;font-size:12px}
+    @media(max-width:560px){#pane-fra .fbar .bl{width:110px;flex-basis:110px}}
+    #pane-fra .fpill{display:inline-block;font:800 11px Lato;padding:3px 9px;border-radius:20px;white-space:nowrap}
+    #pane-fra .p-ok{background:var(--fokbg);color:var(--fok)} #pane-fra .p-red{background:var(--fredbg);color:var(--fred)} #pane-fra .p-amb{background:var(--fambbg);color:var(--famber)}
+    #pane-fra .fwarn{background:var(--fredbg);border-left:4px solid var(--fred);padding:12px 14px;border-radius:8px;margin:0 0 14px}
+    #pane-fra .fwarn b{color:var(--fred)}
+    #pane-fra .fact{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--fline)} #pane-fra .fact:last-child{border-bottom:none}
+    #pane-fra .ftag{flex:0 0 auto;color:#fff;font:800 10px Lato;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-top:1px}
+    #pane-fra .ftw{overflow-x:auto;border:1px solid var(--fline);border-radius:10px}
+    #pane-fra .ftw table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+    #pane-fra .ftw th{background:var(--fnavy);color:#fff;text-align:left;padding:8px 9px;font-size:11px;text-transform:uppercase;letter-spacing:.3px}
+    #pane-fra .ftw td{padding:8px 9px;border-bottom:1px solid var(--fline);vertical-align:top} #pane-fra .ftw tr:hover td{background:#fbfaf7}
+    #pane-fra .fbtn{background:#fff;border:1px solid var(--fline);border-radius:8px;padding:5px 10px;font:700 11.5px Lato;color:var(--fnavy);cursor:pointer}
+    #pane-fra .fdoc{background:#fff;border:1px solid var(--fline);border-top:4px solid var(--fnavy);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+    #pane-fra .fdoc.r{border-top-color:var(--fred)} #pane-fra .fdoc.a{border-top-color:var(--fprog)} #pane-fra .fdoc.g{border-top-color:var(--fok)}
+    </style>
     <div class="pane" id="pane-fra"><div style="width:100%"><div id="fra-body"></div></div></div>
 
     <!-- ===== FAQ & TRAINING ===== -->
@@ -1416,72 +1452,68 @@ function renderFRA(){
     return;
   }
   const rows=FRA_REG.map(it=>({it,st:fraStatus(it)}));
+  const KC={ok:'g',soon:'a',action:'a',overdue:'r',fail:'r'};
+  const KP={ok:'p-ok',soon:'p-amb',action:'p-amb',overdue:'p-red',fail:'p-red'};
+  const KBAR={ok:['#2a6a4a',100],soon:['#C77D12',70],action:['#C77D12',55],overdue:['#B3261E',18],fail:['#B3261E',18]};
+  const total=rows.length;
   const nOk=rows.filter(r=>r.st.k==='ok').length;
   const nAmber=rows.filter(r=>['action','soon'].includes(r.st.k)).length;
   const nRed=rows.filter(r=>['fail','overdue'].includes(r.st.k)).length;
-  // soonest upcoming expiry
-  const future=FRA_REG.map(it=>it.next).filter(Boolean).map(fraDaysTo).filter(d=>d>=0).sort((a,b)=>a-b);
+  const inDate=total-nRed;
+  const readiness=Math.round(inDate/total*100);
   const nextExp=FRA_REG.filter(it=>it.next&&fraDaysTo(it.next)>=0).sort((a,b)=>fraDaysTo(a.next)-fraDaysTo(b.next))[0];
-  // action list (flatten + sort by priority)
   const acts=[]; FRA_REG.forEach(it=>{(it.actions||[]).forEach(a=>acts.push({area:it.area,icon:it.icon,...a}));});
   acts.sort((a,b)=>(FRA_PRI[a.p]?.r??9)-(FRA_PRI[b.p]?.r??9));
-  const urgentActs=acts.filter(a=>a.p==='urgent'||a.p==='action');
+  const urgent=acts.filter(a=>a.p==='urgent');
   const nav=$('bc-fra-n'); if(nav) nav.textContent=String(nRed+nAmber);
-
-  const tile=(v,l,c)=>'<div style="flex:1;min-width:120px;background:#fff;border:1px solid #e7ebf1;border-radius:13px;padding:14px 16px"><div style="font:800 26px Lato;color:'+c+'">'+v+'</div><div style="font:700 11.5px Lato;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-top:2px">'+l+'</div></div>';
+  const shortA=s=>esc(String(s).replace(/ \(.*\)$/,''));
   let h='';
   // header
-  h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:-6px 0 14px">'+
-     '<div class="sec-sub" style="margin:0;flex:1">Fire &amp; compliance register for '+esc(FRA_META.premises)+'. Responsible person: <b>'+esc(FRA_META.responsible)+'</b> · FRA risk rating: <b>'+esc(FRA_META.risk)+'</b> · FRA reviewed '+fraUK(FRA_META.fraDate)+', next due '+fraUK(FRA_META.fraReview)+'.</div>'+
-     '<button class="ebtn" style="flex:0 0 auto;font-size:12px" onclick="fraLock()">🔒 Lock</button></div>';
-  // tiles
-  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">'+tile(nOk,'Compliant','#2a6a4a')+tile(nAmber,'Action needed','#c77d12')+tile(nRed,'Urgent / overdue','#b3261e')+tile(nextExp?fraUK(nextExp.next):'—','Next renewal due','#16264c')+'</div>';
-  // warnings banner
-  if(nRed||urgentActs.length){
-    h+='<div style="background:#fdeceb;border:1px solid #f0c4c0;border-radius:13px;padding:15px 17px;margin-bottom:16px">'+
-       '<div style="font:800 14px Lato;color:#b3261e;margin-bottom:8px">⚠️ Not compliant — needs addressing</div><ul style="margin:0;padding-left:18px">'+
-       acts.filter(a=>a.p==='urgent').map(a=>'<li style="font:700 13px/1.6 Lato;color:#7a1b16">'+a.icon+' '+esc(a.area)+' — '+a.t+'</li>').join('')+
-       '</ul></div>';
-  }
-  // ACTION LIST
-  h+='<div class="card2" style="margin-bottom:16px"><div class="c2h">✅ Action list — what needs doing</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">';
-  acts.forEach(a=>{ const p=FRA_PRI[a.p]||FRA_PRI.routine;
-    h+='<div style="display:flex;gap:10px;align-items:flex-start;border:1px solid #eef1f5;border-radius:11px;padding:10px 12px">'+
-       '<span style="flex:0 0 auto;background:'+p.bg+';color:#fff;font:800 10px Lato;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-top:1px">'+p.l+'</span>'+
-       '<div style="flex:1"><div style="font:700 13px/1.5 Lato;color:#26303f">'+a.t+'</div>'+
-       '<div style="font:600 11.5px Lato;color:#8a94a4;margin-top:2px">'+a.icon+' '+esc(a.area)+' · '+esc(a.due)+'</div></div></div>';
-  });
+  h+='<div class="fx-head"><div><div class="fx-h2">Fire safety <span class="fl">compliance</span></div>'+
+     '<div class="fx-lead">'+esc(FRA_META.premises)+' · reviewed '+fraUK(FRA_META.fraDate)+' · risk rating '+esc(FRA_META.risk)+' · responsible: '+esc(FRA_META.responsible)+'</div></div>'+
+     '<button class="fbtn" onclick="fraLock()">🔒 Lock</button></div>';
+  // warning
+  if(urgent.length){ h+='<div class="fwarn"><b>⚠️ Not compliant — needs addressing.</b><ul style="margin:6px 0 0;padding-left:18px">'+urgent.map(a=>'<li style="font:700 13px/1.6 Lato;color:#7a1b16">'+a.icon+' '+esc(a.area)+' — '+a.t+'</li>').join('')+'</ul></div>'; }
+  // KPI tiles (g5)
+  const rcls=readiness>=80?'g':readiness>=50?'a':'r';
+  h+='<div class="fgrid g5">'+
+    '<div class="fcard ftile '+rcls+'"><div class="n">'+readiness+'%</div><div class="l">Compliance readiness ('+inDate+' of '+total+' in date)</div></div>'+
+    '<div class="fcard ftile r"><div class="n">'+nRed+'</div><div class="l">Overdue / urgent</div></div>'+
+    '<div class="fcard ftile a"><div class="n">'+nAmber+'</div><div class="l">Actions needed</div></div>'+
+    '<div class="fcard ftile g"><div class="n">'+nOk+'</div><div class="l">Fully compliant</div></div>'+
+    '<div class="fcard ftile"><div class="n" style="font-size:21px;padding-top:4px">'+(nextExp?fraUK(nextExp.next):'—')+'</div><div class="l">Next renewal due</div></div>'+
+  '</div>';
+  // analytics g2
+  h+='<div class="fgrid g2">';
+  h+='<div class="fcard"><div class="fh">Compliance by area</div>';
+  rows.forEach(({it,st})=>{ const b=KBAR[st.k]; h+='<div class="fbar"><span class="bl">'+it.icon+' '+shortA(it.area)+'</span><span class="bt"><i style="width:'+b[1]+'%;background:'+b[0]+'"></i></span><span class="bv"><span class="fpill '+KP[st.k]+'">'+st.label+'</span></span></div>'; });
+  h+='</div>';
+  const up=FRA_REG.filter(it=>it.next&&fraDaysTo(it.next)>=0).sort((a,b)=>fraDaysTo(a.next)-fraDaysTo(b.next));
+  const maxD=up.length?Math.max(1,fraDaysTo(up[up.length-1].next)):1;
+  h+='<div class="fcard"><div class="fh">Renewals coming up</div>';
+  up.forEach(it=>{ const d=fraDaysTo(it.next); const pct=Math.max(8,Math.round(100-(d/maxD)*86)); const col=d<60?'#C77D12':'#2C3E50'; h+='<div class="fbar"><span class="bl">'+it.icon+' '+shortA(it.area)+'</span><span class="bt"><i style="width:'+pct+'%;background:'+col+'"></i></span><span class="bv">'+fraUK(it.next)+'</span></div>'; });
+  const od=FRA_REG.filter(it=>it.next&&fraDaysTo(it.next)<0);
+  if(od.length){ h+='<div style="margin-top:10px;font:700 12px Lato;color:#B3261E">⚠ Overdue: '+od.map(it=>shortA(it.area)).join(', ')+'</div>'; }
+  if(!up.length&&!od.length) h+='<div style="color:#5f6b78">—</div>';
   h+='</div></div>';
-  // REGISTER TABLE
-  h+='<div class="card2" style="margin-bottom:16px"><div class="c2h">📋 Certificate directory &amp; expiry</div>'+
-     '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font:600 12.5px Lato;margin-top:6px">'+
-     '<thead><tr style="text-align:left;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.4px">'+
-     '<th style="padding:8px 8px">Area</th><th style="padding:8px 8px">Provider</th><th style="padding:8px 8px">Last done</th><th style="padding:8px 8px">Next due</th><th style="padding:8px 8px">Status</th><th style="padding:8px 8px">Document</th></tr></thead><tbody>';
-  rows.forEach(({it,st})=>{
-    h+='<tr style="border-top:1px solid #eef1f5">'+
-       '<td style="padding:9px 8px;font-weight:800;color:#26303f">'+it.icon+' '+esc(it.area)+'</td>'+
-       '<td style="padding:9px 8px;color:#55606f">'+esc(it.provider)+'</td>'+
-       '<td style="padding:9px 8px;white-space:nowrap">'+fraUK(it.last)+'</td>'+
-       '<td style="padding:9px 8px;white-space:nowrap">'+(it.next?fraUK(it.next):'<span style="color:#8a94a4">see notes</span>')+'</td>'+
-       '<td style="padding:9px 8px"><span style="background:'+st.bg+';color:'+st.fg+';border:1px solid '+st.bd+';font:800 11px Lato;border-radius:7px;padding:3px 9px;white-space:nowrap">'+st.label+'</span></td>'+
-       '<td style="padding:9px 8px"><button class="ebtn" style="font-size:11.5px" onclick="openHub()">Open in BarnHUB</button></td></tr>';
-  });
-  h+='</tbody></table></div><div style="font:600 11.5px Lato;color:#8a94a4;margin-top:8px">Certificates are stored in BarnHUB. Upload a new certificate or the inspector’s report there and the register updates.</div></div>';
-  // DETAIL CARDS
-  h+='<div class="c2h" style="margin:4px 0 10px">📁 By document</div>';
-  rows.forEach(({it,st})=>{
-    h+='<div class="card2" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">'+
-       '<div style="font:800 15px Lato;color:#16264c">'+it.icon+' '+esc(it.area)+'</div>'+
-       '<span style="background:'+st.bg+';color:'+st.fg+';border:1px solid '+st.bd+';font:800 11px Lato;border-radius:7px;padding:3px 9px">'+st.label+'</span></div>'+
-       '<div style="font:600 12px Lato;color:#8a94a4;margin:3px 0 8px">'+esc(it.provider)+' · '+esc(it.cadence)+' · last '+fraUK(it.last)+(it.next?(' · next '+fraUK(it.next)):'')+'</div>'+
-       '<ul style="margin:0 0 6px;padding-left:18px">'+it.notes.map(n=>'<li style="font:600 12.5px/1.6 Lato;color:#48566c">'+n+'</li>').join('')+'</ul>'+
-       (it.actions&&it.actions.length?('<div style="border-top:1px dashed #e7ebf1;padding-top:8px;margin-top:4px">'+it.actions.map(a=>{const p=FRA_PRI[a.p]||FRA_PRI.routine;return '<div style="font:700 12.5px/1.5 Lato;color:#7a1b16;display:flex;gap:8px;align-items:flex-start;margin-bottom:4px"><span style="flex:0 0 auto;background:'+p.bg+';color:#fff;font:800 9.5px Lato;text-transform:uppercase;border-radius:5px;padding:2px 6px;margin-top:1px">'+p.l+'</span><span style="color:#49414a">'+a.t+' <span style="color:#8a94a4;font-weight:600">('+esc(a.due)+')</span></span></div>';}).join('')+'</div>'):'')+
-       '<div style="font:600 11.5px Lato;color:#8a94a4;margin-top:8px">📄 '+esc(it.doc)+'</div></div>';
-  });
-  // INSPECTOR REPORT placeholder
-  h+='<div class="card2" style="margin-bottom:12px;border-style:dashed"><div class="c2h">📝 Inspector’s comments / report</div>'+
-     '<div style="font:600 12.5px/1.6 Lato;color:#48566c">To be added. Upload the inspector’s written report or comments in BarnHUB (FRA folder) and note any further actions here.</div>'+
-     '<div style="margin-top:10px"><button class="ebtn" onclick="openHub()">⬆️ Upload inspector report in BarnHUB</button></div></div>';
+  // action list
+  h+='<div class="fcard" style="margin-bottom:12px"><div class="fh">✅ Action list — what needs doing</div>';
+  acts.forEach(a=>{ const p=FRA_PRI[a.p]||FRA_PRI.routine; h+='<div class="fact"><span class="ftag" style="background:'+p.bg+'">'+p.l+'</span><div style="flex:1"><div style="font:700 13px/1.5 Lato;color:#26303f">'+a.t+'</div><div style="font:600 11.5px Lato;color:#8a94a4;margin-top:2px">'+a.icon+' '+esc(a.area)+' · '+esc(a.due)+'</div></div></div>'; });
+  if(!acts.length) h+='<div style="color:#5f6b78">No outstanding actions.</div>';
+  h+='</div>';
+  // certificate directory table
+  h+='<div class="fcard" style="margin-bottom:12px"><div class="fh">📋 Certificate directory &amp; expiry</div><div class="ftw"><table><thead><tr><th>Area</th><th>Provider</th><th>Last done</th><th>Next due</th><th>Status</th><th>Document</th></tr></thead><tbody>';
+  rows.forEach(({it,st})=>{ h+='<tr><td style="font-weight:800;color:#2C3E50">'+it.icon+' '+esc(it.area)+'</td><td style="color:#55606f">'+esc(it.provider)+'</td><td style="white-space:nowrap">'+fraUK(it.last)+'</td><td style="white-space:nowrap">'+(it.next?fraUK(it.next):'see notes')+'</td><td><span class="fpill '+KP[st.k]+'">'+st.label+'</span></td><td><button class="fbtn" onclick="openHub()">BarnHUB</button></td></tr>'; });
+  h+='</tbody></table></div><div style="font:600 11.5px Lato;color:#8a94a4;margin-top:8px">Certificates are stored in BarnHUB — upload a new certificate or the inspector’s report there and the register updates.</div></div>';
+  // detail cards
+  h+='<div class="fh" style="margin:6px 0 10px">📁 By document</div>';
+  rows.forEach(({it,st})=>{ h+='<div class="fdoc '+KC[st.k]+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="font:800 15px Lato;color:#2C3E50">'+it.icon+' '+esc(it.area)+'</div><span class="fpill '+KP[st.k]+'">'+st.label+'</span></div>'+
+    '<div style="font:600 12px Lato;color:#8a94a4;margin:3px 0 8px">'+esc(it.provider)+' · '+esc(it.cadence)+' · last '+fraUK(it.last)+(it.next?(' · next '+fraUK(it.next)):'')+'</div>'+
+    '<ul style="margin:0 0 6px;padding-left:18px">'+it.notes.map(n=>'<li style="font:600 12.5px/1.6 Lato;color:#48566c">'+n+'</li>').join('')+'</ul>'+
+    (it.actions&&it.actions.length?('<div style="border-top:1px dashed var(--fline);padding-top:8px;margin-top:4px">'+it.actions.map(a=>{const p=FRA_PRI[a.p]||FRA_PRI.routine;return '<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:4px"><span class="ftag" style="background:'+p.bg+';font-size:9.5px;padding:2px 6px">'+p.l+'</span><span style="font:700 12.5px/1.5 Lato;color:#49414a">'+a.t+' <span style="color:#8a94a4;font-weight:600">('+esc(a.due)+')</span></span></div>';}).join('')+'</div>'):'')+
+    '<div style="font:600 11.5px Lato;color:#8a94a4;margin-top:8px">📄 '+esc(it.doc)+'</div></div>'; });
+  // inspector placeholder
+  h+='<div class="fdoc" style="border-style:dashed;border-top-style:solid"><div class="fh" style="margin-bottom:6px">📝 Inspector’s comments / report</div><div style="font:600 12.5px/1.6 Lato;color:#48566c">To be added. Upload the inspector’s written report or comments in BarnHUB (FRA folder) and I’ll fold any further actions into the list.</div><div style="margin-top:10px"><button class="fbtn" onclick="openHub()">⬆️ Upload inspector report in BarnHUB</button></div></div>';
   box.innerHTML=h;
 }
 
