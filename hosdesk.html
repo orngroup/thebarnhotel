@@ -639,6 +639,7 @@ body.console .hd-back.hide{display:none!important}
       <button class="sb-i" id="nav-clock" onclick="openClock();sbClose()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Staff on site<span class="cnt" id="bc-clock-n">0</span></button>
       <div class="sb-cap">Records</div>
       <button class="sb-i" id="nav-hub" onclick="openHub();sbClose()"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></svg>BarnHUB<span class="cnt" id="bc-hub-n">8</span></button>
+      <button class="sb-i" id="nav-fra" onclick="showSection('fra');sbClose()"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>FRA &amp; Compliance<span class="cnt" id="bc-fra-n">0</span></button>
       <button class="sb-i" id="nav-stock" onclick="openStock();sbClose()"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M3 9v6l9 5 9-5V9"/></svg>Stock<span class="cnt" id="bc-stock-n">0</span></button>
       <button class="sb-i" id="nav-plant" onclick="openPlant();sbClose()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V20a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H10a1.7 1.7 0 0 0 1-1.6V4a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H24"/></svg>Plant &amp; Equipment<span class="cnt" id="bc-plant-n">0</span></button>
       <button class="sb-i" id="nav-contractors" onclick="openContractors();sbClose()"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Contractors<span class="cnt" id="bc-con-n">0</span></button>
@@ -899,6 +900,9 @@ body.console .hd-back.hide{display:none!important}
         <div id="hs-err" style="color:#c0392b;font:700 13px Lato;margin-top:10px;min-height:16px"></div></div>
       <div id="hs-list"></div>
     </div></div>
+
+    <!-- ===== FRA & FIRE COMPLIANCE ===== -->
+    <div class="pane" id="pane-fra"><div style="width:100%"><div id="fra-body"></div></div></div>
 
     <!-- ===== FAQ & TRAINING ===== -->
     <div class="pane" id="pane-faq"><div style="width:100%;max-width:900px">
@@ -1344,6 +1348,143 @@ async function loadStaff(){
   try{ if(db){ const d=await db.collection('barn_config').doc('current').get(); const st=(d.exists?(d.data()||{}):{}).staff; if(Array.isArray(st)&&st.length){ B_STAFF=st.filter(s=>(s.status||'active')==='active').map(s=>({id:s.id,name:s.name})); return; } } }catch(e){}
   B_STAFF=[{id:'catherine',name:'Catherine Virdee'},{id:'josh',name:'Josh'},{id:'mani',name:'Mani'},{id:'reception',name:'Security / Reception'}];
 }
+/* ============================================================
+   FRA & FIRE COMPLIANCE — The Barn Hotel
+   Register built from the 26/27 compliance documents.
+   New certificates & the inspector's report are uploaded via
+   BarnHUB (barn_hub_docs); this view summarises status & actions.
+   ============================================================ */
+const FRA_META={ premises:'The Barn Hotel, West End Road, Ruislip, HA4 6JB', responsible:'Biju Ramakrishnan', fraDate:'2026-04-01', fraReview:'2027-04-01', risk:'Tolerable', assessor:'Gareth Jones — Soldorlet.com (IFSM/IFE)' };
+const FRA_REG=[
+  { id:'fra', area:'Fire Risk Assessment (FRA)', icon:'🔥', provider:'Gareth Jones — Soldorlet.com (IFSM/IFE)', last:'2026-04-01', next:'2027-04-01', cadence:'Annual review', doc:'FRA - The Barn Hotel 1.4.2026.pdf',
+    notes:['Responsible person: Biju Ramakrishnan','74 units — temporary accommodation (PAS 79-2)','Overall risk to life: <b>Tolerable</b> (low likelihood / slight harm)','Evacuation: stay-put / evacuate per block'],
+    actions:[{t:'Personal items stored in hallways — trip hazard / escape-route obstruction. Clear and keep routes free.', p:'low', due:'1 month'}] },
+  { id:'gas', area:'Gas Safety Record (GSR)', icon:'🔧', provider:'Gas Safe registered engineer', last:'2025-03-25', next:'2026-03-25', cadence:'Annual (12 months)', doc:'ND-GSR-1742-8977-11568.pdf', force:'fail',
+    notes:['4 appliances tested · signed off by Catherine Virdee','Boiler: Ideal Evomax 80 (boiler room)'],
+    actions:[{t:'Gas Safety Record EXPIRED (was due before 25 Mar 2026). Book a Gas Safe engineer to re-inspect now.', p:'urgent', due:'Overdue'},
+             {t:'Boiler defect — plume kit needed; a warning/advice notice was issued. Fit plume kit and clear the notice.', p:'urgent', due:'Overdue'}] },
+  { id:'eicr', area:'Electrical Installation (EICR)', icon:'⚡', provider:'Tradecert', last:'2026-06-08', next:'2031-06-08', cadence:'5-yearly', doc:'THE_BARN.pdf', force:'ok',
+    notes:['Overall assessment: <b>SATISFACTORY</b>','No C1 (danger) or C2 (potentially dangerous) items','Next inspection due 08 Jun 2031'], actions:[] },
+  { id:'firealarm', area:'Fire Alarm (L5 system)', icon:'🔔', provider:'Syndicate Fire Protection Service Ltd', last:'2026-01-16', next:'2026-07-16', cadence:'6-monthly service', doc:'Fire Alarm Service by Terry.pdf',
+    notes:['Kentec panel · Apollo · 4 loops / 48 zones','Callpoint L1/07 fault found &amp; cleared; panel left fault-free','Some false alarms recorded in the last 12 months'],
+    actions:[{t:'6-monthly service overdue (last serviced 16 Jan 2026). Book the next alarm service.', p:'action', due:'Overdue'},
+             {t:'Alarm batteries should be replaced due to age.', p:'action', due:'Soon'}] },
+  { id:'fireext', area:'Fire Extinguishers', icon:'🧯', provider:'Syndicate Fire Protection Service Ltd', last:'2026-03-02', next:'2027-03-02', cadence:'Annual service', doc:'Extinguisher Service by Terry.pdf',
+    notes:['Annual checks completed · 5× CO₂, 2× water on site'],
+    actions:[{t:'3 extinguishers failed — foam 6L &amp; 2kg powder in the boiler room were discharged/used. Replace them.', p:'action', due:'Soon'},
+             {t:'Extinguishers on site do not match the signage — re-design signage to suit.', p:'action', due:'1 month'}] },
+  { id:'eml', area:'Emergency Lighting', icon:'💡', provider:'PiECH Group', last:'2026-06-08', next:'2027-06-08', cadence:'Annual full-duration test', doc:'EMLCertificate_94878607.pdf', force:'ok',
+    notes:['Self-contained, non-maintained, 3-hour (180 min) duration','Complies with BS 5266-1:2025'], actions:[] },
+  { id:'legionella', area:'Legionella Risk Assessment', icon:'💧', provider:'Legionella risk assessor', last:'2026-04-01', next:'2028-04-01', cadence:'2-yearly review', doc:'Legionella Risk Assess - The Barn Hotel 26-27.pdf', force:'ok',
+    notes:['Hot water 55–60°C, cold &lt;20°C — within safe range','Assessed 01 Apr 2026'],
+    actions:[{t:'Maintain routine controls — monthly flush of low-use outlets; keep hot ≥50°C and cold &lt;20°C.', p:'routine', due:'Ongoing'}] },
+  { id:'pat', area:'PAT Testing', icon:'🔌', provider:'Portable appliance tester', last:'2026-04-01', next:'2027-04-01', cadence:'Annual', doc:'Pat Test Report - Barn Hotel 1.4.26.pdf', force:'ok',
+    notes:['All appliances passed','Tested 01 Apr 2026'], actions:[] },
+  { id:'asbestos', area:'Asbestos Management Survey', icon:'🚧', provider:'Bellamy Surveying & Consultancy', last:'2021-12-14', next:null, cadence:'Annual management re-inspection', doc:'Asbestos Survey - The Barn Hotel - MS - Dec 2021.pdf', force:'action',
+    notes:['ACMs present — all marked <b>Do Not Disturb</b>: soffit boards, cement panels (Windsor Room roof space), cement flues (boiler room), artex ceiling, electrical boxes','Manage in place — no licensed removal needed while undisturbed'],
+    actions:[{t:'Management re-inspection overdue — survey dates from Dec 2021. Arrange an annual re-inspection of the known ACMs.', p:'action', due:'Overdue'},
+             {t:'Apply / refresh asbestos warning labels on identified ACMs (soffit boards, boiler-room cement flues).', p:'action', due:'1 month'}] }
+];
+function fraDaysTo(iso){ if(!iso) return null; const d=new Date(iso+'T00:00:00'), now=new Date(); now.setHours(0,0,0,0); return Math.round((d-now)/86400000); }
+function fraUK(iso){ if(!iso) return '—'; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+function fraStatus(it){
+  const d=fraDaysTo(it.next);
+  if(it.force==='fail') return {k:'fail',label:'Action required',bg:'#fdeceb',fg:'#b3261e',bd:'#f0c4c0'};
+  if(d!==null && d<0) return {k:'overdue',label:'Overdue',bg:'#fdeceb',fg:'#b3261e',bd:'#f0c4c0'};
+  if(it.force==='action'||(it.actions&&it.actions.length)) return {k:'action',label:'Action needed',bg:'#fef6e7',fg:'#8a6d1f',bd:'#f3e2b8'};
+  if(d!==null && d<=60) return {k:'soon',label:'Due soon',bg:'#fef6e7',fg:'#8a6d1f',bd:'#f3e2b8'};
+  return {k:'ok',label:'Compliant',bg:'#eaf5ee',fg:'#2a6a4a',bd:'#c6e4d1'};
+}
+const FRA_PRI={urgent:{r:0,l:'Urgent',bg:'#b3261e'},action:{r:1,l:'Action',bg:'#c77d12'},low:{r:2,l:'Low',bg:'#8a6d1f'},routine:{r:3,l:'Routine',bg:'#5b6472'}};
+/* FRA section is locked behind its own code (separate from the main login) */
+const FRA_CODE='3355';
+function fraUnlocked(){ try{ return sessionStorage.getItem('barn_fra_ok')==='1'; }catch(e){ return false; } }
+function fraUnlock(){ const v=($('fra-code')&&$('fra-code').value||'').trim(); if(v===FRA_CODE){ try{ sessionStorage.setItem('barn_fra_ok','1'); }catch(e){} renderFRA(); } else { const e=$('fra-code-err'); if(e) e.textContent='Wrong code — please try again'; const i=$('fra-code'); if(i){ i.value=''; i.focus(); } } }
+function fraLock(){ try{ sessionStorage.removeItem('barn_fra_ok'); }catch(e){} renderFRA(); }
+function renderFRA(){
+  const box=$('fra-body'); if(!box) return;
+  if(!fraUnlocked()){
+    box.innerHTML='<div style="max-width:420px;margin:30px auto;background:#fff;border:1px solid #e7ebf1;border-radius:16px;padding:30px 26px;text-align:center">'+
+      '<div style="font-size:40px">🔒</div>'+
+      '<div style="font:800 19px Lato;color:#16264c;margin:8px 0 4px">FRA &amp; Fire Compliance</div>'+
+      '<div style="font:600 13px/1.6 Lato;color:#64748b;margin-bottom:18px">This area is restricted. Enter the compliance access code to view the fire-safety register and actions.</div>'+
+      '<input id="fra-code" type="password" inputmode="numeric" placeholder="Access code" style="width:100%;padding:13px;border:1px solid #d7dee8;border-radius:11px;font:700 16px Lato;text-align:center;letter-spacing:3px">'+
+      '<div id="fra-code-err" style="color:#c0392b;font:700 12.5px Lato;min-height:16px;margin:8px 0 4px"></div>'+
+      '<button class="btn-add" style="width:100%" onclick="fraUnlock()">Unlock</button></div>';
+    const inp=$('fra-code'); if(inp){ inp.addEventListener('keydown',ev=>{ if(ev.key==='Enter') fraUnlock(); }); setTimeout(()=>{try{inp.focus();}catch(e){}},60); }
+    const nav=$('bc-fra-n'); if(nav) nav.textContent='🔒';
+    return;
+  }
+  const rows=FRA_REG.map(it=>({it,st:fraStatus(it)}));
+  const nOk=rows.filter(r=>r.st.k==='ok').length;
+  const nAmber=rows.filter(r=>['action','soon'].includes(r.st.k)).length;
+  const nRed=rows.filter(r=>['fail','overdue'].includes(r.st.k)).length;
+  // soonest upcoming expiry
+  const future=FRA_REG.map(it=>it.next).filter(Boolean).map(fraDaysTo).filter(d=>d>=0).sort((a,b)=>a-b);
+  const nextExp=FRA_REG.filter(it=>it.next&&fraDaysTo(it.next)>=0).sort((a,b)=>fraDaysTo(a.next)-fraDaysTo(b.next))[0];
+  // action list (flatten + sort by priority)
+  const acts=[]; FRA_REG.forEach(it=>{(it.actions||[]).forEach(a=>acts.push({area:it.area,icon:it.icon,...a}));});
+  acts.sort((a,b)=>(FRA_PRI[a.p]?.r??9)-(FRA_PRI[b.p]?.r??9));
+  const urgentActs=acts.filter(a=>a.p==='urgent'||a.p==='action');
+  const nav=$('bc-fra-n'); if(nav) nav.textContent=String(nRed+nAmber);
+
+  const tile=(v,l,c)=>'<div style="flex:1;min-width:120px;background:#fff;border:1px solid #e7ebf1;border-radius:13px;padding:14px 16px"><div style="font:800 26px Lato;color:'+c+'">'+v+'</div><div style="font:700 11.5px Lato;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-top:2px">'+l+'</div></div>';
+  let h='';
+  // header
+  h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:-6px 0 14px">'+
+     '<div class="sec-sub" style="margin:0;flex:1">Fire &amp; compliance register for '+esc(FRA_META.premises)+'. Responsible person: <b>'+esc(FRA_META.responsible)+'</b> · FRA risk rating: <b>'+esc(FRA_META.risk)+'</b> · FRA reviewed '+fraUK(FRA_META.fraDate)+', next due '+fraUK(FRA_META.fraReview)+'.</div>'+
+     '<button class="ebtn" style="flex:0 0 auto;font-size:12px" onclick="fraLock()">🔒 Lock</button></div>';
+  // tiles
+  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">'+tile(nOk,'Compliant','#2a6a4a')+tile(nAmber,'Action needed','#c77d12')+tile(nRed,'Urgent / overdue','#b3261e')+tile(nextExp?fraUK(nextExp.next):'—','Next renewal due','#16264c')+'</div>';
+  // warnings banner
+  if(nRed||urgentActs.length){
+    h+='<div style="background:#fdeceb;border:1px solid #f0c4c0;border-radius:13px;padding:15px 17px;margin-bottom:16px">'+
+       '<div style="font:800 14px Lato;color:#b3261e;margin-bottom:8px">⚠️ Not compliant — needs addressing</div><ul style="margin:0;padding-left:18px">'+
+       acts.filter(a=>a.p==='urgent').map(a=>'<li style="font:700 13px/1.6 Lato;color:#7a1b16">'+a.icon+' '+esc(a.area)+' — '+a.t+'</li>').join('')+
+       '</ul></div>';
+  }
+  // ACTION LIST
+  h+='<div class="card2" style="margin-bottom:16px"><div class="c2h">✅ Action list — what needs doing</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">';
+  acts.forEach(a=>{ const p=FRA_PRI[a.p]||FRA_PRI.routine;
+    h+='<div style="display:flex;gap:10px;align-items:flex-start;border:1px solid #eef1f5;border-radius:11px;padding:10px 12px">'+
+       '<span style="flex:0 0 auto;background:'+p.bg+';color:#fff;font:800 10px Lato;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-top:1px">'+p.l+'</span>'+
+       '<div style="flex:1"><div style="font:700 13px/1.5 Lato;color:#26303f">'+a.t+'</div>'+
+       '<div style="font:600 11.5px Lato;color:#8a94a4;margin-top:2px">'+a.icon+' '+esc(a.area)+' · '+esc(a.due)+'</div></div></div>';
+  });
+  h+='</div></div>';
+  // REGISTER TABLE
+  h+='<div class="card2" style="margin-bottom:16px"><div class="c2h">📋 Certificate directory &amp; expiry</div>'+
+     '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font:600 12.5px Lato;margin-top:6px">'+
+     '<thead><tr style="text-align:left;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.4px">'+
+     '<th style="padding:8px 8px">Area</th><th style="padding:8px 8px">Provider</th><th style="padding:8px 8px">Last done</th><th style="padding:8px 8px">Next due</th><th style="padding:8px 8px">Status</th><th style="padding:8px 8px">Document</th></tr></thead><tbody>';
+  rows.forEach(({it,st})=>{
+    h+='<tr style="border-top:1px solid #eef1f5">'+
+       '<td style="padding:9px 8px;font-weight:800;color:#26303f">'+it.icon+' '+esc(it.area)+'</td>'+
+       '<td style="padding:9px 8px;color:#55606f">'+esc(it.provider)+'</td>'+
+       '<td style="padding:9px 8px;white-space:nowrap">'+fraUK(it.last)+'</td>'+
+       '<td style="padding:9px 8px;white-space:nowrap">'+(it.next?fraUK(it.next):'<span style="color:#8a94a4">see notes</span>')+'</td>'+
+       '<td style="padding:9px 8px"><span style="background:'+st.bg+';color:'+st.fg+';border:1px solid '+st.bd+';font:800 11px Lato;border-radius:7px;padding:3px 9px;white-space:nowrap">'+st.label+'</span></td>'+
+       '<td style="padding:9px 8px"><button class="ebtn" style="font-size:11.5px" onclick="openHub()">Open in BarnHUB</button></td></tr>';
+  });
+  h+='</tbody></table></div><div style="font:600 11.5px Lato;color:#8a94a4;margin-top:8px">Certificates are stored in BarnHUB. Upload a new certificate or the inspector’s report there and the register updates.</div></div>';
+  // DETAIL CARDS
+  h+='<div class="c2h" style="margin:4px 0 10px">📁 By document</div>';
+  rows.forEach(({it,st})=>{
+    h+='<div class="card2" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">'+
+       '<div style="font:800 15px Lato;color:#16264c">'+it.icon+' '+esc(it.area)+'</div>'+
+       '<span style="background:'+st.bg+';color:'+st.fg+';border:1px solid '+st.bd+';font:800 11px Lato;border-radius:7px;padding:3px 9px">'+st.label+'</span></div>'+
+       '<div style="font:600 12px Lato;color:#8a94a4;margin:3px 0 8px">'+esc(it.provider)+' · '+esc(it.cadence)+' · last '+fraUK(it.last)+(it.next?(' · next '+fraUK(it.next)):'')+'</div>'+
+       '<ul style="margin:0 0 6px;padding-left:18px">'+it.notes.map(n=>'<li style="font:600 12.5px/1.6 Lato;color:#48566c">'+n+'</li>').join('')+'</ul>'+
+       (it.actions&&it.actions.length?('<div style="border-top:1px dashed #e7ebf1;padding-top:8px;margin-top:4px">'+it.actions.map(a=>{const p=FRA_PRI[a.p]||FRA_PRI.routine;return '<div style="font:700 12.5px/1.5 Lato;color:#7a1b16;display:flex;gap:8px;align-items:flex-start;margin-bottom:4px"><span style="flex:0 0 auto;background:'+p.bg+';color:#fff;font:800 9.5px Lato;text-transform:uppercase;border-radius:5px;padding:2px 6px;margin-top:1px">'+p.l+'</span><span style="color:#49414a">'+a.t+' <span style="color:#8a94a4;font-weight:600">('+esc(a.due)+')</span></span></div>';}).join('')+'</div>'):'')+
+       '<div style="font:600 11.5px Lato;color:#8a94a4;margin-top:8px">📄 '+esc(it.doc)+'</div></div>';
+  });
+  // INSPECTOR REPORT placeholder
+  h+='<div class="card2" style="margin-bottom:12px;border-style:dashed"><div class="c2h">📝 Inspector’s comments / report</div>'+
+     '<div style="font:600 12.5px/1.6 Lato;color:#48566c">To be added. Upload the inspector’s written report or comments in BarnHUB (FRA folder) and note any further actions here.</div>'+
+     '<div style="margin-top:10px"><button class="ebtn" onclick="openHub()">⬆️ Upload inspector report in BarnHUB</button></div></div>';
+  box.innerHTML=h;
+}
+
 async function startBoard(){
   document.body.classList.add('console');
   $('top-tt').textContent='🖥️ HosDesk — Reception';
@@ -1353,6 +1494,7 @@ async function startBoard(){
   try{ mInitAreas(); }catch(e){}
   try{ mRenderRoutes(); }catch(e){}
   try{ sbNav('dashboard'); renderDash(); const dr=$('date-row'); if(dr) dr.style.display='none'; }catch(e){}
+  try{ renderFRA(); }catch(e){ console.warn('renderFRA',e); }
   // Section 1 — requests (live)
   $('b-chips').innerHTML=B_FILTERS.map(([f,l])=>`<button class="chip ${B_FILTER===f?'on':''}" onclick="bSetFilter('${f}')">${l}</button>`).join('');
   if(db){
@@ -1615,12 +1757,12 @@ function checkCode(){ const v=($('cg-in').value||'').trim(); if(v==='1357'){ MNT
 function openFire(){ $('ovl-fire').classList.add('on'); }
 function closeFire(){ $('ovl-fire').classList.remove('on'); }
 // Tap a big card → that section takes over the whole page. goHome() returns to the cards.
-const SEC_TITLES={requests:'🧹 Guest Requests', deliveries:'📦 Deliveries', maintenance:'🔧 Maintenance', hub:'🗂️ BarnHUB — Compliance', team:'👷 Resources — Temporary staff', mgmt:'📊 Management — Jobs overview', clock:'🕑 Staff on site — Time & attendance', stock:'📦 Stock', plant:'⚙️ Plant & Equipment', contractors:'🏢 Contractor Database', hs:'🛡️ Health & Safety', faq:'❓ FAQ & Training'};
-function sbNav(active){ ['dashboard','deliveries','maintenance','team','hub','mgmt','clock','stock','plant','contractors','hs','faq'].forEach(k=>{ const el=$('nav-'+k); if(el) el.classList.toggle('active', k===active); }); }
+const SEC_TITLES={requests:'🧹 Guest Requests', deliveries:'📦 Deliveries', maintenance:'🔧 Maintenance', hub:'🗂️ BarnHUB — Compliance', team:'👷 Resources — Temporary staff', mgmt:'📊 Management — Jobs overview', clock:'🕑 Staff on site — Time & attendance', stock:'📦 Stock', plant:'⚙️ Plant & Equipment', contractors:'🏢 Contractor Database', hs:'🛡️ Health & Safety', faq:'❓ FAQ & Training', fra:'🔥 FRA & Fire Compliance'};
+function sbNav(active){ ['dashboard','deliveries','maintenance','team','hub','fra','mgmt','clock','stock','plant','contractors','hs','faq'].forEach(k=>{ const el=$('nav-'+k); if(el) el.classList.toggle('active', k===active); }); }
 function sbToggle(){ const s=$('sidebar'); if(s) s.classList.toggle('open'); }
 function sbClose(){ const s=$('sidebar'); if(s) s.classList.remove('open'); }
 function showSection(x){
-  ['requests','deliveries','maintenance','hub','team','mgmt','clock','stock','plant','contractors','hs','faq'].forEach(s=>{ const p=$('pane-'+s); if(p) p.classList.toggle('on', s===x); });
+  ['requests','deliveries','maintenance','hub','fra','team','mgmt','clock','stock','plant','contractors','hs','faq'].forEach(s=>{ const p=$('pane-'+s); if(p) p.classList.toggle('on', s===x); });
   const home=$('hd-home'); if(home) home.classList.add('hide');
   const t=$('hd-sec-title'); if(t) t.textContent=SEC_TITLES[x]||'';
   const bk=$('hd-back'); if(bk) bk.classList.remove('hide');
