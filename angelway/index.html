@@ -256,7 +256,7 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:#f4f8fd}
 <!-- SELF-SERVICE FORMS (QR targets) -->
 <div id="formscreen">
   <div class="wm"></div>
-  <div class="fs-top"><span class="hmark">H</span><div class="t">HosPRO<small>ANGEL WAY · ROMFORD</small></div><span class="fs-link" style="margin-left:auto;color:#8fd3d6" onclick="location.href='angelway.html'">✕ Close</span></div>
+  <div class="fs-top"><span class="hmark">H</span><div class="t">HosPRO<small>ANGEL WAY · ROMFORD</small></div><span class="fs-link" style="margin-left:auto;color:#8fd3d6" onclick="backFromForm()">✕ Close</span></div>
   <div class="fs-wrap" id="fs-body"></div>
 </div>
 
@@ -503,7 +503,8 @@ var USERS=[
  {u:'accalia.rowe',name:'Accalia Rowe',role:'Responsible Person / Director',scope:'all'},
  {u:'priya.shah',name:'Priya Shah',role:'Building Safety Manager',scope:'all'},
  {u:'daniel.okafor',name:'Daniel Okafor',role:'Building Manager',scope:'all'},
- {u:'site.team',name:'Site team (shared device)',role:'Site staff',scope:'all'},
+ {u:'marcus.reid',name:'Marcus Reid',role:'Site Technician',scope:'all'},
+ {u:'leon.carter',name:'Leon Carter',role:'Site Technician',scope:'all'},
  {u:'reception',name:'Reception desk',role:'Reception',scope:'all'},
  {u:'kone.ops',name:'KONE (contractor)',role:'Contractor — own jobs only',scope:'contractor'},
  {u:'havering',name:'L.B. Havering (council)',role:'Council — read-only, own blocks',scope:'council',council:'Havering'},
@@ -569,6 +570,8 @@ function setBadges(){ var inst=blkInst(); var c=statusCounts(inst);
  $('bdg-alerts').textContent=c.overdue+c.failed; $('bdg-alerts').className='bdg red';
  $('bdg-fra').textContent=fraFor().length; $('bdg-fra').className='bdg red';
  $('bdg-rep').textContent=REPAIRS.length;
+ try{ var ca=CONTRACTS.filter(function(x){return ['red','amber'].indexOf(cStatus(x).k)>=0;}).length; var kc=$('bdg-con2'); if(kc){kc.textContent=ca;kc.className='bdg amber';} }catch(e){}
+ try{ var so=0; STAFF.forEach(function(s){so+=staffMetrics(s.id).overdue;}); var ks=$('bdg-staff'); if(ks){ks.textContent=so;} }catch(e){}
  $('tb-sub').textContent = BLK==='all'? 'Welcome back · Angel Way portfolio' : 'Welcome back · '+blockName(BLK);
 }
 
@@ -582,7 +585,7 @@ function vOverview(){ var inst=blkInst(); var c=statusCounts(inst); var pct=comp
  var scope = BLK==='all'?'across all 7 blocks':'for '+blockName(BLK);
  var assetCount=ASSETS.reduce(function(s,a){return s+(a[3]||0);},0);
  var kpi=[
-  ['blue','overview',(BLK==='all'?'7':'1'),'Block'+(BLK==='all'?'s':''),(BLK==='all'?'5 HRB · 2 below 18m':blockName(BLK))],
+  ['blue','blocks',(BLK==='all'?'7':'1'),'Block'+(BLK==='all'?'s':''),(BLK==='all'?'5 HRB · 2 below 18m':blockName(BLK))],
   ['good','compliance',pct+'%','Compliant',c.passed+' tasks in date'],
   ['amber','ppm',c.due+c.booked,'Due / booked','planned work'],
   ['red','alerts',c.overdue,'Overdue','needs action now'],
@@ -595,7 +598,7 @@ function vOverview(){ var inst=blkInst(); var c=statusCounts(inst); var pct=comp
  var statusParts=[['Compliant',c.passed,'#1aa260'],['Booked',c.booked,'#2f80d8'],['Due',c.due,'#9aa6b8'],['In progress',c.progress,'#7c3aed'],['Overdue',c.overdue,'#d8574d'],['Failed',c.failed,'#c0392b']].filter(function(x){return x[1]>0;});
  // upcoming / overdue
  var attn=inst.filter(function(i){return i.status==='overdue'||i.status==='due'||i.status==='failed';}).sort(function(a,b){return a.due-b.due;}).slice(0,8);
- var rows=attn.map(function(i){return '<tr><td><b>'+esc(i.sys)+'</b><div class="sub">'+esc(i.task)+'</div></td><td>'+esc(blockName(i.block))+'</td><td>'+i.due.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</td><td>'+statChip(i.status)+'</td></tr>';}).join('');
+ var rows=attn.map(function(i){return '<tr class="clk" onclick="openTask('+i.id+')"><td><b>'+esc(i.sys)+'</b><div class="sub">'+esc(i.task)+'</div></td><td>'+esc(blockName(i.block))+'</td><td>'+i.due.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</td><td>'+statChip(i.status)+'</td></tr>';}).join('');
  return '<div class="eyebrow">Compliance overview · '+(BLK==='all'?'Angel Way, Romford':blockName(BLK))+'</div><h1 class="pg">'+(BLK==='all'?'Angel Way — one register, every block':blockName(BLK))+'</h1>'+
   help('<b>Compliance overview</b> — live safety-critical compliance '+scope+'. Every tile drills in. Figures are generated from the asset register and statutory PPM schedule.')+
   '<div class="kpis">'+kpi+'</div>'+
@@ -651,7 +654,7 @@ function openAsset(gi){ var a=ASSETS[gi]; if(!a) return; var qr=assetQR(gi); var
  var kv=function(k,v){return '<div class="k2">'+k+'</div><div class="v2">'+v+'</div>';};
  var html='<div class="mh"><div><h3>'+esc(a[0])+'</h3><div class="sub2">'+esc(a[2])+' · '+esc(a[1])+'</div></div><span class="x" onclick="closeModal()">✕</span></div><div class="mb">'+
   '<div class="krow">'+kv('QR tag','<span class="chip c-std">⬚ '+qr+'</span>')+kv('Make / model',esc(a[4]||'—'))+kv('Serial',esc(serial))+kv('Location',esc(a[2]))+kv('Installer',esc(inst))+kv('Install date','Q'+(1+Math.floor(r()*4))+' '+yr)+kv('Warranty','Expires '+(yr+ (a[1]==='In-flat'?2:5))+' · '+(a[1]==='In-flat'?'manufacturer':'defects + latent')) +kv('Maintaining contractor',esc(ct))+kv('Status',defect)+'</div>'+
-  '<div class="msec">O&amp;M &amp; documents '+(noOM?'<span class="chip c-overdue" style="margin-left:6px">No O&amp;M on file</span>':'')+'</div><div class="sub" style="line-height:2">'+(noOM?'⚠️ No O&amp;M manual uploaded for this asset — flagged for the handover team to supply.':['📄 O&amp;M manual (sections)','📄 Data sheet','📄 Commissioning certificate','📄 Latest service certificate'].concat(a[1]==='Fire & life safety'?['📄 Fire strategy reference']:[]).map(function(d){return '<a onclick="toastAW(\'Opening document (demo)\')">'+d+'</a>';}).join(' · '))+'</div>'+
+  '<div class="msec">O&amp;M &amp; documents '+(noOM?'<span class="chip c-overdue" style="margin-left:6px">No O&amp;M on file</span>':'')+'</div><div class="sub" style="line-height:2">'+(noOM?'⚠️ No O&amp;M manual uploaded for this asset — flagged for the handover team to supply.':(window._awAsDocs=['O&amp;M manual (sections)','Data sheet','Commissioning certificate','Latest service certificate'].concat(a[1]==='Fire & life safety'?['Fire strategy reference']:[])).map(function(d,di){return '<a onclick="openAsDoc('+di+')">📄 '+d+'</a>';}).join(' · '))+'</div>'+
   '<div class="msec">✨ Ask about this asset</div><div class="sub" style="margin-bottom:6px">Answers come from this asset’s own documents, with the source cited. If it isn’t in the documents, it says so.</div>'+
   '<div style="display:flex;gap:7px"><input id="ask-'+gi+'" placeholder="e.g. how often is it serviced? how do I isolate it?" style="flex:1;padding:9px 11px;border:1px solid #d7dee8;border-radius:9px;font:inherit"><a class="btnp" style="align-self:center" onclick="askAsset('+gi+')">Ask</a></div><div id="ans-'+gi+'"></div>'+
   '<div class="msec">Task history</div><table><tbody>'+hist.map(function(h){return '<tr><td><b>'+esc(h[0])+'</b></td><td>'+esc(h[1])+'</td><td class="sub">'+esc(h[2])+'</td></tr>';}).join('')+'</tbody></table>'+
@@ -696,7 +699,8 @@ function openTask(id){ var i=INST.filter(function(x){return x.id===id;})[0]; if(
 /* W6 — repair job record */
 function statusChipRep(s){ return s==='In progress'?'<span class="chip c-progress">In progress</span>':s==='Booked'?'<span class="chip c-booked">Booked</span>':s==='Inspect'?'<span class="chip c-due">Inspecting</span>':'<span class="chip c-due">Reported</span>'; }
 function openRepair(ix){ var r=REPAIRS[ix]; if(!r) return; var rnd=seeded(ix*29+5);
- var reporter=['Resident — '+r[0],'Concierge','Site team','Contractor on site'][Math.floor(rnd()*4)];
+ var resN=['Adaeze Okoro','Michael Patel','Joana Fernandes','Sana Hussain','David Clarke','Lena Nowak'][Math.floor(rnd()*6)];
+ var reporter=[resN+' (resident · '+r[0]+')',resN+' (resident · '+r[0]+')','Sophie Bannerman (Caretaker)','Daniel Okafor (Building Manager)'][Math.floor(rnd()*4)];
  var chan=['Resident app','QR code in communal area','Phone to reception','Email'][Math.floor(rnd()*4)];
  var sla=SLA[r[3]]||['—','—']; var op=OPNAMES[ix%OPNAMES.length]; var dmg=r[2]==='Damp & mould';
  var pc=r[3]==='Emergency'?'c-overdue':r[3]==='Urgent'?'c-progress':'c-due';
@@ -741,12 +745,32 @@ function openFraAction(ix){ var f=(window._awFra||[])[ix]; if(!f) return; var du
   '<div class="msec">Evidence &amp; closure</div><div class="sub" style="line-height:1.7">Closes only with a photo of the completed work and a named person. Any work affecting compartmentation, fire doors or a life-safety system records what changed, who approved it and the updated golden thread.</div>'+
   '<div class="mact"><a class="btnp" onclick="toastAW(\'Assigned (demo)\')">Assign</a><a class="btng" onclick="toastAW(\'Photo / evidence upload (demo)\')">Close with photo</a><a class="btng" onclick="closeModal()">Close</a></div></div>');
 }
-function openGT(title,desc,stat){ M(MH(esc(title),'Safety case &amp; golden thread')+'<div class="mb"><div class="sub" style="line-height:1.75">'+desc+'</div><div class="msec">Status</div><div><span class="chip c-passed">'+esc(stat)+'</span></div><div class="mact"><a class="btnp" onclick="toastAW(\'Opening records (demo)\')">Open records</a><a class="btng" onclick="closeModal()">Close</a></div><div class="note">Part of the HRB safety-case evidence that exports as one pack for the Building Safety Regulator.</div></div>'); }
+function openGT(title,desc,stat){ window._awGtCur=title; M(MH(esc(title),'Safety case &amp; golden thread')+'<div class="mb"><div class="sub" style="line-height:1.75">'+desc+'</div><div class="msec">Status</div><div><span class="chip c-passed">'+esc(stat)+'</span></div><div class="mact"><a class="btnp" onclick="openViewer((window._awGtCur||\'Record\'),\'Safety case record\')">Open records</a><a class="btng" onclick="closeModal()">Close</a></div><div class="note">Part of the HRB safety-case evidence that exports as one pack for the Building Safety Regulator.</div></div>'); }
+/* generic in-app document viewer — opens a real preview instead of a toast */
+function openViewer(title,meta){ title=String(title||'Document'); meta=String(meta||'Document'); var r=seeded(title.length*13+meta.length+5); var ver='v'+(1+Math.floor(r()*3))+'.'+Math.floor(r()*9); var own=['Building Manager','Building Safety Manager','Principal contractor','Director'][Math.floor(r()*4)]; var rev=dUK(new Date(2027,Math.floor(r()*12),1+Math.floor(r()*27)));
+ M(MH(esc(title),esc(meta)+' · '+ver)+'<div class="mb">'+
+  KROW([['Document',esc(title)],['Version',ver],['Owner',own],['Next review',rev],['Status','<span class="chip c-passed">Current</span>']])+
+  '<div class="msec">Preview</div>'+
+  '<div style="border:1px solid #e1e7f0;border-radius:10px;background:#fff;padding:16px 18px;max-height:260px;overflow:auto;font-size:12.5px;line-height:1.7;color:#33415c">'+
+   '<div style="font-weight:800;color:#16264c;font-size:15px">'+esc(title)+'</div>'+
+   '<div class="sub" style="margin:2px 0 10px">Angel Way, Romford · '+esc(meta)+' · '+ver+'</div>'+
+   '<p>1. Purpose &amp; scope — this document forms part of the building\'s golden-thread record. It is version-controlled, linked to the asset or block it describes, and supersedes every earlier version.</p>'+
+   '<p>2. Responsibilities &amp; review — the named owner, review cycle and the records this document depends on are listed in the control table above.</p>'+
+   '<p>3. Record — the full document (drawings, certificates and signed pages) is held in the H&amp;S file and opens in the viewer in the live build.</p>'+
+  '</div>'+
+  '<div class="mact"><a class="btnp" onclick="toastAW(\'Download started (demo)\')">⬇ Download</a><a class="btng" onclick="closeModal()">Close</a></div>'+
+  '<div class="note">Demo preview — in the live system this opens the actual uploaded file (PDF or drawing) with its full version history.</div></div>'); }
+function openDLDoc(i){ var d=(window._awDL||[])[i]||'Document'; openViewer(String(d).replace(/&amp;/g,'&'),'Document library'); }
+function openPolDoc(i){ var p=(window._awPol||[])[i]; if(p) openViewer(p[0],'Policy / procedure'); }
+function openAsDoc(i){ var d=(window._awAsDocs||[])[i]||'Document'; openViewer(String(d).replace(/&amp;/g,'&'),'Asset document'); }
+function openCon(i){ var c=(CONTRACTORS||[])[i]; if(!c) return; M(MH(esc(c[0]),'Approved contractor register')+'<div class="mb">'+KROW([['Contractor',esc(c[0])],['Scope',esc(c[1])],['Accreditation',esc(c[2])],['Insurance / accreditation to',esc(c[3])],['Status',conStatusChip(c[4])]])+'<div class="msec">Clearance to sign in</div><div class="sub" style="line-height:1.7">'+(c[4]==='Approved'?'Cleared — insurance, accreditation and RAMS are valid. Operatives can sign in against a booked job.':c[4]==='Pending'?'Not clear to sign in — documents outstanding. Sign-in is refused until insurance, accreditation and RAMS are supplied and checked.':'Suspended — accreditation or insurance has lapsed. Sign-in is refused; contact Winslow before any attendance.')+'</div><div class="mact"><a class="btnp" onclick="openViewer(\'Insurance &amp; accreditation\',\'Contractor record\')">View documents</a><a class="btng" onclick="closeModal()">Close</a></div><div class="note">Expiry alerts fire 30 days before the date above. A Suspended or Pending contractor cannot sign in at reception.</div></div>'); }
+function openClog(i){ var x=(CLOG||[])[i]; if(!x) return; var on=x[3]==='on-site'; M(MH(esc(x[0]),esc(x[1])+' · '+(on?'on site':'signed out'))+'<div class="mb">'+KROW([['Contractor',esc(x[0])],['Operative',esc(x[1])],['Job',esc(x[2])],['Status',on?'<span class="chip c-progress">On site</span>':'<span class="chip c-passed">Signed out</span>'],['Signed in',esc(x[4])],['Expected finish',x[5]?esc(x[5]):'—']])+'<div class="msec">Visit record</div><div class="sub" style="line-height:1.7">Sign-in checked against the approved register, induction confirmed and the right permit issued. The visit is tied to the booked works order; no asset closes without scans, photos and a result.'+(on&&x[5]?' An overrun past the expected finish alerts reception and the building manager.':'')+'</div><div class="mact"><a class="btnp" onclick="openViewer(\'Visit evidence &amp; permits\',\'Contractor visit\')">View evidence</a><a class="btng" onclick="closeModal()">Close</a></div></div>'); }
 /* W7 — document library */
 function openDocLib(bid){ var b=BLOCKS.filter(function(x){return x.id===bid;})[0]; if(!b) return; var r=seeded(bid.length*7+2);
  var docs=['Regulation 38 package','Fire strategy &amp; drawings','FRA + action plan','Fire alarm zone plan &amp; cause-and-effect','Commissioning certificates','O&amp;M manuals'].concat(b.hrb?['EWS1 / FRAEW','BSR registration &amp; safety case report']:[]);
  var owners=['Building Manager','Building Safety Manager','Principal contractor'];
- var rows=docs.map(function(d){var v='v'+(1+Math.floor(r()*3))+'.'+Math.floor(r()*9);return '<tr class="clk" onclick="toastAW(\'Opening document (demo)\')"><td><b>'+d+'</b></td><td class="sub">'+v+'</td><td class="sub">'+owners[Math.floor(r()*3)]+'</td><td class="sub">'+dUK(new Date(2027,Math.floor(r()*12),1+Math.floor(r()*27)))+'</td><td><a>Open ›</a></td></tr>';}).join('');
+ window._awDL=docs;
+ var rows=docs.map(function(d,ix){var v='v'+(1+Math.floor(r()*3))+'.'+Math.floor(r()*9);return '<tr class="clk" onclick="openDLDoc('+ix+')"><td><b>'+d+'</b></td><td class="sub">'+v+'</td><td class="sub">'+owners[Math.floor(r()*3)]+'</td><td class="sub">'+dUK(new Date(2027,Math.floor(r()*12),1+Math.floor(r()*27)))+'</td><td><a>Open ›</a></td></tr>';}).join('');
  M(MH(esc(b.name)+' — document library',(b.hrb?'HRB · ':'')+'version-controlled, linked to assets &amp; block')+'<div class="mb"><table class="mtbl"><thead><tr><th>Document</th><th>Version</th><th>Owner</th><th>Review</th><th></th></tr></thead><tbody>'+rows+'</tbody></table><div class="mact"><a class="btng" onclick="closeModal()">Close</a></div><div class="note">Documents keep version history and stay linked to the asset or block they describe. The H&amp;S file holds ~2,700 commissioning certificates by block and flat.</div></div>');
 }
 /* W4 — report generation (branded PDF) */
@@ -754,31 +778,58 @@ function repTable(list){ if(!list.length) return '<p>None outstanding.</p>'; ret
 function repRepairs(){ return '<table><thead><tr><th>Location</th><th>Issue</th><th>Priority</th><th>Status</th><th>Assigned</th></tr></thead><tbody>'+REPAIRS.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td><td>'+esc(r[5])+'</td></tr>';}).join('')+'</tbody></table>'; }
 function complianceBySystem(){ var inst=blkInst(); var sys=[]; inst.forEach(function(i){if(sys.indexOf(i.sys)<0)sys.push(i.sys);}); return '<table><thead><tr><th>System</th><th>% compliant</th></tr></thead><tbody>'+sys.map(function(sy){return '<tr><td>'+esc(sy)+'</td><td>'+compliancePct(statusCounts(inst.filter(function(i){return i.sys===sy;})))+'%</td></tr>';}).join('')+'</tbody></table>'; }
 function genReport(key){
- var titles={compliance:'Live compliance pack',council:'Monthly council report',contractor:'Contractor log',cost:'Cost report',golden:'Golden thread / safety case',mor:'Mandatory occurrence report',landlord:'Landlord / building-owner report'};
+ var titles={compliance:'Live compliance pack',council:'Monthly council report',contractor:'Contractor log',cost:'Cost &amp; budget report',golden:'Golden thread / safety case',mor:'Mandatory occurrence report',landlord:'Landlord / building-owner report'};
  var inst=blkInst(), c=statusCounts(inst), pct=compliancePct(c), scope=BLK==='all'?'Angel Way — all 7 blocks':blockName(BLK), body='';
+ var planned=inst.filter(function(i){return i.status==='due'||i.status==='booked'||i.status==='progress';}).sort(function(a,b){return a.due-b.due;});
+ function plannedTable(){ if(!planned.length) return '<p class="sub">No planned works in the current window.</p>'; return '<table><thead><tr><th>System</th><th>Task</th><th>Block</th><th>Due</th><th>Owner</th></tr></thead><tbody>'+planned.slice(0,40).map(function(i){return '<tr><td>'+esc(i.sys)+'</td><td>'+esc(i.task)+'</td><td>'+esc(blockName(i.block))+'</td><td>'+i.due.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</td><td>'+esc(taskPerson(i))+'</td></tr>';}).join('')+'</tbody></table>'; }
+ function moneyTable(){ var byLine={}; CONTRACTS.forEach(function(x){var l=x[7]||'Other';byLine[l]=(byLine[l]||0)+(x[6]||0);}); var r=seeded(77); var rowsH=Object.keys(byLine).map(function(l){var committed=byLine[l];var budget=Math.round(committed*(1.05+r()*0.18)/100)*100;var v=budget-committed;return '<tr><td>'+esc(l)+'</td><td>£'+budget.toLocaleString('en-GB')+'</td><td>£'+committed.toLocaleString('en-GB')+'</td><td style="color:'+(v>=0?'#1aa260':'#c0392b')+'">'+(v>=0?'£'+v.toLocaleString('en-GB')+' under':'£'+Math.abs(v).toLocaleString('en-GB')+' over')+'</td></tr>';}).join(''); return '<table><thead><tr><th>Service-charge budget line</th><th>Budget</th><th>Committed (contracts)</th><th>Variance</th></tr></thead><tbody>'+rowsH+'</tbody></table>'; }
+ function renewTable(){ var rs=CONTRACTS.filter(function(x){return ['red','amber'].indexOf(cStatus(x).k)>=0;}).sort(function(a,b){return new Date(a[4])-new Date(b[4]);}); if(!rs.length) return '<p class="sub">No contracts in their notice or renewal window.</p>'; return '<table><thead><tr><th>Contract</th><th>Supplier</th><th>Ends</th><th>Notice</th><th>Annual</th><th>Status</th></tr></thead><tbody>'+rs.map(function(x){var s=cStatus(x);return '<tr><td>'+esc(x[1])+'</td><td>'+esc(x[0])+'</td><td>'+(x[4]?new Date(x[4]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'}):'—')+'</td><td>'+x[5]+'d</td><td>'+(x[6]?'£'+x[6].toLocaleString('en-GB'):'—')+'</td><td>'+s.label+'</td></tr>';}).join('')+'</tbody></table>'; }
  if(key==='landlord'){
-  body='<h2>Compliance status</h2><p>Overall compliant: <b>'+pct+'%</b> — '+c.passed+' in date, '+c.overdue+' overdue, '+c.failed+' failed.</p>'+
+  body='<h2>Compliance status</h2><p>Overall compliant: <b>'+pct+'%</b> — '+c.passed+' in date, '+c.overdue+' overdue, '+c.failed+' failed across '+scope+'.</p>'+
+   '<h2>Planned works — next window</h2>'+plannedTable()+
+   '<h2>Budget vs committed spend</h2>'+moneyTable()+'<p class="sub">Committed = annual value of live supplier contracts feeding each service-charge line. Actuals reconcile from the finance ledger at period close.</p>'+
+   '<h2>Contract renewals &amp; notice windows</h2>'+renewTable()+
    '<h2>Overdue &amp; failed items</h2>'+repTable(inst.filter(function(i){return i.status==='overdue'||i.status==='failed';}))+
    '<h2>Open FRA actions</h2><table><thead><tr><th>Finding</th><th>Priority</th><th>Blocks</th></tr></thead><tbody>'+fraFor().map(function(f){return '<tr><td>'+esc(f.name)+'</td><td>'+f.pri+'</td><td>'+f.blocks.map(blockName).join(', ')+'</td></tr>';}).join('')+'</tbody></table>'+
-   '<h2>Repairs by status</h2>'+repRepairs()+
-   '<h2>Contracts &amp; insurances</h2><p>'+CONTRACTORS.filter(function(x){return x[4]!=='Approved';}).length+' contractor(s) not clear to sign in; insurance expiry alerts run 30 days out.</p>';
+   '<h2>Repairs by status</h2>'+repRepairs();
+ } else if(key==='cost'){
+  var total=CONTRACTS.reduce(function(s,x){return s+(x[6]||0);},0);
+  body='<h2>Annual committed cost</h2><p>Total across all live supplier contracts: <b>£'+total.toLocaleString('en-GB')+'</b> per year, '+scope+'.</p>'+
+   '<h2>Budget vs committed by service-charge line</h2>'+moneyTable()+
+   '<h2>Largest contracts</h2><table><thead><tr><th>Contract</th><th>Supplier</th><th>Budget line</th><th>Annual</th></tr></thead><tbody>'+CONTRACTS.slice().sort(function(a,b){return (b[6]||0)-(a[6]||0);}).slice(0,10).map(function(x){return '<tr><td>'+esc(x[1])+'</td><td>'+esc(x[0])+'</td><td>'+esc(x[7])+'</td><td>£'+(x[6]||0).toLocaleString('en-GB')+'</td></tr>';}).join('')+'</tbody></table>'+
+   '<h2>Renewals affecting cost</h2>'+renewTable()+'<p class="sub">Service-charge budgets are indicative for this demo; live actuals reconcile from the finance ledger.</p>';
+ } else if(key==='golden'){
+  var hrb=BLOCKS.filter(function(b){return b.hrb;});
+  body='<h2>Higher-risk buildings</h2><table><thead><tr><th>Block</th><th>Storeys</th><th>Flats</th><th>BSR registration</th></tr></thead><tbody>'+hrb.map(function(b){return '<tr><td>'+esc(b.name)+'</td><td>'+esc(b.storeys)+'</td><td>'+b.flats+'</td><td>'+esc(b.bsr)+'</td></tr>';}).join('')+'</tbody></table>'+
+   '<h2>Safety case — open FRA actions</h2><table><thead><tr><th>Finding</th><th>Priority</th><th>Blocks</th></tr></thead><tbody>'+fraFor().map(function(f){return '<tr><td>'+esc(f.name)+'</td><td>'+f.pri+'</td><td>'+f.blocks.map(blockName).join(', ')+'</td></tr>';}).join('')+'</tbody></table>'+
+   '<h2>Life-safety systems — status</h2>'+complianceBySystem()+
+   '<p class="sub">The golden thread holds the current FRA, safety case, as-installed information and every life-safety test record for each HRB, versioned and available to the BSR and the Accountable Person.</p>';
+ } else if(key==='mor'){
+  var occ=inst.filter(function(i){return i.status==='failed'||i.status==='overdue';}).filter(function(i){return /fire|alarm|aov|smoke|sprinkler|riser|lift|door|structure|clad/i.test(i.sys+' '+i.task);});
+  body='<h2>Mandatory occurrence report</h2><p class="sub">Structural and fire-safety occurrences in higher-risk buildings that meet, or may meet, the BSR reporting threshold under the Building Safety Act. Reviewed by the Accountable Person before submission.</p>'+
+   '<table><thead><tr><th>System</th><th>Occurrence</th><th>Block</th><th>Identified</th><th>Status</th></tr></thead><tbody>'+(occ.length?occ.map(function(i){return '<tr><td>'+esc(i.sys)+'</td><td>'+esc(i.task)+'</td><td>'+esc(blockName(i.block))+'</td><td>'+i.due.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</td><td>'+statusLabel(i.status)+'</td></tr>';}).join(''):'<tr><td colspan="5" class="sub">No reportable occurrences in the current period.</td></tr>')+'</tbody></table>'+
+   '<p class="sub">A confirmed reportable occurrence is submitted to the BSR within the statutory window (initial then follow-up). This register feeds that submission.</p>';
  } else if(key==='council'){ body='<h2>Repairs — priority &amp; status</h2>'+repRepairs()+'<h2>Flat condition inspections &amp; FRA actions</h2>'+repTable(inst.filter(function(i){return i.sys.indexOf('Flat condition')>=0||i.sys.indexOf('fire')>=0;}));
  } else if(key==='contractor'){ body='<h2>Recent contractor visits</h2><table><thead><tr><th>Contractor</th><th>Job</th><th>When</th><th>Status</th></tr></thead><tbody>'+CLOG.map(function(x){return '<tr><td>'+esc(x[0])+'</td><td>'+esc(x[2])+'</td><td>'+esc(x[4])+'</td><td>'+(x[3]==='on-site'?'On site':'Signed out')+'</td></tr>';}).join('')+'</tbody></table>';
  } else { body='<h2>Compliance by system</h2>'+complianceBySystem()+'<h2>Overdue &amp; failed</h2>'+repTable(inst.filter(function(i){return i.status==='overdue'||i.status==='failed';})); }
- var css='<style>body{font-family:Arial,Helvetica,sans-serif;color:#1f2b43;margin:0;padding:26px 32px;font-size:12px}h1{color:#16264c;font-size:22px;margin:0}h2{color:#16264c;font-size:14px;border-bottom:2px solid #128a8f;padding-bottom:4px;margin:18px 0 7px}.kick{color:#128a8f;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:11px}.sub{color:#6b7a90;font-size:12px;margin:4px 0 0}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}th{background:#16264c;color:#fff;text-align:left;padding:6px 7px}td{padding:5px 7px;border-bottom:1px solid #e6ebf2}.tiles{display:flex;gap:9px;margin:12px 0}.tile{flex:1;border:1px solid #e6ebf2;border-left:5px solid #16264c;border-radius:8px;padding:9px 11px}.tile .n{font-size:20px;font-weight:bold;color:#16264c}.tile .l{font-size:10px;color:#6b7a90}.foot{margin-top:22px;color:#9aa6b8;font-size:10px;border-top:1px solid #e6ebf2;padding-top:8px}@media print{.noprint{display:none}}</style>';
- var html='<!doctype html><html><head><meta charset="utf-8"><title>Angel Way — '+titles[key]+'</title>'+css+'</head><body>'+
-  '<div class="kick">HosPRO · Building Compliance</div><h1>'+titles[key]+'</h1><div class="sub">'+scope+' · generated '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</div>'+
-  '<div class="tiles"><div class="tile"><div class="n">'+pct+'%</div><div class="l">Compliant</div></div><div class="tile" style="border-left-color:#d8574d"><div class="n" style="color:#d8574d">'+c.overdue+'</div><div class="l">Overdue</div></div><div class="tile" style="border-left-color:#c0392b"><div class="n" style="color:#c0392b">'+c.failed+'</div><div class="l">Failed</div></div><div class="tile" style="border-left-color:#1aa260"><div class="n" style="color:#1aa260">'+c.passed+'</div><div class="l">In date</div></div></div>'+
-  body+'<div class="foot">Generated from the HosPRO building-compliance platform · Angel Way, Romford · '+new Date().toLocaleDateString('en-GB')+'. Live data, for BSR / LFB / insurer / council use.</div>'+
-  '<div class="noprint" style="margin-top:16px"><button onclick="window.print()" style="background:#16264c;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-weight:bold;cursor:pointer">Print / Save as PDF</button></div></body></html>';
- var w=window.open('','_blank'); if(!w){ toastAW('Allow pop-ups to generate the report'); return; } w.document.write(html); w.document.close(); w.focus(); setTimeout(function(){try{w.print();}catch(e){}},400);
+ var css='<style>body{font-family:Arial,Helvetica,sans-serif;color:#1f2b43;margin:0;padding:26px 32px;font-size:12px}h1{color:#16264c;font-size:22px;margin:0}h2{color:#16264c;font-size:14px;border-bottom:2px solid #128a8f;padding-bottom:4px;margin:18px 0 7px}.kick{color:#128a8f;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:11px}.sub{color:#6b7a90;font-size:12px;margin:4px 0 0}p{font-size:12px}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}th{background:#16264c;color:#fff;text-align:left;padding:6px 7px}td{padding:5px 7px;border-bottom:1px solid #e6ebf2}.tiles{display:flex;gap:9px;margin:12px 0}.tile{flex:1;border:1px solid #e6ebf2;border-left:5px solid #16264c;border-radius:8px;padding:9px 11px}.tile .n{font-size:20px;font-weight:bold;color:#16264c}.tile .l{font-size:10px;color:#6b7a90}.foot{margin-top:22px;color:#9aa6b8;font-size:10px;border-top:1px solid #e6ebf2;padding-top:8px}</style>';
+ var head='<div class="kick">HosPRO · Building Compliance</div><h1>'+titles[key]+'</h1><div class="sub">'+scope+' · generated '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</div>'+
+  '<div class="tiles"><div class="tile"><div class="n">'+pct+'%</div><div class="l">Compliant</div></div><div class="tile" style="border-left-color:#d8574d"><div class="n" style="color:#d8574d">'+c.overdue+'</div><div class="l">Overdue</div></div><div class="tile" style="border-left-color:#c0392b"><div class="n" style="color:#c0392b">'+c.failed+'</div><div class="l">Failed</div></div><div class="tile" style="border-left-color:#1aa260"><div class="n" style="color:#1aa260">'+c.passed+'</div><div class="l">In date</div></div></div>';
+ var foot='<div class="foot">Generated from the HosPRO building-compliance platform · Angel Way, Romford · '+new Date().toLocaleDateString('en-GB')+'. Live data, for BSR / LFB / insurer / council use.</div>';
+ window._awRepHTML='<!doctype html><html><head><meta charset="utf-8"><title>Angel Way — '+titles[key]+'</title>'+css+'</head><body>'+head+body+foot+'</body></html>';
+ window._awRepName='angel-way-'+key+'-'+new Date().toISOString().slice(0,10)+'.html';
+ M('<div class="rep-inline">'+head+body+foot+'</div>'+
+  '<div class="mact"><a class="btnp" onclick="awPrintReport()">🖨️ Print / Save as PDF</a><a class="btng" onclick="awDownloadReport()">⬇ Download</a><a class="btng" onclick="closeModal()">Close</a></div>'+
+  '<div class="note">Opens inside the platform — no pop-up. Print uses your browser\'s "Save as PDF"; Download saves a self-contained file you can email or attach.</div>');
 }
+function awPrintReport(){ var html=window._awRepHTML||''; var f=$('aw-print'); if(!f){ f=document.createElement('iframe'); f.id='aw-print'; f.style.position='fixed'; f.style.right='0'; f.style.bottom='0'; f.style.width='0'; f.style.height='0'; f.style.border='0'; document.body.appendChild(f); } var d=f.contentWindow||f.contentDocument; var doc=f.contentDocument||(d&&d.document); doc.open(); doc.write(html); doc.close(); setTimeout(function(){ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ toastAW('Print not available here'); } },300); }
+function awDownloadReport(){ try{ var blob=new Blob([window._awRepHTML||''],{type:'text/html'}); var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download=window._awRepName||'angel-way-report.html'; document.body.appendChild(a); a.click(); setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); },300); toastAW('Report downloaded'); }catch(e){ toastAW('Download not available here'); } }
 
 function conStatusChip(s){return s==='Approved'?'<span class="chip c-passed">Approved</span>':s==='Pending'?'<span class="chip c-pending">Pending — docs missing</span>':'<span class="chip c-overdue">Suspended</span>';}
 function vContractors(){ var onsite=CLOG.filter(function(x){return x[3]==='on-site';});
  var flow='<div class="flow"><div class="fnode">Reception sign-in<small>checked against approved register</small></div><span class="farr">→</span><div class="fnode">Insurance / RAMS valid?<small>refused if expired or not approved</small></div><span class="farr">→</span><div class="fnode">Induction + permit<small>FRA &amp; asbestos read; hot-works fire watch</small></div><span class="farr">→</span><div class="fnode">Scan asset QR → checks &amp; photos<small>linked to the booked job</small></div><span class="farr">→</span><div class="fnode ok">Pass → cert filed<small>next due date set</small></div></div><div class="flow" style="margin-top:8px"><div class="fnode bad">Fail → defect raised<small>repair job + alert</small></div><span class="farr">→</span><div class="fnode">Sign-out<small>permits closed, keys back, time on site logged</small></div><span class="farr">→</span><div class="fnode ok">Record complete<small>audit trail saved</small></div></div>';
- var clog=CLOG.map(function(x){var over=x[3]==='on-site'&&x[5];return '<tr><td><b>'+esc(x[0])+'</b><div class="sub">'+esc(x[1])+'</div></td><td>'+esc(x[2])+'</td><td>'+(x[3]==='on-site'?'<span class="chip c-progress">On site</span>':'<span class="chip c-passed">Signed out</span>')+'</td><td class="sub">'+esc(x[4])+'</td><td class="sub">'+(x[5]?('exp. '+esc(x[5])):'—')+'</td></tr>';}).join('');
- var cons=CONTRACTORS.map(function(c){return '<tr><td><b>'+esc(c[0])+'</b></td><td class="sub">'+esc(c[1])+'</td><td>'+esc(c[2])+'</td><td class="sub">'+esc(c[3])+'</td><td>'+conStatusChip(c[4])+'</td></tr>';}).join('');
+ var clog=CLOG.map(function(x,ix){var over=x[3]==='on-site'&&x[5];return '<tr class="clk" onclick="openClog('+ix+')"><td><b>'+esc(x[0])+'</b><div class="sub">'+esc(x[1])+'</div></td><td>'+esc(x[2])+'</td><td>'+(x[3]==='on-site'?'<span class="chip c-progress">On site</span>':'<span class="chip c-passed">Signed out</span>')+'</td><td class="sub">'+esc(x[4])+'</td><td class="sub">'+(x[5]?('exp. '+esc(x[5])):'—')+'</td></tr>';}).join('');
+ var cons=CONTRACTORS.map(function(c,ix){return '<tr class="clk" onclick="openCon('+ix+')"><td><b>'+esc(c[0])+'</b></td><td class="sub">'+esc(c[1])+'</td><td>'+esc(c[2])+'</td><td class="sub">'+esc(c[3])+'</td><td>'+conStatusChip(c[4])+'</td></tr>';}).join('');
  var susp=CONTRACTORS.filter(function(c){return c[4]!=='Approved';}).length;
  return '<div class="eyebrow">Contractor QR workflow</div><h1 class="pg">Contractor QR</h1>'+
   help('<b>Contractor QR</b> — sign-in is refused if the contractor is not on the approved register or any insurance, accreditation or RAMS has expired. A valid sign-in records a site induction, issues the right permit, and ties the visit to a booked job. No job closes without scans, photos and a result; the app works offline in plant rooms and syncs later.')+
@@ -794,6 +845,7 @@ function vAlerts(){ var inst=blkInst();
  feed.push(['#e0a33a','Certificate expiring: Life-safety generator service','Building manager · 30 days before expiry.','amber']);
  feed.push(['#e0a33a','Weekly fire-door check not logged by end of day — Begonia','Chased to site staff tonight; escalates to the building manager tomorrow morning.','amber']);
  feed.push(['#d8574d','Contractor still signed in after expected finish — KONE, Bryony','Reception and the building manager notified to check the operative is safe and the job is complete.','red']);
+ try{ CONTRACTS.filter(function(x){return ['red','amber'].indexOf(cStatus(x).k)>=0;}).sort(function(a,b){return new Date(a[4])-new Date(b[4]);}).slice(0,4).forEach(function(x){ var st=cStatus(x); feed.push([st.k==='red'?'#d8574d':'#e0a33a','Contract '+(st.k==='red'?'expired / in notice':'renewal approaching')+': '+x[1],'Notice-window alert to the building manager and Winslow director — review, renew or re-tender before the '+x[5]+'-day notice deadline so it does not auto-renew or lapse.',st.k==='red'?'red':'amber']); }); }catch(e){}
  window._awFeed=feed;
  var fh=feed.map(function(f,ix){return '<div class="alert clk" onclick="openAlert('+ix+')"><span class="dot" style="background:'+f[0]+'"></span><div><div class="t">'+esc(f[1])+'</div><div class="d">'+f[2]+'</div></div></div>';}).join('');
  var rules=[
@@ -816,7 +868,7 @@ function vAlerts(){ var inst=blkInst();
 function vFire(){ var fra=fraFor(); var hrbList=BLK==='all'?BLOCKS.filter(function(b){return b.hrb;}):BLOCKS.filter(function(b){return b.id===BLK&&b.hrb;});
  window._awFra=fra;
  var rows=fra.map(function(f,ix){return '<tr class="clk" onclick="openFraAction('+ix+')"><td><b>'+esc(f.name)+'</b></td><td><span class="chip '+(f.pri==='P2'?'c-overdue':'c-due')+'">'+f.pri+'</span></td><td>'+f.blocks.map(blockName).join(', ')+'</td><td><span class="chip c-booked">Task created</span></td></tr>';}).join('');
- var hrb=hrbList.map(function(b){return '<tr><td><b>'+esc(b.name)+'</b></td><td>'+esc(b.storeys)+'</td><td>'+b.flats+'</td><td><span class="chip c-hrb">'+esc(b.bsr)+'</span></td><td>'+esc(b.council)+'</td></tr>';}).join('');
+ var hrb=hrbList.map(function(b){return '<tr class="clk" onclick="openDocLib(\''+b.id+'\')"><td><b>'+esc(b.name)+'</b></td><td>'+esc(b.storeys)+'</td><td>'+b.flats+'</td><td><span class="chip c-hrb">'+esc(b.bsr)+'</span></td><td>'+esc(b.council)+'</td></tr>';}).join('');
  return '<div class="eyebrow">Building safety · golden thread</div><h1 class="pg">Fire safety &amp; golden thread</h1>'+
   help('<b>Fire safety &amp; golden thread</b> — the live record behind each HRB\'s safety case. Every open FRA action becomes a task with a priority and deadline, closed with a photo so the record proves it. All blocks run a Stay Put strategy; HRB FRAs set the basement &amp; plant rooms to evacuate on the fire alarm.')+
   '<div class="minis"><div class="mini"><div class="v">'+hrbList.length+'</div><div class="l">Higher-risk buildings</div></div><div class="mini"><div class="v">'+fra.length+'</div><div class="l">Open FRA actions</div></div><div class="mini"><div class="v">~50</div><div class="l">P2/P3 across site</div></div><div class="mini"><div class="v">48.6k</div><div class="l">BORIS seal records</div></div></div>'+
@@ -920,7 +972,7 @@ function openContract(ix){ var c=CONTRACTS[ix]; if(!c) return; var s=cStatus(c);
  M(MH(esc(c[1]),esc(c[0]))+'<div class="mb">'+
   KROW([['Supplier',esc(c[0])],['Account / ref',esc(c[2])],['Start',c[3]?dUK(new Date(c[3])):'—'],['End',c[4]?dUK(new Date(c[4])):'—'],['Notice period',c[5]+' days'],['Auto-renewal',c[8]?'Yes':'No'],['Annual cost',c[6]?'£'+c[6].toLocaleString('en-GB'):'—'],['Budget line',esc(c[7])],['Owner',esc(c[9])],['Status','<span class="chip '+s.chip+'">'+s.label+'</span>']])+
   '<div class="msec">Alert schedule</div><div class="sub">Reminders at 90 / 60 / 30 days before the notice deadline ('+(dte>=0?('contract ends in '+dte+' days'):'ended')+'). Recipients: building manager &amp; director — editable.</div>'+
-  '<div class="msec">Document</div><div class="sub">📄 Signed contract '+esc(c[2])+' · <a onclick="toastAW(\'Opening document (demo)\')">open</a></div>'+
+  '<div class="msec">Document</div><div class="sub">📄 Signed contract '+esc(c[2])+' · <a onclick="openViewer(\'Signed contract — '+String(c[1]).replace(/'/g,'').replace(/&/g,'and')+'\',\'Contract document\')">open</a></div>'+
   '<div class="mact"><a class="btnp" onclick="toastAW(\'Renewal task created (demo)\')">Start renewal</a><a class="btng" onclick="toastAW(\'Alert dates updated (demo)\')">Edit alert dates</a><a class="btng" onclick="closeModal()">Close</a></div>'+
   '<div class="note">This contract’s £'+(c[6]||0).toLocaleString('en-GB')+' annual cost feeds the <b>'+esc(c[7])+'</b> service-charge budget line.</div></div>');
 }
@@ -962,9 +1014,9 @@ function openStaff(sid){ var s=STAFF.filter(function(x){return x.id===sid;})[0];
 /* W3 — ISO management */
 function vISO(){
  var standards=[['ISO 45001','Occupational health & safety','🦺','Incident & near-miss log (RIDDOR), risk assessments, safe systems of work, training & competence, management review.'],['ISO 9001','Quality management','✅','Complaints & client feedback, SLA performance, document control, internal audits, corrective actions.'],['ISO 14001','Environmental management','🌱','Environmental aspects (waste, energy, water, refrigerants), waste transfer notes, utility consumption, objectives.']]
-  .map(function(x){return '<div class="rep"><div class="rt">'+x[2]+' '+x[0]+' <span class="sub" style="font-weight:600">'+x[1]+'</span></div><div class="rd">'+x[3]+'</div><a class="rb" onclick="toastAW(\'Opening evidence (demo)\')">Open evidence ›</a></div>';}).join('');
+  .map(function(x){return '<div class="rep"><div class="rt">'+x[2]+' '+x[0]+' <span class="sub" style="font-weight:600">'+x[1]+'</span></div><div class="rd">'+x[3]+'</div><a class="rb" onclick="openViewer(\''+x[0]+' evidence\',\''+x[1]+'\')">Open evidence ›</a></div>';}).join('');
  var pol=[['Health & Safety Policy','v3.1','Director','12 Mar 2027'],['Fire Safety Management Plan','v2.4','BSM','10 Nov 2027'],['Quality / Service Delivery Policy','v1.2','Director','01 Jun 2027'],['Environmental Policy','v1.0','Building Manager','01 Apr 2027'],['Complaints Procedure','v2.0','Building Manager','15 May 2027'],['Permit-to-Work Procedure','v1.3','BSM','20 Feb 2027']]
-  .map(function(p){return '<tr class="clk" onclick="toastAW(\'Opening document (demo)\')"><td><b>'+esc(p[0])+'</b></td><td class="sub">'+p[1]+'</td><td class="sub">'+p[2]+'</td><td class="sub">'+p[3]+'</td><td><a>Open ›</a></td></tr>';}).join('');
+  ; window._awPol=pol; var polRows=pol.map(function(p,ix){return '<tr class="clk" onclick="openPolDoc('+ix+')"><td><b>'+esc(p[0])+'</b></td><td class="sub">'+p[1]+'</td><td class="sub">'+p[2]+'</td><td class="sub">'+p[3]+'</td><td><a>Open ›</a></td></tr>';}).join('');
  var ncs=[['NC-24','Window cleaning missed on north elevation','ISO 9001','Open · corrective action','High'],['NC-23','Waste transfer note not filed for Feb collection','ISO 14001','Closed','Medium'],['NC-22','Lone-working check-out missed — basement','ISO 45001','Closed','High'],['AUD-04','Internal audit — fire-door sampling','ISO 45001','Scheduled Q1','—']];
  window._awNC=ncs;
  var nc=ncs.map(function(n,ix){return '<tr class="clk" onclick="openNC('+ix+')"><td><b>'+n[0]+'</b></td><td>'+esc(n[1])+'</td><td class="sub">'+n[2]+'</td><td>'+(/Open/.test(n[3])?'<span class="chip c-overdue">'+n[3]+'</span>':/Scheduled/.test(n[3])?'<span class="chip c-booked">'+n[3]+'</span>':'<span class="chip c-passed">'+n[3]+'</span>')+'</td></tr>';}).join('');
@@ -973,7 +1025,7 @@ function vISO(){
  return '<div class="eyebrow">Management systems</div><h1 class="pg">ISO management</h1>'+
   help('<b>ISO management</b> — the platform holds the <b>evidence an auditor samples</b> for ISO 45001 (H&amp;S), ISO 9001 (quality) and ISO 14001 (environmental); it does not issue certification. Document control, objectives &amp; KPIs, the legal register, internal audits, nonconformities &amp; corrective actions (tracked to closure) and management reviews all live here, linked to the H&amp;S records and the contracts &amp; utilities data.')+
   '<div class="rep-grid">'+standards+'</div>'+
-  '<div class="card"><h3>📘 Document control <span class="mu">policies &amp; procedures</span></h3><table><thead><tr><th>Document</th><th>Version</th><th>Owner</th><th>Review by</th><th></th></tr></thead><tbody>'+pol+'</tbody></table></div>'+
+  '<div class="card"><h3>📘 Document control <span class="mu">policies &amp; procedures</span></h3><table><thead><tr><th>Document</th><th>Version</th><th>Owner</th><th>Review by</th><th></th></tr></thead><tbody>'+polRows+'</tbody></table></div>'+
   '<div class="grid2"><div class="card"><h3>🔎 Audits &amp; nonconformities <span class="mu">tracked to closure</span></h3><table><thead><tr><th>Ref</th><th>Finding</th><th>Standard</th><th>Status</th></tr></thead><tbody>'+nc+'</tbody></table></div>'+
   '<div class="card"><h3>🌱 Environmental aspects <span class="mu">ISO 14001</span></h3><table><thead><tr><th>Aspect</th><th>Source</th><th>Measure</th></tr></thead><tbody>'+asp+'</tbody></table></div></div>';
 }
@@ -984,17 +1036,22 @@ function openNC(ix){ var n=(window._awNC||[])[ix]; if(!n) return;
   '<div class="mact"><a class="btnp" onclick="toastAW(\'Action assigned (demo)\')">Assign action</a><a class="btng" onclick="toastAW(\'Closed with evidence (demo)\')">Close with evidence</a><a class="btng" onclick="closeModal()">Close</a></div></div>');
 }
 /* W2 — ask about this asset */
+// strong PPM match: a meaningful word (4+ chars) shared between this asset's system name and a PPM system
+function ppmForAsset(a){ var stop=['the','and','with','test','room','main','unit','units']; var aw=(a[0]||'').toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>=4&&stop.indexOf(w)<0;}); if(!aw.length) return null; var best=null; PPM.forEach(function(t){ var tw=(t[0]||'').toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>=4&&stop.indexOf(w)<0;}); var hit=tw.some(function(w){return aw.indexOf(w)>=0;}); if(hit&&!best) best=t; }); return best; }
 function askAsset(gi){ var a=ASSETS[gi]; var inp=$('ask-'+gi), out=$('ans-'+gi); if(!out) return; var q=((inp&&inp.value)||'').toLowerCase();
  if(!q){ out.innerHTML='<span class="sub">Type a question above.</span>'; return; }
+ var ct=(a[1]==='In-flat'?'KMS Mech Ltd':a[1]==='Security'?'Hikvision/UNV':a[0].indexOf('sprinkler')>=0?'FS Fire':a[0].indexOf('Lift')>=0?'KONE':a[0].indexOf('MVHR')>=0?'KMS Mech Ltd':'P Tech');
  var ans='',cite='';
- if(/interval|how often|service|frequenc|maintain/.test(q)){ var p=PPM.filter(function(t){return a[0].toLowerCase().indexOf(t[0].toLowerCase().split(' ')[0])>=0;})[0]; ans=p?('Service interval for this asset: '+p[2]+' ('+p[4]+').'):'Service intervals are in the PPM calendar and the O&M manual maintenance section.'; cite='PPM schedule · O&M manual §4 Maintenance'; }
- else if(/filter/.test(q)){ ans='Filter type and change interval are in the O&M manual; MVHR filters are serviced annually.'; cite='O&M manual §4 Maintenance'; }
- else if(/isolat|turn off|switch off|shut|stop/.test(q)){ ans='Isolate at the local switch/valve, then at the panel. Full steps are in the O&M operation section.'; cite='O&M manual §2 Operation'; }
- else if(/emergency|fire|999|fault/.test(q)){ ans='In an emergency call 999. For a life-safety fault, isolate if safe and report immediately — it escalates to the Building Safety Manager.'; cite='Fire strategy & emergency procedure'; }
- else if(/warrant/.test(q)){ ans='Warranty details are on the record above — installer and expiry. Warranty items go back to the installer, not a paid contractor.'; cite='Handover / warranty register'; }
- else if(/serial|model|make|spec/.test(q)){ ans='Make/model: '+(a[4]||'see record')+'. The serial is on the asset record above.'; cite='Asset record · data sheet'; }
- else { out.innerHTML='<div class="sub" style="padding:8px 0">I can’t find that in this asset’s documents. Ask the maintaining contractor, or open the full O&M manual.</div>'; return; }
- out.innerHTML='<div style="background:#eef5ff;border:1px solid #cfe0f5;border-radius:9px;padding:10px 12px;font-size:13px;margin-top:6px"><b>Host:</b> '+ans+'<div class="sub" style="margin-top:5px">Source: '+cite+'</div></div>';
+ if(/interval|how often|service|frequenc|maintain/.test(q)){ var p=ppmForAsset(a); if(p){ ans='Recorded schedule: "'+p[1]+'" — '+p[2].toLowerCase()+' ('+p[4]+'), carried out by '+p[3]+'.'; cite='PPM schedule'; } else { ans='I don’t have a service interval recorded against this asset. It’s set in this asset’s O&M manual, or '+ct+' (the maintaining contractor) can confirm it.'; cite='Asset record'; } }
+ else if(/who|contractor|maintain|responsible/.test(q)){ ans='The maintaining contractor for this asset is '+ct+'. They hold the service contract and upload each certificate.'; cite='Asset record · maintaining contractor'; }
+ else if(/where|location|which (block|floor)/.test(q)){ ans='Location on the register: '+(a[2]||'see record')+'.'; cite='Asset record · location'; }
+ else if(/how many|count|quantity|number of/.test(q)){ ans=(a[3]!=null?('There are '+a[3].toLocaleString('en-GB')+' of this asset recorded'+(a[2]?' at '+a[2]:'')+'.'):'The count for this asset is held by survey and isn’t a fixed figure on the record.'); cite='Asset register'; }
+ else if(/serial|model|make|spec/.test(q)){ ans=(a[4]?('Make / model: '+a[4]+'. The serial and data sheet are on the record above.'):'I don’t have a make or model recorded for this asset — it’s on the data sheet in the O&M pack.'); cite='Asset record · data sheet'; }
+ else if(/warrant/.test(q)){ ans='Warranty is shown on the record above (installer and expiry). Warranty items go back to the installer, not a paid contractor.'; cite='Asset record · warranty'; }
+ else if(/emergency|999/.test(q)){ ans='In an emergency call 999. For a life-safety fault, make safe if you can do so safely and report it straight away — it escalates to the Building Safety Manager.'; cite='Fire strategy & emergency procedure'; }
+ else if(/isolat|turn off|switch off|shut|stop/.test(q)){ ans='The isolation steps for this asset are in its O&M manual. If it affects a life-safety system, isolate only with the Building Safety Manager’s agreement and log it.'; cite='Asset O&M manual'; }
+ else { out.innerHTML='<div class="sub" style="padding:8px 0">I can’t find that in this asset’s record. '+esc(ct)+' (the maintaining contractor) or the O&M manual will have it — I only answer from what’s recorded against the asset.</div>'; return; }
+ out.innerHTML='<div style="background:#eef5ff;border:1px solid #cfe0f5;border-radius:9px;padding:10px 12px;font-size:13px;margin-top:6px"><b>Host:</b> '+esc(ans)+'<div class="sub" style="margin-top:5px">Source: '+esc(cite)+'</div></div>';
 }
 
 /* ---------------- QR CODES & FORMS ---------------- */
@@ -1004,7 +1061,7 @@ function vQR(){
   ['📋','Contractor sign-in','Scan at reception to sign in — ID, RAMS, insurance, permit and keys. Required before any asset can be scanned.',QRS.contractor,'contractor'],
   ['🛠️','Resident fault report','Posted in every communal area — opens a fault form for that exact location so residents report repairs in seconds.',QRS.fault,'fault'],
   ['✅','Staff checks','Weekly &amp; monthly checks — fire alarm call points, AOV operation, emergency lighting, generator run, fire doors.',QRS.check,'check']
- ].map(function(p){return '<div class="qr-card"><div style="font-size:22px">'+p[0]+'</div><h3>'+p[1]+'</h3><div class="d">'+p[2]+'</div>'+(p[3]?'<img src="'+p[3]+'" alt="QR">':'<div class="d">QR</div>')+'<div class="qr-open" onclick="location.href=\'angelway.html?form='+p[4]+'\'">▶ Open &amp; test form</div></div>';}).join('');
+ ].map(function(p){return '<div class="qr-card"><div style="font-size:22px">'+p[0]+'</div><h3>'+p[1]+'</h3><div class="d">'+p[2]+'</div>'+(p[3]?'<img src="'+p[3]+'" alt="QR">':'<div class="d">QR</div>')+'<div class="qr-open" onclick="showForm(\''+p[4]+'\')">▶ Open &amp; test form</div></div>';}).join('');
  var tags=[['Reception desk','AW-RC-001',QRS.reception],['Plant room','AW-PL-014',QRS.plant],['Riser cupboard','AW-RS-032',QRS.riser],['Roof access','AW-RF-007',QRS.roof],['Tank room','AW-TK-002',QRS.tank],['Generator room','AW-GN-001',QRS.generator],['Switch room (UKPS)','AW-SW-001',QRS.switch]]
   .map(function(t){return '<div class="tag"><div class="hd"><span>ANGEL WAY</span><span>HosPRO</span></div><div class="bd">'+(t[2]?'<img src="'+t[2]+'" alt="QR">':'')+'<div class="id">'+t[1]+'</div><div class="loc">'+esc(t[0])+'</div></div></div>';}).join('');
  return '<div class="eyebrow">QR codes &amp; forms</div><h1 class="pg">QR codes &amp; forms</h1>'+
@@ -1024,7 +1081,9 @@ function showForm(type,params){ $('login').style.display='none'; $('app').style.
  else if(type==='check') body.innerHTML=fmCheck();
  else if(type==='asset') body.innerHTML=fmAsset(loc);
  else body.innerHTML=fmContractor(loc);
+ window.scrollTo(0,0);
 }
+function backFromForm(){ $('formscreen').style.display='none'; var logged=false; try{logged=!!localStorage.getItem('aw_session');}catch(e){} if(logged){ enterApp(); } else { $('login').style.display='flex'; } }
 function locLabel(l){ if(!l) return ''; return l.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}); }
 function fmContractor(loc){ return '<div class="fs-card"><h2>Contractor sign-in</h2><div class="sub">Angel Way, Romford'+(loc?' · '+esc(locLabel(loc)):'')+' · checked against the approved register</div>'+
   '<div class="fs-f"><label>Contractor (approved register)</label><select id="f1">'+OPT_CON+'</select></div>'+
@@ -1041,7 +1100,7 @@ function fmConSubmit(){ var v=($('f1')&&$('f1').value)||''; var ind=$('f7')&&$('
   if(st!=='Approved'){ fmRefuse((name==='OTHER'?'This company is not on the approved register.':name+' is marked '+String(st).toLowerCase()+'.')+' Sign-in refused — insurance, accreditation or RAMS is not valid. Contact Winslow before attending.'); return; }
   if(!ind){ fmRefuse('You must confirm the site induction (FRA and asbestos information) before signing in.'); return; }
   fmSubmit('Signed in','Scan the QR code at each asset as you work. You cannot sign out until every booked asset has a result and every permit is closed. You will be flagged to reception if you are still on site after your expected finish time.'); }
-function fmRefuse(msg){ $('fs-body').innerHTML='<div class="fs-card"><div class="fs-ok"><div class="big" style="color:#c0392b">✕</div><div class="t">Sign-in refused</div><div class="d">'+esc(msg)+'</div><div class="fs-link" onclick="location.href=\'angelway.html\'">← Back</div></div></div>'; }
+function fmRefuse(msg){ $('fs-body').innerHTML='<div class="fs-card"><div class="fs-ok"><div class="big" style="color:#c0392b">✕</div><div class="t">Sign-in refused</div><div class="d">'+esc(msg)+'</div><div class="fs-link" onclick="backFromForm()">← Back</div></div></div>'; }
 function fmFault(loc){ return '<div class="fs-card"><h2>Report a repair</h2><div class="sub">Angel Way'+(loc?' · '+esc(locLabel(loc)):'')+' · tell us what\'s wrong and we\'ll sort it</div>'+
   '<div class="fs-f"><label>Block</label><select id="f1">'+OPT_BLOCK+'<option>Communal / car park</option></select></div>'+
   '<div class="fs-f"><label>Flat / location</label><input id="f2" placeholder="e.g. Flat 14-07, or corridor level 3"></div>'+
@@ -1063,7 +1122,7 @@ function fmAsset(loc){ return '<div class="fs-card"><h2>Asset scan'+(loc?' · '+
   '<div class="fs-f"><label>Before / after photos</label><input type="file" accept="image/*" multiple></div>'+
   '<div class="fs-f"><label>Certificate (PDF)</label><input type="file" accept="application/pdf"></div>'+
   '<button class="fs-btn" onclick="fmSubmit(\'Result recorded\',\'Entry scan logged for this restricted area. The next due date rolls forward only once evidence is uploaded.\')">Record result →</button></div>'; }
-function fmSubmit(title,msg){ $('fs-body').innerHTML='<div class="fs-card"><div class="fs-ok"><div class="big">✓</div><div class="t">'+esc(title)+'</div><div class="d">'+msg+'</div><div class="fs-link" onclick="location.href=\'angelway.html\'">← Back to platform</div></div></div>'; }
+function fmSubmit(title,msg){ $('fs-body').innerHTML='<div class="fs-card"><div class="fs-ok"><div class="big">✓</div><div class="t">'+esc(title)+'</div><div class="d">'+msg+'</div><div class="fs-link" onclick="backFromForm()">← Back to platform</div></div></div>'; }
 
 /* on load: open a self-service form if ?form= is present, else set up the login */
 (function(){ try{ var p=new URLSearchParams(location.search); var f=p.get('form'); if(f){ lgInit(); showForm(f,p); return; } }catch(e){} lgInit(); })();
