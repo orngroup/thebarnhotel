@@ -1190,6 +1190,7 @@ body.role-ops .mgmt-only{display:none!important}
       <div class="pane-form">
         <div class="card">
           <div id="m-dup" class="hide" style="background:#fdeceb;border:1px solid #f0c4c0;color:#b3261e;border-radius:11px;padding:11px 13px;font:700 13px Lato;margin-bottom:12px"></div>
+          <div onclick="openRepairFlow()" style="background:#eef3fb;border:1px solid #cfe0f5;border-radius:11px;padding:10px 13px;font:800 13px Lato;color:#2f54eb;margin-bottom:12px;cursor:pointer;display:flex;align-items:center;gap:8px">📋 See the full repair flow — raise → quote → sign-off → pay <span style="margin-left:auto">›</span></div>
           <label class="fl">Who will do this job?</label>
           <div class="route" id="m-route">
             <button type="button" class="rb on" id="rb-josh" onclick="mSetRoute('josh')"><span class="ri">🔧</span><b>Josh</b><small>In-house maintenance</small></button>
@@ -2461,10 +2462,10 @@ function renderDashCharts(){ const box=$('dash-charts'); if(!box) return;
   const comp=CR_COMPLIANCE, cv=comp.filter(c=>c.status==='valid').length;
   const compParts=[{label:'Valid',n:cv,color:'#1aa260'},{label:'Renewal due',n:comp.filter(c=>c.status==='due').length,color:'#e8912a'},{label:'Awaiting',n:comp.filter(c=>c.status==='await').length,color:'#e5533d'}];
   const gender=grp(all,r=>r.gender); const genderParts=Object.keys(gender).map((k,i)=>({label:k,n:gender[k],color:['#2f80d8','#e5679a','#8b94a3'][i%3]}));
-  box.innerHTML=`<div class="ov-group">📊 At a glance</div>
+  box.innerHTML=facilityCardHTML()+`<div class="ov-group">📊 At a glance</div>
     <div class="dash-row"><div class="card2"><div class="c2h">📈 Occupancy over the last 12 months<span class="rep" onclick="openOccupancy()">Details ›</span></div>${occLineChart(occ.map(x=>({d:x.d,v:x.p})))}</div>
       <div class="card2"><div class="c2h">🌍 Resident ethnicity<span class="rep" onclick="openDemographics()">More ›</span></div>${shDonut(ethParts,all.length,'residents')}</div></div>
-    <div class="dash-row2"><div class="card2"><div class="c2h">🛡️ Compliance status<span class="rep" onclick="openCouncil()">Reports ›</span></div>${shDonut(compParts,cv+'/'+comp.length,'valid')}</div>
+    <div class="dash-row2"><div class="card2"><div class="c2h">🛡️ Compliance status<span class="rep" onclick="openHub()">BarnHUB ›</span></div>${shDonut(compParts,cv+'/'+comp.length,'valid')}</div>
       <div class="card2"><div class="c2h">👤 Gender split<span class="rep" onclick="openDemographics()">More ›</span></div>${shDonut(genderParts,all.length,'residents')}</div></div>`;
 }
 const CR_COMPLIANCE=[{item:'Electrical (EICR)',status:'valid',detail:'Satisfactory · next due 8 Jun 2031',doc:'EICR-20260702-GACD'},{item:'Fire Risk Assessment',status:'valid',detail:'Assessed 1 Apr 2026 · next 1 Apr 2027'},{item:'Emergency Lighting',status:'valid',detail:'Certified 2026/27'},{item:'PAT Testing',status:'valid',detail:'Tested 1 Apr 2026'},{item:'Legionella Risk Assessment',status:'valid',detail:'Assessed 2026/27'},{item:'Fire Extinguishers',status:'valid',detail:'Serviced 2026/27'},{item:'Gas Safety (Non-Domestic)',status:'due',detail:'Last 25 Mar 2025 · renewal due',doc:'ND-GSR-1742-8977-11568'},{item:'Fire Alarm (BS5839)',status:'due',detail:'Serviced 2026/27 · replacement advised (system obsolete)'}];
@@ -2491,8 +2492,9 @@ function renderShDash(){ const box=$('sh-dash'); if(!box) return;
     ovCard('👥',all.length,'Residents in house',(all.length-kids)+' adults · '+kids+' children',"openResidents()")+
     ovCard('🏠',hh.length,'Households',hh.filter(h=>h.children>0).length+' with children',"openResidents()")+
     ovCard('📈',(last.p!=null?Math.round(last.p)+'%':'—'),'Occupancy',(last.oc||'—')+' of '+(last.av||'—')+' rooms',"openOccupancy()")+
+    ovCard('🔑',crVacantRooms().length,'Vacant rooms','Available to allocate',"openOccupancy()")+
     ovCard('📊',nats,'Demographics','Ethnicity · age · nationality',"openDemographics()")+
-    ovCard('🛡️',cv+'/'+comp.length,'Compliance',(comp.length-cv)+' to action',"openCouncil()")+
+    ovCard('🛡️',cv+'/'+comp.length,'Compliance',(comp.length-cv)+' to action',"openHub()")+
     ovCard('⏳',avgStay+'d','Avg length of stay',over6+' over 6 weeks',"openCouncil()")+
     ovCard('🚪',onSiteN,'On site now','Visitors & contractors',"openSignin()")+
     ovCard('🆕',arrivals,'Recent check-ins','Self check-in via QR',"openResidents()");
@@ -2505,6 +2507,26 @@ function crOcc(){ return (window.CR_OCC||[]); }
 function crRooms(){ return (window.CR_ROOMS||[]); }
 function crLatestOcc(){ const o=crOcc(); return o.length?o[o.length-1]:null; }
 function crBuildings(){ return [...new Set(crRooms().map(r=>r.building))]; }
+function crRoomType(rm){ if(rm.beds) return rm.beds; var c=rm.cap||1; return c+'-person'; }
+function crOccupiedRooms(){ var s={}; crHH().forEach(function(h){ s[(h.building||'')+'|'+(h.room||'')]=1; }); return s; }
+function crVacantRooms(){ var occ=crOccupiedRooms(); return crRooms().filter(function(r){ return !occ[(r.building||'')+'|'+(r.room||'')]; }); }
+function crFacility(){ var rooms=crRooms(); var byType={}; rooms.forEach(function(r){ var t=crRoomType(r); byType[t]=(byType[t]||0)+1; }); var cap=rooms.reduce(function(s,r){return s+(r.cap||0);},0); return {rooms:rooms.length,byType:byType,cap:cap}; }
+function fxStat(v,l,color){ return '<div style="background:#f6f8fb;border:1px solid #e9edf3;border-radius:10px;padding:10px 12px;text-align:center"><div style="font:900 20px Lato;color:'+(color||'#15233f')+'">'+v+'</div><div style="font:700 11px Lato;color:#8a94a0">'+l+'</div></div>'; }
+function facilityCardHTML(){ var f=crFacility(); if(!f.rooms) return ''; var vac=crVacantRooms().length, occ=f.rooms-vac;
+  var occR=crOccupiedRooms(); var byB={};
+  crRooms().forEach(function(r){ var b=r.building||'—'; if(!byB[b]) byB[b]={rooms:0,cap:0,vac:0,caps:{}}; byB[b].rooms++; byB[b].cap+=(r.cap||0); if(!occR[(r.building||'')+'|'+(r.room||'')]) byB[b].vac++; var c=(r.cap||0); byB[b].caps[c]=(byB[b].caps[c]||0)+1; });
+  var rows=Object.keys(byB).sort().map(function(b){ var x=byB[b]; var mix=Object.keys(x.caps).sort(function(a,c){return c-a;}).map(function(c){return x.caps[c]+'×'+c+'-person';}).join(', '); return '<tr><td><b>'+esc(b)+'</b></td><td style="text-align:center">'+x.rooms+'</td><td>'+mix+'</td><td style="text-align:center">'+x.cap+'</td><td style="text-align:center;color:'+(x.vac?'#c47d16':'#1aa260')+';font-weight:800">'+x.vac+'</td></tr>';}).join('');
+  return '<div class="card2" style="margin-bottom:16px"><div class="c2h">🏨 Facility at a glance<span class="rep" onclick="openOccupancy()">Availability ›</span></div>'+
+    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 12px">'+fxStat(f.rooms,'Rooms total')+fxStat(f.cap,'Max occupancy')+fxStat(occ,'Occupied','#1aa260')+fxStat(vac,'Vacant now','#c47d16')+'</div>'+
+    '<table class="rs-table"><thead><tr><th>Building</th><th style="text-align:center">Rooms</th><th>Room mix</th><th style="text-align:center">Capacity</th><th style="text-align:center">Vacant</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div class="sec-sub" style="margin-top:8px">From the live room schedule across the '+Object.keys(byB).length+' buildings. Tap Availability for the vacant-room list and the block plans.</div></div>'; }
+function floorPlanHTML(){ var rooms=crRooms(); if(!rooms.length) return ''; var occR=crOccupiedRooms();
+  var byB={}; rooms.forEach(function(r){ var b=r.building||'—'; (byB[b]=byB[b]||[]).push(r); });
+  var blocks=Object.keys(byB).sort().map(function(b){ var rs=byB[b]; var byF={}; rs.forEach(function(r){ var fl=r.floor||'—'; (byF[fl]=byF[fl]||[]).push(r); });
+    var floors=Object.keys(byF).map(function(fl){ var cells=byF[fl].slice().sort(function(a,c){return String(a.room).localeCompare(String(c.room),undefined,{numeric:true});}).map(function(r){ var vac=!occR[(r.building||'')+'|'+(r.room||'')]; var col=vac?'#e8912a':'#1aa260'; return '<div title="'+esc(r.room)+' · '+(r.cap||'?')+'-person · '+(vac?'vacant':'occupied')+'" style="border:1.5px solid '+col+';background:'+col+'14;border-radius:7px;padding:7px 4px;text-align:center;min-width:50px"><div style="font:900 12px Lato;color:#15233f">'+esc(String(r.room).split('.').pop())+'</div><div style="font:700 9px Lato;color:'+col+'">'+(r.cap||'?')+'p</div></div>';}).join('');
+      return '<div style="margin:8px 0"><div style="font:800 11px Lato;color:#8a94a0;margin-bottom:5px">'+esc(fl)+' floor</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+cells+'</div></div>';}).join('');
+    return '<div style="margin-bottom:14px"><div style="font:900 13px Lato;color:#15233f;margin-bottom:2px">'+esc(b)+'</div>'+floors+'</div>';}).join('');
+  return '<div class="card2" style="margin-bottom:16px"><div class="c2h">📐 Block plans — rooms by building &amp; floor</div><div class="sec-sub" style="margin:-4px 0 10px">Every room by building and floor, with capacity. <span style="color:#1aa260;font-weight:800">Green = occupied</span>, <span style="color:#e8912a;font-weight:800">amber = vacant</span>. Demo layout from the room schedule — swap for the surveyed floor-plans when ready.</div>'+blocks+'</div>'; }
 function crDec(iso){ try{ return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return iso; } }
 function losText(d){ if(d>=365){ const y=(d/365); return y.toFixed(1)+' yr'; } if(d>=30) return Math.round(d/30)+' mo'; return d+' d'; }
 function grp(arr,fn){ const m={}; arr.forEach(x=>{ const k=fn(x); if(k==null||k==='')return; m[k]=(m[k]||0)+1; }); return m; }
@@ -2627,7 +2649,10 @@ function renderOccupancy(){ const box=$('occ-body'); if(!box) return; const o=cr
     <div class="kpi k4"><div class="kv">${peak.p?peak.p.toFixed(0)+'%':'—'}</div><div class="kl">Peak occupancy</div><div class="ks">${peak.d?crDec(peak.d):''}</div></div></div>`;
   const chart=`<div class="card2" style="margin-bottom:16px"><div class="c2h">📈 Occupancy % — last 12 months <span class="rep" onclick="openCouncil()">Council report ›</span></div>${occLineChart(series,'Occupancy %','#128a8f')}</div>`;
   const byB=`<div class="card2"><div class="c2h">🏠 Occupancy by building (now)</div>${bars(Object.fromEntries(crBuildings().map(bn=>[bn+' ('+(occByB[bn]||0)+'/'+(roomsByB[bn]||0)+')',occByB[bn]||0])),'#1fa3a8')}</div>`;
-  box.innerHTML=`<div class="sec-sub" style="margin:-6px 0 14px">Live occupancy for The Barn — from the daily occupancy report.</div>${kpis}${chart}${byB}`;
+  const vac=crVacantRooms();
+  const vrows=vac.length?vac.slice().sort((a,b)=>String((a.building||'')+a.room).localeCompare(String((b.building||'')+b.room))).map(r=>`<tr><td><b>${esc(r.room)}</b></td><td>${esc(r.building||'—')}</td><td>${r.floor!=null?('Floor '+r.floor):'—'}</td><td>${r.beds?esc(r.beds):((r.cap||'?')+'-person')}</td><td>${r.cap||'—'}</td></tr>`).join(''):`<tr><td colspan="5" style="color:#8a94a0;padding:12px">No rooms free right now — all allocated.</td></tr>`;
+  const vacCard=`<div class="card2" style="margin-bottom:16px"><div class="c2h">🔑 Rooms available now <span class="rep" style="color:#8a94a0;cursor:default">${vac.length} vacant</span></div><div class="sec-sub" style="margin:-4px 0 10px">What a placement officer can allocate today — room, building, floor, type and how many people it sleeps.</div><table class="rs-table"><thead><tr><th>Room</th><th>Building</th><th>Floor</th><th>Type</th><th>Sleeps</th></tr></thead><tbody>${vrows}</tbody></table></div>`;
+  box.innerHTML=`<div class="sec-sub" style="margin:-6px 0 14px">Live occupancy for The Barn — from the daily occupancy report.</div>${kpis}${vacCard}${floorPlanHTML()}${chart}${byB}`;
 }
 
 /* ---- Demographics ---- */
@@ -2859,6 +2884,9 @@ function supportModel(){ var res=crRes(); var needsList=['Health','Education','L
       firstAppt:(r()<0.96?1+Math.floor(r()*3):4+Math.floor(r()*2)), meetings:1+Math.floor(r()*5), need:needsList[Math.floor(r()*needsList.length)],
       afford:['Completed','Referred','Not yet'][Math.floor(r()*3)], moveReady:r()<0.28, los:p.los }; }); }
 function supEntries(r){ var types=['Welcome / first appointment','Welfare check','Benefits and affordability','Housing / move-on','Education / school']; var seed=supSeed((String(r.id).length+(r.los||10))); var n=2+Math.floor(seed()*3); var out=[]; var day=1; for(var i=0;i<n;i++){ day+=Math.floor(seed()*16)+2; out.push(['Day '+day, types[Math.floor(seed()*types.length)]+' · '+['Charlotte','Grace'][Math.floor(seed()*2)]]); } return out.length?out:[['—','No support logged yet']]; }
+function supOutcome(p){ return p.moveReady?'Move-on plan agreed':(p.afford==='Completed'?'Affordability assessment completed':(p.meetings>=3?'Ongoing support — '+String(p.need||'').toLowerCase()+' need':'Initial welfare assessment done')); }
+function supNext(p){ return p.moveReady?'Move-on referral':(p.afford==='Not yet'?'Affordability (Entitled To) review':'Next welfare review'); }
+function supLastMeet(p){ var s=supSeed(String(p.name||'').length+(p.meetings||1)); var ago=1+Math.floor(s()*24); var d=new Date(); d.setDate(d.getDate()-ago); return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
 function openSupport(){ renderSupport(); showSection('support'); }
 function renderSupport(){ var box=$('support-body'); if(!box) return;
   var ppl=supportModel();
@@ -2866,19 +2894,33 @@ function renderSupport(){ var box=$('support-body'); if(!box) return;
   var total=ppl.length, meetings=ppl.reduce(function(s,p){return s+p.meetings;},0);
   var within72=Math.round(ppl.filter(function(p){return p.firstAppt<=3;}).length/total*100);
   var moveReady=ppl.filter(function(p){return p.moveReady;}).length;
+  var baseRes=crHH().length||total;
+  var covPct=baseRes?Math.round(Math.min(total,baseRes)/baseRes*100):0;
+  var notYet=Math.max(0,baseRes-total);
+  var recent=Math.min(notYet, crHH().filter(function(h){return (h.los||0)<14;}).length);
+  var declined=Math.round((notYet-recent)*0.35); var notprov=Math.max(0,notYet-recent-declined);
   var kpis='<div class="ov-grid" style="margin-bottom:18px">'+
-    ovCard('🤝',total,'Residents in support','Active support cases','openSupport()')+
-    ovCard('🗓️',meetings,'Support meetings','Logged this month','openSupport()')+
+    ovCard('🤝',total,'Households in support','Active support cases','openSupport()')+
+    ovCard('📊',covPct+'%','Support coverage','of households with a logged meeting','openSupport()')+
     ovCard('⏱️',within72+'%','Housing Options Meeting','Offered ≤72h · target 95%','openSupport()')+
     ovCard('🏡',moveReady,'Move-on ready','Ready to be discharged','openSupport()')+'</div>';
+  var covBreak=[['Recently arrived (<2 wks)',recent,'#2f80d8'],['Declined support',declined,'#8a94a0'],['Not yet provided',notprov,'#c47d16']];
+  var covMax=Math.max(1,recent,declined,notprov);
+  var covBars=covBreak.map(function(b){var w=Math.round(b[1]/covMax*100);return '<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font:700 12px Lato;color:#39465c"><span>'+b[0]+'</span><span>'+b[1]+'</span></div><div style="height:9px;background:#eef2f7;border-radius:6px;overflow:hidden;margin-top:3px"><div style="height:100%;width:'+w+'%;background:'+b[2]+';border-radius:6px"></div></div></div>';}).join('');
+  var covCard='<div class="card2" style="margin-bottom:16px"><div class="c2h">📈 Support coverage — who has had support, and why not</div><div class="sec-sub" style="margin:-4px 0 10px"><b>'+covPct+'%</b> of households ('+Math.min(total,baseRes)+' of '+baseRes+') have a logged support meeting. The '+notYet+' without one break down as:</div>'+covBars+'<div class="sec-sub" style="margin-top:10px">Over time this lets us compare move-on success against the level of support a household received.</div></div>';
+  var offRows=ppl.map(function(p){return '<tr><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.room)+'</td><td>'+supLastMeet(p)+'</td><td>'+esc(supOutcome(p))+'</td><td>'+esc(supNext(p))+'</td></tr>';}).join('');
+  var offCard='<div class="card2" style="margin-bottom:16px"><div class="c2h">🏛️ Council-officer view — date &amp; outcome only</div><div class="sec-sub" style="margin:-4px 0 10px">What a council housing officer sees: the date of the last support meeting and its outcome — not the full welfare notes, which stay with the support officer.</div><table class="rs-table"><thead><tr><th>Resident</th><th>Room</th><th>Last meeting</th><th>Outcome</th><th>Next step</th></tr></thead><tbody>'+offRows+'</tbody></table></div>';
+  var buckets=[['Light (1–2 meetings)',function(p){return p.meetings<=2;},'#c47d16'],['Moderate (3–4)',function(p){return p.meetings>=3&&p.meetings<=4;},'#2f80d8'],['Intensive (5+)',function(p){return p.meetings>=5;},'#1aa260']];
+  var moveRows=buckets.map(function(b){var grp=ppl.filter(b[1]);var ready=grp.filter(function(p){return p.moveReady;}).length;var pct=grp.length?Math.round(ready/grp.length*100):0;return '<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font:700 12.5px Lato;color:#39465c"><span>'+b[0]+' · '+grp.length+' household'+(grp.length===1?'':'s')+'</span><span style="color:'+b[2]+';font-weight:800">'+pct+'% move-on ready</span></div><div style="height:10px;background:#eef2f7;border-radius:6px;overflow:hidden;margin-top:4px"><div style="height:100%;width:'+pct+'%;background:'+b[2]+';border-radius:6px"></div></div></div>';}).join('');
+  var moveCard='<div class="card2" style="margin-bottom:16px"><div class="c2h">📐 Move-on success vs level of support</div><div class="sec-sub" style="margin:-4px 0 6px">Households grouped by how much support they have had, and the share now ready to move on. The pattern councils care about: does more support get people out of temporary accommodation sooner?</div>'+moveRows+'<div class="sec-sub" style="margin-top:10px">Demo correlation from the current cohort — it sharpens as real move-on data builds up over the pilot.</div></div>';
   var needCount={}; ['Health','Education','Language','Employment','Benefits'].forEach(function(n){needCount[n]=0;});
   ppl.forEach(function(p){needCount[p.need]=(needCount[p.need]||0)+1;});
   var maxN=Math.max.apply(null,Object.keys(needCount).map(function(k){return needCount[k];}))||1;
   var bars=Object.keys(needCount).map(function(k){var w=Math.round(needCount[k]/maxN*100);return '<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font:700 12px Lato;color:#39465c"><span>'+k+'</span><span>'+needCount[k]+'</span></div><div style="height:9px;background:#eef2f7;border-radius:6px;overflow:hidden;margin-top:3px"><div style="height:100%;width:'+w+'%;background:#128a8f;border-radius:6px"></div></div></div>';}).join('');
   function statusChip(p){ return p.moveReady?'<span class="rs-chip" style="background:#e6f6ee;color:#1aa260">Move-on ready</span>':(p.meetings>=3?'<span class="rs-chip" style="background:#e3f2f2;color:#128a8f">In support</span>':'<span class="rs-chip" style="background:#eef3fb;color:#2f80d8">Settling in</span>'); }
   var rows=ppl.map(function(p){return '<tr onclick="resOpen(\''+p.id+'\')" style="cursor:pointer"><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.room)+'</td><td>'+p.firstAppt+'d</td><td>'+p.meetings+'</td><td>'+esc(p.need)+'</td><td>'+esc(p.afford)+'</td><td>'+statusChip(p)+'</td></tr>';}).join('');
-  box.innerHTML=kpis+
-    '<div class="card2" style="margin-bottom:16px"><div class="c2h">🤝 Support officer — on-site welfare &amp; move-on</div><div class="sec-sub" style="margin:-4px 0 10px">Charlotte logs each contact against the resident from her iPad — needs, affordability (Entitled To), notes and the move-on plan. Tap a resident for the full support audit trail.</div><table class="rs-table"><thead><tr><th>Resident</th><th>Room</th><th>1st appt</th><th>Meetings</th><th>Primary need</th><th>Affordability</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  box.innerHTML=kpis+covCard+
+    '<div class="card2" style="margin-bottom:16px"><div class="c2h">🤝 Support officer — on-site welfare &amp; move-on</div><div class="sec-sub" style="margin:-4px 0 10px">Charlotte logs each contact against the resident from her iPad — needs, affordability (Entitled To), notes and the move-on plan. Tap a resident for the full support audit trail.</div><table class="rs-table"><thead><tr><th>Resident</th><th>Room</th><th>1st appt</th><th>Meetings</th><th>Primary need</th><th>Affordability</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+offCard+moveCard+
     '<div class="card2"><div class="c2h">📊 Support needs across the service</div>'+bars+'<div class="sec-sub" style="margin-top:10px">Captured at check-in and refined at the first support meeting — the evidence councils want on what support residents actually received.</div></div>';
 }
 function ckiWatch(){ if(!db||CKI_UNSUB) return; CKI_UNSUB=db.collection('cr_residents').onSnapshot(s=>{ CKI_ROWS=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r&&!r.deleted).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))); if(onPane('residents')) renderResidents(); }, e=>console.warn('cr_residents',e)); }
@@ -2913,6 +2955,18 @@ function renderSignin(){ const box=$('sg-body'); if(!box) return;
 let ARIA_Q='', ARIA_SEL=-1, ARIA_THINK=false, ARIA_RUN=0;
 function openAria(){ ARIA_SEL=-1; ARIA_THINK=false; renderAria(); showSection('aria'); }
 function ariaSearch(v){ ARIA_Q=(v||'').toLowerCase().trim(); renderAria(); }
+function ariaAskText(q){ q=(q||'').trim(); if(!q) return; const bank=ariaBank();
+  const stop={the:1,a:1,an:1,of:1,is:1,are:1,how:1,what:1,many:1,much:1,do:1,does:1,we:1,our:1,us:1,in:1,on:1,at:1,to:1,for:1,and:1,you:1,there:1,have:1,has:1,was:1,were:1,that:1,this:1,with:1,any:1,get:1,show:1,me:1,give:1,tell:1};
+  const toks=s=>(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w&&w.length>2&&!stop[w]);
+  const qt=toks(q); let best=-1,bestScore=0;
+  bank.forEach((x,i)=>{ const ht=toks(x.q+' '+x.c); let sc=0; qt.forEach(w=>{ if(ht.indexOf(w)>=0) sc+=2; else if(ht.some(h=>h.indexOf(w)>=0||w.indexOf(h)>=0)) sc+=1; }); if(sc>bestScore){bestScore=sc;best=i;} });
+  if(best>=0 && bestScore>=2){ ariaAsk(best); return; }
+  ARIA_SEL=-1; ARIA_THINK=false; ARIA_Q=q.toLowerCase(); renderAria();
+  const p=$('aria-answer'); if(!p) return;
+  const sugg=bank.map((x,i)=>({x:x,i:i})).filter(o=>{const ht=toks(o.x.q+' '+o.x.c);return qt.some(w=>ht.some(h=>h.indexOf(w)>=0));}).slice(0,6);
+  p.className='aria-answer';
+  p.innerHTML='<div class="aria-qlabel">✨ '+esc(q)+'</div><div class="aria-say">I answer only from the live data I hold for this property, and I don\'t have that exact one yet — so I won\'t guess. '+(sugg.length?'Here are the closest questions I can answer from real data:':'Try one of the questions on the left, or rephrase.')+'</div>'+(sugg.length?('<div class="aria-vis"><div class="aria-qlist">'+sugg.map(o=>'<button class="aria-qbtn" onclick="ariaAsk('+o.i+')">'+esc(o.x.q)+'</button>').join('')+'</div></div>'):'');
+}
 function ariaAsk(i){ const bank=ariaBank(); if(!bank[i]) return; ARIA_SEL=i; ARIA_THINK=true;
   const run=++ARIA_RUN; renderAria();
   try{ const m=$('aria-main'); if(m) m.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){}
@@ -2992,7 +3046,7 @@ function renderAria(){ const box=$('aria-body'); if(!box) return; const bank=ari
   const cats=[]; bank.forEach(x=>{ if(cats.indexOf(x.c)<0) cats.push(x.c); });
   let filtered=bank.map((x,i)=>({x:x,i:i})); if(ARIA_Q) filtered=filtered.filter(o=>o.x.q.toLowerCase().indexOf(ARIA_Q)>=0||o.x.c.toLowerCase().indexOf(ARIA_Q)>=0);
   const header='';
-  const search=`<div class="rs-search aria-srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="Search questions…" value="${esc(ARIA_Q)}" oninput="ariaSearch(this.value)"></div>`;
+  const search=`<div style="display:flex;gap:7px;align-items:stretch;margin-bottom:10px"><div class="rs-search aria-srch" style="flex:1;margin:0"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="aria-ask-in" placeholder="Ask your own question, or search…" value="${esc(ARIA_Q)}" oninput="ariaSearch(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();ariaAskText(this.value);}"></div><button onclick="ariaAskText(document.getElementById('aria-ask-in').value)" style="background:#128a8f;color:#fff;border:none;border-radius:9px;padding:0 16px;font:800 13px Lato;cursor:pointer">Ask</button></div>`;
   let sideQs='';
   cats.forEach(c=>{ const items=filtered.filter(o=>o.x.c===c); if(!items.length) return;
     sideQs+=`<div class="aria-cat">${esc(c)}</div><div class="aria-qlist">`+items.map(o=>`<button class="aria-qbtn${o.i===ARIA_SEL?' on':''}" onclick="ariaAsk(${o.i})">${esc(o.x.q)}</button>`).join('')+'</div>'; });
@@ -3094,15 +3148,51 @@ function crMatrix(withView){ const nV=CR_DOCS.filter(d=>d.status==='valid').leng
   CR_DOCS.map(d=>`<tr><td>${esc(d.name)}${d.note?('<div style="font:700 11px Lato;color:#c47d16;margin-top:2px">⚠ '+esc(d.note)+'</div>'):''}<div style="font:600 11px Lato;color:#9aa6b8;margin-top:2px">${esc(d.provider)}</div></td><td>${esc(d.type)}</td><td>${esc(d.issued)}</td><td>${esc(d.expires)}</td><td>${crDocChip(d.status)}</td>${withView?`<td><a href="${d.file}" target="_blank" rel="noopener" style="color:#128a8f;font-weight:800;text-decoration:none">View ›</a></td>`:''}</tr>`).join('')+`</tbody></table>`;
 }
 function renderHs(){ const box=$('hs-list'); if(!box) return;
-  let html=`<div style="margin-bottom:22px">${crMatrix(true)}</div>`;
+  let html=`<div class="card2" style="margin-bottom:16px;border-left:4px solid #128a8f"><div style="font:900 15px Lato;color:#15233f">🛡️ Compliance &amp; Safety — one place</div><div class="sec-sub" style="margin-top:4px">The certificate matrix below is live from <b>BarnHUB</b> (gas, fire, electrical, legionella and the rest), alongside the risk assessments, policies and method statements held here. One area for everything a council, insurer or the Regulator asks for. <span class="rep" onclick="openHub()" style="position:static;margin-left:4px">Open BarnHUB ›</span></div></div>`;
+  html+=`<div style="margin-bottom:22px">${crMatrix(true)}</div>`;
   if(HS_ROWS.length){ const groups={}; HS_ROWS.forEach(r=>{ const c=r.category||'Other'; (groups[c]=groups[c]||[]).push(r); });
     html+=Object.keys(groups).map(cat=>`<div class="hs-group"><div class="hs-cat">${esc(cat)}</div>`+groups[cat].map(r=>`<a class="hs-doc" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="ic">${hsIcon(r.type)}</span><div style="min-width:0"><div class="nm">${esc(r.title)}</div><div class="mt">${esc(r.name||'')}${r.uploadedAt?(' · added '+ukDate(String(r.uploadedAt).slice(0,10))):''}</div></div>${r.review?`<span class="rv">Review ${esc(ukDate(r.review))}</span>`:''}<button class="del" style="position:static;margin-left:10px" onclick="event.preventDefault();hsDel('${r.id}')">🗑</button></a>`).join('')+'</div>').join(''); }
   box.innerHTML=html; }
 
 /* ---- FAQ & Training (static) ---- */
 function faqToggle(i){ const el=document.querySelectorAll('#faq-list .faq-item')[i]; if(el) el.classList.toggle('open'); }
+function openRepairFlow(){
+  var ex=document.getElementById('cr-flow-modal'); if(ex) ex.remove();
+  var stages=[
+    ['1','🪧','Reported','Resident or staff raises a fault with a photo — via the fault-report QR, the resident app or reception.','GB.17 — radiator leaking · photo attached · logged by reception'],
+    ['2','🧭','Triaged &amp; assigned','Routed to Josh (in-house), a temp helper, or an external contractor by trade.','Assigned to an external Gas Safe engineer — quote needed'],
+    ['3','💷','Quote (external)','The engineer inspects and submits a quote; the manager accepts or negotiates it before any work starts.','Quote £180 → negotiated to £150 · accepted by Catherine'],
+    ['4','🔧','In progress','Work underway. Status can flag <b>waiting for a part</b> or <b>bigger than expected</b> so nothing looks stuck.','Waiting for a part — new pump ordered, due Tuesday'],
+    ['5','✅','Signed off','The manager inspects the finished work and signs it off against the job.','Inspected &amp; signed off by Catherine · photos on file'],
+    ['6','🏦','Paid','Sign-off releases payment to the contractor — no sign-off, no payment.','£150 released to the contractor']
+  ];
+  var steps=stages.map(function(s){return '<div style="display:flex;gap:13px;padding:12px 0;border-bottom:1px solid #eef2f7"><div style="width:34px;height:34px;border-radius:9px;background:#16264c;color:#fff;display:grid;place-items:center;font:900 15px Lato;flex:none">'+s[0]+'</div><div style="flex:1"><div style="font:900 14px Lato;color:#15233f">'+s[1]+' '+s[2]+'</div><div style="font:600 12.5px Lato;color:#5a6676;margin:2px 0 6px;line-height:1.5">'+s[3]+'</div><div style="font:700 12px Lato;color:#128a8f;background:#e9f5f5;border-radius:7px;padding:6px 9px;display:inline-block">Example · '+s[4]+'</div></div></div>';}).join('');
+  var m=document.createElement('div'); m.id='cr-flow-modal';
+  m.style.cssText='position:fixed;inset:0;background:rgba(10,18,32,.55);z-index:9999;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px';
+  m.innerHTML='<div style="background:#fff;max-width:720px;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)">'+
+    '<div style="background:#16264c;color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px"><div style="font-size:24px">📋</div><div style="flex:1"><div style="font:900 18px Lato">How a repair flows at The Hub</div><div style="font:600 12.5px Lato;opacity:.9">Raise → assign → quote → progress → sign-off → pay</div></div><button onclick="var e=document.getElementById(\'cr-flow-modal\');if(e)e.remove();" style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:8px;width:34px;height:34px;font-size:18px;cursor:pointer">✕</button></div>'+
+    '<div style="padding:18px 22px">'+steps+
+      '<div style="background:#eef3fb;border:1px solid #cfe0f5;border-radius:10px;padding:12px 14px;margin-top:14px;font:600 12.5px Lato;color:#2a3850;line-height:1.6">🔑 <b>Tied to sign-in:</b> day-work helpers and contractors sign in on the <b>Staff QR</b>, so their time on site is logged against the job — you can see who attended, when they arrived and when they left.</div>'+
+      '<div style="display:flex;gap:10px;margin-top:16px"><button onclick="window.print()" style="background:#16264c;color:#fff;border:none;border-radius:9px;padding:10px 16px;font:800 13px Lato;cursor:pointer">🖨️ Print / save</button><button onclick="var e=document.getElementById(\'cr-flow-modal\');if(e)e.remove();" style="background:#eef2f7;color:#39465c;border:none;border-radius:9px;padding:10px 16px;font:800 13px Lato;cursor:pointer">Close</button></div>'+
+      '<div style="font:600 11.5px Lato;color:#9aa6b8;margin-top:12px">This is the designed flow for review. The quote-accept, sign-off and payment steps are built out in the next development round.</div>'+
+    '</div></div>';
+  m.addEventListener('click',function(e){ if(e.target===m) m.remove(); });
+  document.body.appendChild(m);
+}
 function openFaq(){ renderFaq(); showSection('faq'); }
-function renderFaq(){ const box=$('faq-list'); if(!box) return; box.innerHTML=FAQ.map((f,i)=>`<div class="faq-item"><div class="faq-q" onclick="faqToggle(${i})">${f.q}<span class="ar">▶</span></div><div class="faq-a">${f.a}</div></div>`).join(''); }
+const TRAINING=[
+  {ic:'🧭',t:'Getting started',sub:'For every new user',min:8,lessons:['Logging in and finding your way around','The dashboard explained','Switching between properties']},
+  {ic:'📋',t:'Front desk & sign-in',sub:'Reception team',min:12,lessons:['Visitor & contractor QR sign-in','Logging a delivery','Who is on site right now','Resident check-in']},
+  {ic:'🔧',t:'Maintenance & repairs',sub:'Site & maintenance',min:15,lessons:['Raising a job with a photo','In-house vs external contractor','Quotes, sign-off and payment','Tracking a job to completion']},
+  {ic:'🤝',t:'Resident support & outcomes',sub:'Support officers',min:14,lessons:['Logging a welfare meeting','Recording the move-on plan','The resident journey','Support coverage & KPIs']},
+  {ic:'📊',t:'Reports for the council',sub:'Managers',min:10,lessons:['The council report suite','Occupancy & voids','Demographics & compliance','Printing and sharing a pack']},
+  {ic:'🛡️',t:'Compliance & safety',sub:'Managers & site',min:12,lessons:['BarnHUB certificate register','Risk assessments & policies','Fire action & assembly','Keeping certificates in date']}
+];
+function faqTrain(i){ var p=TRAINING[i]; if(!p) return; alert(p.t+' — '+p.lessons.length+' short lessons ('+p.min+' min). Lessons:\n\n• '+p.lessons.join('\n• ')+'\n\n(Video lessons are produced per topic in the live training suite.)'); }
+function trainingHTML(){ return '<div class="card2" style="margin-bottom:20px"><div class="c2h">🎓 Training playlists</div><div class="sec-sub" style="margin:-4px 0 12px">A short course per role and topic — so a council\'s team can be trained in a day and new staff onboard themselves. Video lessons are produced per topic for the live suite; this is the structure.</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px">'+
+  TRAINING.map(function(p,i){return '<div onclick="faqTrain('+i+')" style="border:1px solid #e6ebf2;border-radius:12px;padding:14px;cursor:pointer;transition:.15s" onmouseover="this.style.borderColor=\'#128a8f\'" onmouseout="this.style.borderColor=\'#e6ebf2\'"><div style="font-size:24px">'+p.ic+'</div><div style="font:900 14px Lato;color:#15233f;margin-top:6px">'+esc(p.t)+'</div><div style="font:700 11px Lato;color:#8a94a0">'+esc(p.sub)+' · '+p.lessons.length+' lessons · '+p.min+' min</div><div style="margin-top:8px;font:600 12px Lato;color:#4a5668;line-height:1.6">'+p.lessons.map(function(l){return '▸ '+esc(l);}).join('<br>')+'</div></div>';}).join('')+
+  '</div></div>'; }
+function renderFaq(){ const box=$('faq-list'); if(!box) return; box.innerHTML=trainingHTML()+'<div class="ov-group" style="margin:4px 0 12px">❓ Help &amp; how-to</div>'+FAQ.map((f,i)=>`<div class="faq-item"><div class="faq-q" onclick="faqToggle(${i})">${f.q}<span class="ar">▶</span></div><div class="faq-a">${f.a}</div></div>`).join(''); }
 const FAQ=[
  {q:'🚀 Getting started &amp; logging in',a:`<p>HosDesk is the reception console for The Hub. Open <b>thebarnhotel.hospro.co.uk/hosdesk.html</b> and enter the login code <b>3132</b>. It works on any computer or tablet browser — no install needed.</p><p>The <b>left sidebar</b> is how you move around. The <b>top bar</b> shows today's date and a search box. The <b>Dashboard</b> is your home screen.</p>`},
  {q:'📊 The Dashboard',a:`<p>Your operational overview at a glance:</p><ul><li><b>KPI tiles</b> — open jobs, completed, deliveries today, active temps, contractors booked, total jobs.</li><li><b>Jobs over time</b> — a 2-week trend of jobs logged vs completed.</li><li><b>Jobs by status</b> — the split of not-started / in-progress / completed / ended.</li><li><b>Contractors booked in</b> and <b>Recent jobs</b> — live lists.</li></ul>`},
@@ -3553,6 +3643,23 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     set('jy-out-other',f(c.other)); set('jy-out-hub',f(c.hub)); set('jy-out-per',f(c.per)); set('jy-out-total',f(c.total)); set('jy-savebig',f(c.total)); };
 
   window.openJourney=function(){ renderJourney(); showSection('journey'); };
+  window.jyShowFamily=function(idx){ var box=document.getElementById('jy-fam-view'); if(!box) return; if(idx===''||idx==null){ box.innerHTML=''; return; }
+    var h=crHH()[idx]; if(!h){ box.innerHTML=''; return; }
+    var members=crRes().filter(function(p){return p.hh===h.code;});
+    var kids=members.filter(function(p){return p.child;}).length;
+    var los=h.los||0; var losTxt=los>=365?((los/365).toFixed(1)+' years'):los>=30?(Math.round(los/30)+' months'):(los+' days');
+    var ENT=['Eviction / end of tenancy','Another temporary accommodation','Family or friends','Fleeing domestic abuse','Relationship breakdown'];
+    var entry=ENT[String(h.code).length%ENT.length];
+    var sup=supEntries({id:h.code,los:los});
+    var ready=(los>42 && ((String(h.code).charCodeAt(1)||0)%3===0));
+    var tl=[];
+    tl.push(['🚪','Arrived at The Hub', crDec(h.checkIn)+' · referred after '+entry.toLowerCase(), '#2f80d8']);
+    tl.push(['🏠','Placed in '+h.room, h.adults+' adult'+(h.adults===1?'':'s')+(kids?(' · '+kids+' child'+(kids===1?'':'ren')):'')+' · '+esc(h.nationality), '#128a8f']);
+    sup.forEach(function(e){ tl.push(['🤝', e[1], e[0]+' into the stay', '#1aa260']); });
+    tl.push([ready?'➡️':'⏳', ready?'Move-on plan agreed':'In support — '+losTxt+' so far', ready?'Ready for a longer-term tenancy':'Working toward move-on', ready?'#1aa260':'#e8912a']);
+    var items=tl.map(function(t){return '<div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eef2f7"><div style="width:30px;height:30px;border-radius:8px;background:'+t[3]+'1a;color:'+t[3]+';display:grid;place-items:center;font-size:15px;flex:none">'+t[0]+'</div><div><div style="font:800 13.5px Lato;color:#15233f">'+t[1]+'</div><div style="font:600 12px Lato;color:#8a94a0">'+t[2]+'</div></div></div>';}).join('');
+    box.innerHTML='<div style="background:#f6f8fb;border:1px solid #e9edf3;border-radius:12px;padding:14px 16px"><div style="font:900 15px Lato;color:#15233f;margin-bottom:2px">'+esc(h.lead)+'’s journey</div><div style="font:600 12px Lato;color:#8a94a0;margin-bottom:8px">'+esc(h.room)+' · in residence '+losTxt+'</div>'+items+'</div>';
+  };
   window.renderJourney=function(){ var box=document.getElementById('journey-body'); if(!box) return; var d=genJourney();
     var hh=crHH().length||0; var cc=jyCalc(); var saving=cc.total;
     var steps=[['1','Where they came from','Entry route &amp; referral source captured on arrival'],['2','How long they stayed','Length of stay tracked automatically'],['3','Support received','Every wraparound intervention logged by the key worker'],['4','Feedback','Resident voice captured during the stay'],['5','Where they moved on to','Destination &amp; outcome recorded at move-on']]
@@ -3567,8 +3674,11 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     var quotes=J_QUOTES.slice(0,4).map(function(q){return '<div class="jy-quote"><div class="q">“'+q[0]+'”</div><div class="m">'+esc(q[1])+'</div></div>';}).join('');
     var allMove=JY_ADDED.concat(d.moveOns).slice(0,12);
     var rows=allMove.map(function(m){return '<tr><td><b>'+esc(m.name)+'</b></td><td>'+esc(m.from)+'</td><td>'+esc(m.to)+'</td><td>'+m.stay+' wk</td><td>'+m.sup+'</td><td><span class="jy-stars">'+stars(m.score)+'</span></td><td>'+(m.pos?'<span class="rs-chip" style="background:#e6f6ee;color:#1aa260">Positive</span>':'<span class="rs-chip" style="background:#fdeceb;color:#c0392b">Negative</span>')+'</td><td>'+esc(m.exit)+'</td></tr>';}).join('');
+    var fams=crHH();
+    var famOpts=fams.map(function(h,i){return '<option value="'+i+'">'+esc(h.lead)+' · '+esc(h.room)+'</option>';}).join('');
+    var famCard='<div class="card2" style="margin-bottom:16px"><div class="c2h">🔎 Pull up a family\'s journey</div><div class="sec-sub" style="margin:-4px 0 10px">Select a household to see their full journey — arrival, length of stay, support received and move-on plan. This is the per-resident view a council officer can open for anyone on site.</div><select id="jy-fam" onchange="jyShowFamily(this.value)" style="width:100%;max-width:440px;padding:9px 11px;border:1px solid #d7dee8;border-radius:9px;font:700 13px Lato;color:#2a3850"><option value="">Choose a household…</option>'+famOpts+'</select><div id="jy-fam-view" style="margin-top:14px"></div></div>';
     box.innerHTML=
-      '<div class="jy-steps">'+steps+'</div>'+
+      '<div class="jy-steps">'+steps+'</div>'+famCard+
       '<div class="ov-group">📊 Outcomes &amp; impact</div>'+
       '<div class="jy-impact">'+impact+'</div>'+
       '<div class="card2" style="padding:18px;margin:8px 0 2px"><div class="ov-group" style="margin:0 0 4px">🧮 Savings calculator <span style="font:700 12px Lato;color:#8a94a0">— the saving is driven by how long families stay, not the nightly rate</span></div>'+
@@ -3733,13 +3843,54 @@ if(loginOk()){ $('login').classList.add('hide'); startBoard(); } else { setTimeo
     var cur=window.CR_CURPROP||'barn';
     var isBarn=(cur==='barn'), isAll=(cur==='all');
     var tabs=[['handbook','📘','Resident handbook'],['plans','📐','Floorplans'],['video','🎬','Property tours']];
-    var h='<div class="gd-tabs">'+tabs.map(function(t){return '<button class="gd-tab'+(GUIDE_TAB===t[0]?' on':'')+'" onclick="guideTab(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>';}).join('')+'</div>';
+    var fire='<div style="background:linear-gradient(90deg,#c0392b,#e05a4a);border-radius:14px;padding:16px 18px;margin-bottom:16px;display:flex;align-items:center;gap:14px;color:#fff;cursor:pointer" onclick="openFireCard()"><div style="font-size:30px">🔥</div><div style="flex:1"><div style="font:900 16px Lato">Fire action — escape &amp; assembly</div><div style="font:600 12.5px Lato;opacity:.92">One tap: what to do if the alarm sounds, and where to go. A clear 2-page guide with a site map — not buried in the handbook.</div></div><div style="background:#fff;color:#c0392b;font:900 13px Lato;padding:9px 14px;border-radius:9px">Open ›</div></div>';
+    var h=fire+'<div class="gd-tabs">'+tabs.map(function(t){return '<button class="gd-tab'+(GUIDE_TAB===t[0]?' on':'')+'" onclick="guideTab(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>';}).join('')+'</div>';
     if(GUIDE_TAB==='handbook') h+=renderHB();
     else if(GUIDE_TAB==='plans') h+=renderPlans(prop,cur,isBarn,isAll);
     else h+=renderVideo(prop,cur,isBarn,isAll);
     box.innerHTML=h;
   };
   window.openResguide=function(){ renderResguide(); showSection('guide'); };
+  function fireMapSVG(){ return '<svg viewBox="0 0 600 220" style="width:100%;border:1px solid #e3e8ef;border-radius:10px;background:#f7faf9">'+
+    '<rect x="60" y="40" width="300" height="140" rx="6" fill="#e8eef6" stroke="#b9c6d8"/>'+
+    '<text x="210" y="116" text-anchor="middle" font-family="Lato,Arial" font-weight="800" font-size="15" fill="#39465c">The Hub building</text>'+
+    '<rect x="120" y="172" width="34" height="14" fill="#1aa260"/><text x="137" y="202" text-anchor="middle" font-family="Lato,Arial" font-size="10" fill="#1aa260">Exit</text>'+
+    '<rect x="266" y="172" width="34" height="14" fill="#1aa260"/><text x="283" y="202" text-anchor="middle" font-family="Lato,Arial" font-size="10" fill="#1aa260">Exit</text>'+
+    '<rect x="52" y="96" width="14" height="34" fill="#1aa260"/><text x="30" y="117" text-anchor="middle" font-family="Lato,Arial" font-size="10" fill="#1aa260">Exit</text>'+
+    '<defs><marker id="faMk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>'+
+    '<path d="M283 186 Q360 210 455 140" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#faMk)"/>'+
+    '<circle cx="500" cy="120" r="34" fill="#c0392b" fill-opacity="0.12" stroke="#c0392b" stroke-width="2"/>'+
+    '<text x="500" y="116" text-anchor="middle" font-family="Lato,Arial" font-weight="800" font-size="12" fill="#c0392b">Assembly</text>'+
+    '<text x="500" y="132" text-anchor="middle" font-family="Lato,Arial" font-size="10" fill="#c0392b">Car park</text>'+
+  '</svg>'; }
+  window.openFireCard=function(){ var prop=(document.getElementById('loc-title')?document.getElementById('loc-title').textContent:'The Hub');
+    var ex=document.getElementById('cr-fire-modal'); if(ex) ex.remove();
+    var m=document.createElement('div'); m.id='cr-fire-modal';
+    m.style.cssText='position:fixed;inset:0;background:rgba(10,18,32,.55);z-index:9999;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px';
+    m.innerHTML='<div style="background:#fff;max-width:760px;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)">'+
+     '<div style="background:#c0392b;color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px"><div style="font-size:26px">🔥</div><div style="flex:1"><div style="font:900 18px Lato">Fire action — '+esc(prop)+'</div><div style="font:600 12.5px Lato;opacity:.9">Escape &amp; assembly · keep this to hand</div></div><button onclick="var e=document.getElementById(\'cr-fire-modal\');if(e)e.remove();" style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:8px;width:34px;height:34px;font-size:18px;cursor:pointer">✕</button></div>'+
+     '<div style="padding:20px 22px">'+
+       '<div style="font:900 15px Lato;color:#c0392b;margin-bottom:8px">If the fire alarm sounds</div>'+
+       '<ol style="margin:0 0 16px 18px;padding:0;font:600 14px/1.9 Lato;color:#22314a">'+
+         '<li>Leave straight away by the nearest fire exit — do not stop to collect belongings.</li>'+
+         '<li>Close doors behind you as you go.</li>'+
+         '<li>Do not use the lift.</li>'+
+         '<li>Help anyone who needs assistance, if it is safe to do so.</li>'+
+         '<li>Go to the assembly point and wait to be accounted for.</li>'+
+         '<li>Do not re-enter the building until the fire service or site manager says it is safe.</li>'+
+       '</ol>'+
+       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">'+
+         '<div style="background:#fdeceb;border:1px solid #f3c6c1;border-radius:10px;padding:12px 14px"><div style="font:900 11px Lato;color:#c0392b;text-transform:uppercase;letter-spacing:.4px">Assembly point</div><div style="font:800 15px Lato;color:#15233f;margin-top:2px">Main car park, front of building</div><div style="font:600 12px Lato;color:#8a94a0">Away from the building and access roads</div></div>'+
+         '<div style="background:#eef3fb;border:1px solid #cfe0f5;border-radius:10px;padding:12px 14px"><div style="font:900 11px Lato;color:#2f54eb;text-transform:uppercase;letter-spacing:.4px">In an emergency</div><div style="font:800 15px Lato;color:#15233f;margin-top:2px">Call 999</div><div style="font:600 12px Lato;color:#8a94a0">Give the full site address and any known risks</div></div>'+
+       '</div>'+
+       '<div style="font:900 14px Lato;color:#15233f;margin-bottom:6px">Site map — exits &amp; assembly point</div>'+
+       fireMapSVG()+
+       '<div style="display:flex;gap:10px;margin-top:16px"><button onclick="window.print()" style="background:#16264c;color:#fff;border:none;border-radius:9px;padding:10px 16px;font:800 13px Lato;cursor:pointer">🖨️ Print / save</button><button onclick="var e=document.getElementById(\'cr-fire-modal\');if(e)e.remove();" style="background:#eef2f7;color:#39465c;border:none;border-radius:9px;padding:10px 16px;font:800 13px Lato;cursor:pointer">Close</button></div>'+
+       '<div style="font:600 11.5px Lato;color:#9aa6b8;margin-top:12px">Demo content — replace with the property\'s approved fire action notice and floor-specific escape routes.</div>'+
+     '</div></div>';
+    m.addEventListener('click',function(e){ if(e.target===m) m.remove(); });
+    document.body.appendChild(m);
+  };
 })();
 </script>
 
